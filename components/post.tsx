@@ -16,7 +16,6 @@ export function Post({ post }: PostProps) {
           <AvatarImage src={post.user.avatar || "/placeholder.svg"} />
           <AvatarFallback>{post.user.name.charAt(0)}</AvatarFallback>
         </Avatar>
-
         <div className="flex-1">
           <div className="flex items-center space-x-2">
             <h3 className="font-bold hover:underline">{post.user.name}</h3>
