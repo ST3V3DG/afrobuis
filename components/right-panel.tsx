@@ -49,8 +49,8 @@ export function RightPanel() {
         <h2 className="text-xl font-bold mb-4">What's happening</h2>
         <div className="space-y-3">
           {trendingTopics.map((trend, index) => (
-            <div key={index} className="hover:bg-gray-800 p-2 rounded w-full cursor-pointer">
-              <p className="font-semibold">{trend.topic}</p>
+            <div key={index} className="hover:bg-white group p-2 rounded w-full cursor-pointer">
+              <p className="font-semibold group-hover:text-blue-600">{trend.topic}</p>
               <p className="text-gray-400 text-sm">{trend.posts}</p>
             </div>
           ))}
