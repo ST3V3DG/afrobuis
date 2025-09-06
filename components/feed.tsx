@@ -80,12 +80,10 @@ export function Feed() {
       {/* Header */}
       <div className="sticky top-0 z-999 bg-black/80 backdrop-blur-md border-b border-gray-800 p-4 flex items-center justify-between flex-nowrap w-full">
         <h1 className="text-xl font-bold hidden lg:block">Home</h1>
-        <div>
           <span className="font-bold text-2xl text-blue-600 lg:hidden">
             AfroBuiss
           </span>
           <ThemeToggle />
-        </div>
       </div>
 
       {/* Post Composer */}
