@@ -1,13 +1,36 @@
-import UsersForm from "@/components/users-form";
+import Link from "next/link"
+import UsersForm from "@/components/users-form"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 export default function RegisterPage() {
   return (
-    <>
-      <div className="flex flex-col justify-center items-center p-6 min-h-svh bg-muted md:p-10">
-        <div className="w-full max-w-sm">
-          <UsersForm operation="create" />
-        </div>
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <Card className="border-border bg-card shadow-lg">
+          <CardHeader className="text-center space-y-4">
+            <div className="mx-auto w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+              <span className="text-primary-foreground font-bold text-xl">A</span>
+            </div>
+            <div>
+              <CardTitle className="text-2xl text-foreground">Join AfroBuiss</CardTitle>
+              <CardDescription className="mt-2 text-muted-foreground">
+                Create your account to get started
+              </CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <UsersForm operation="create" />
+            <div className="mt-6 text-center">
+              <p className="text-sm text-muted-foreground">
+                Already have an account?{" "}
+                <Link href="/login" className="text-primary hover:underline font-medium">
+                  Sign in
+                </Link>
+              </p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
-    </>
-  );
+    </div>
+  )
 }

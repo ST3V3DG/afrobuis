@@ -5,20 +5,18 @@ import { MobileNav } from "@/components/mobile-nav"
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="max-w-6xl mx-auto grid grid-cols-4">
-        {/* Desktop Sidebar */}
-        <div className="hidden lg:block">
+    <div className="min-h-screen bg-background">
+      <div className="flex max-w-7xl mx-auto">
+        {/* Sidebar - Hidden on mobile */}
+        <div className="hidden lg:block w-64 shrink-0">
           <Sidebar />
         </div>
 
-        {/* Main Content */}
-        <div className="col-span-4 lg:col-span-2 min-h-screen border-x border-gray-800">
-          <Feed />
-        </div>
+        {/* Main Feed */}
+        <Feed />
 
-        {/* Right Panel */}
-        <div className="hidden lg:block">
+        {/* Right Panel - Hidden on mobile and tablet */}
+        <div className="hidden xl:block shrink-0">
           <RightPanel />
         </div>
       </div>
@@ -28,5 +26,5 @@ export default function HomePage() {
         <MobileNav activeLink="home" />
       </div>
     </div>
-  );
+  )
 }

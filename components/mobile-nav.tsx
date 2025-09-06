@@ -1,50 +1,38 @@
 import Link from "next/link"
+import { Home, Search, Bell, Mail, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Home, Search, Bell, Mail, User } from 'lucide-react'
 
-export function MobileNav({
-  activeLink,
-}: {
-  activeLink?: "home" | "explore" | "notifications" | "messages" | "profile";
-}) {
-  const menuItems = [
-    { icon: Home, label: "home", href: "/" },
-    { icon: Search, label: "explore", href: "/explore" },
-    { icon: Bell, label: "notifications", href: "/notifications" },
-    { icon: Mail, label: "messages", href: "/messages" },
-    { icon: User, label: "profile", href: "/profile" },
-  ];
+interface MobileNavProps {
+  activeLink?: string
+}
+
+export function MobileNav({ activeLink = "home" }: MobileNavProps) {
+  const navItems = [
+    { icon: Home, label: "Home", href: "/", key: "home" },
+    { icon: Search, label: "Explore", href: "/explore", key: "explore" },
+    { icon: Bell, label: "Notifications", href: "/notifications", key: "notifications" },
+    { icon: Mail, label: "Messages", href: "/messages", key: "messages" },
+    { icon: User, label: "Profile", href: "/profile", key: "profile" },
+  ]
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-black border-t border-gray-800 p-2">
-      <div className="flex justify-around">
-        {menuItems.map((item) => (
-          <Link
-            key={item.label}
-            href={item.href}
-            className={
-              activeLink ===
-              (item.label as
-                | "home"
-                | "explore"
-                | "notifications"
-                | "messages"
-                | "profile"
-                | undefined)
-                ? "relative text-blue-600 before:absolute before:-bottom-2 before:bg-blue-600 before:h-1 before:w-full before:rounded before:z-999"
-                : ""
-            }
-          >
+    <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border">
+      <div className="flex justify-around py-2">
+        {navItems.map((item) => (
+          <Link key={item.key} href={item.href}>
             <Button
               variant="ghost"
               size="sm"
-              className="flex flex-col items-center p-2"
+              className={`flex flex-col items-center space-y-1 h-auto py-2 px-3 ${
+                activeLink === item.key ? "text-primary" : "text-muted-foreground"
+              }`}
             >
-              <item.icon className="size-6" />
+              <item.icon className="h-5 w-5" />
+              <span className="text-xs">{item.label}</span>
             </Button>
           </Link>
         ))}
       </div>
     </div>
-  );
+  )
 }
