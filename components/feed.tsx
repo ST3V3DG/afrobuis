@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { PostComposer } from "@/components/post-composer"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Post } from "@/components/post"
 
 const mockPosts = [
@@ -77,9 +78,14 @@ export function Feed() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <div className="sticky top-0 z-999 bg-black/80 backdrop-blur-md border-b border-gray-800 p-4">
+      <div className="sticky top-0 z-999 bg-black/80 backdrop-blur-md border-b border-gray-800 p-4 flex items-center justify-between flex-nowrap w-full">
         <h1 className="text-xl font-bold hidden lg:block">Home</h1>
-        <span className="font-bold text-2xl text-blue-600 lg:hidden">AfroBuiss</span>
+        <div>
+          <span className="font-bold text-2xl text-blue-600 lg:hidden">
+            AfroBuiss
+          </span>
+          <ThemeToggle />
+        </div>
       </div>
 
       {/* Post Composer */}
@@ -87,9 +93,9 @@ export function Feed() {
 
       {/* Posts */}
       <div>
-        {posts.map( ( post ) => (
+        {posts.map((post) => (
           <Post key={post.id} post={post} />
-        ) )}
+        ))}
       </div>
     </div>
   );
