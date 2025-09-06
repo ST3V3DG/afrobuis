@@ -40,13 +40,13 @@ const notifications = [
 const getNotificationIcon = (type: string) => {
   switch (type) {
     case "like":
-      return <Heart className="h-4 w-4 text-red-500" />
+      return <Heart className="size-4 text-red-500" />
     case "comment":
-      return <MessageCircle className="h-4 w-4 text-primary" />
+      return <MessageCircle className="size-4 text-primary" />
     case "repost":
-      return <Repeat2 className="h-4 w-4 text-green-500" />
+      return <Repeat2 className="size-4 text-green-500" />
     case "follow":
-      return <UserPlus className="h-4 w-4 text-primary" />
+      return <UserPlus className="size-4 text-primary" />
     default:
       return null
   }
@@ -62,9 +62,9 @@ export function NotificationsList() {
             !notification.read ? "bg-primary/5" : ""
           }`}
         >
-          <div className="flex space-x-3">
+          <div className="flex space-x-3 items-center">
             <div className="flex-shrink-0 mt-1">{getNotificationIcon(notification.type)}</div>
-            <Avatar className="h-10 w-10">
+            <Avatar className="size-10">
               <AvatarImage src={notification.user.avatar || "/placeholder.svg"} />
               <AvatarFallback className="bg-muted text-muted-foreground">
                 {notification.user.name
@@ -82,7 +82,7 @@ export function NotificationsList() {
               </div>
               {notification.type === "follow" && (
                 <div className="mt-2">
-                  <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                  <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs">
                     Follow back
                   </Button>
                 </div>

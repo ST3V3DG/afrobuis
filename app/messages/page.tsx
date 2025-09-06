@@ -59,7 +59,7 @@ const messages = [
 
 export default function MessagesPage() {
   const [selectedConversation, setSelectedConversation] = useState(conversations[0])
-  const [newMessage, setNewMessage] = useState("")
+  const [newMessage, setNewMessage] = useState<string>("")
 
   const handleSendMessage = () => {
     if (newMessage.trim()) {
@@ -72,19 +72,21 @@ export default function MessagesPage() {
     <div className="min-h-screen bg-background">
       <div className="flex">
         {/* Sidebar - Hidden on mobile */}
-        <div className="hidden lg:block w-64 shrink-0">
+        <div className="hidden lg:block w-64 shrink-0 h-screen sticky top-0">
           <Sidebar />
         </div>
 
         {/* Messages Layout */}
-        <div className="flex-1 flex">
+        <div className="flex-1 flex border-x">
           {/* Conversations List */}
-          <div className="w-80 border-r border-border">
+          <div className="w-80 border-r">
             {/* Header */}
-            <div className="sticky top-0 bg-background border-b border-border p-4">
-              <h1 className="text-xl font-bold text-foreground mb-4">Messages</h1>
+            <div className="sticky top-0 bg-background border-b p-4">
+              <h1 className="text-xl font-bold text-foreground mb-4">
+                Messages
+              </h1>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground size-4" />
                 <Input
                   placeholder="Search messages"
                   className="pl-10 bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary"
@@ -98,13 +100,17 @@ export default function MessagesPage() {
                 <div
                   key={conversation.id}
                   onClick={() => setSelectedConversation(conversation)}
-                  className={`p-4 border-b border-border cursor-pointer hover:bg-muted transition-colors ${
-                    selectedConversation.id === conversation.id ? "bg-muted" : ""
+                  className={`p-4 border-b cursor-pointer hover:bg-muted transition-colors ${
+                    selectedConversation.id === conversation.id
+                      ? "bg-muted"
+                      : ""
                   }`}
                 >
                   <div className="flex items-center space-x-3">
                     <Avatar>
-                      <AvatarImage src={conversation.avatar || "/placeholder.svg"} />
+                      <AvatarImage
+                        src={conversation.avatar || "/placeholder.svg"}
+                      />
                       <AvatarFallback className="bg-muted text-muted-foreground">
                         {conversation.name
                           .split(" ")
@@ -114,12 +120,20 @@ export default function MessagesPage() {
                     </Avatar>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <p className="font-semibold text-foreground truncate">{conversation.name}</p>
-                        <span className="text-sm text-muted-foreground">{conversation.time}</span>
+                        <p className="font-semibold text-foreground truncate">
+                          {conversation.name}
+                        </p>
+                        <span className="text-sm text-muted-foreground">
+                          {conversation.time}
+                        </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <p className="text-sm text-muted-foreground truncate">{conversation.lastMessage}</p>
-                        {conversation.unread && <div className="w-2 h-2 bg-primary rounded-full"></div>}
+                        <p className="text-sm text-muted-foreground truncate">
+                          {conversation.lastMessage}
+                        </p>
+                        {conversation.unread && (
+                          <div className="w-2 h-2 bg-primary rounded-full"></div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -131,11 +145,13 @@ export default function MessagesPage() {
           {/* Chat Area */}
           <div className="flex-1 flex flex-col">
             {/* Chat Header */}
-            <div className="sticky top-0 bg-background border-b border-border p-4">
+            <div className="sticky top-0 bg-background border-b p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <Avatar>
-                    <AvatarImage src={selectedConversation.avatar || "/placeholder.svg"} />
+                    <AvatarImage
+                      src={selectedConversation.avatar || "/placeholder.svg"}
+                    />
                     <AvatarFallback className="bg-muted text-muted-foreground">
                       {selectedConversation.name
                         .split(" ")
@@ -144,12 +160,16 @@ export default function MessagesPage() {
                     </AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-semibold text-foreground">{selectedConversation.name}</p>
-                    <p className="text-sm text-muted-foreground">{selectedConversation.username}</p>
+                    <p className="font-semibold text-foreground">
+                      {selectedConversation.name}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {selectedConversation.username}
+                    </p>
                   </div>
                 </div>
                 <Button variant="ghost" size="sm">
-                  <MoreHorizontal className="h-4 w-4" />
+                  <MoreHorizontal className="size-4" />
                 </Button>
               </div>
             </div>
@@ -157,16 +177,25 @@ export default function MessagesPage() {
             {/* Messages */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               {messages.map((message) => (
-                <div key={message.id} className={`flex ${message.isOwn ? "justify-end" : "justify-start"}`}>
+                <div
+                  key={message.id}
+                  className={`flex ${
+                    message.isOwn ? "justify-end" : "justify-start"
+                  }`}
+                >
                   <div
                     className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
-                      message.isOwn ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
+                      message.isOwn
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-foreground"
                     }`}
                   >
                     <p>{message.content}</p>
                     <p
                       className={`text-xs mt-1 ${
-                        message.isOwn ? "text-primary-foreground/70" : "text-muted-foreground"
+                        message.isOwn
+                          ? "text-primary-foreground/70"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {message.time}
@@ -177,7 +206,7 @@ export default function MessagesPage() {
             </div>
 
             {/* Message Input */}
-            <div className="border-t border-border p-4">
+            <div className="border-t p-4">
               <div className="flex items-center space-x-2">
                 <Input
                   placeholder="Start a new message"
@@ -191,7 +220,7 @@ export default function MessagesPage() {
                   disabled={!newMessage.trim()}
                   className="bg-primary hover:bg-primary/90 text-primary-foreground"
                 >
-                  <Send className="h-4 w-4" />
+                  <Send className="size-4" />
                 </Button>
               </div>
             </div>
@@ -204,5 +233,5 @@ export default function MessagesPage() {
         <MobileNav activeLink="messages" />
       </div>
     </div>
-  )
+  );
 }

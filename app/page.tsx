@@ -8,7 +8,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-background">
       <div className="flex max-w-7xl mx-auto">
         {/* Sidebar - Hidden on mobile */}
-        <div className="hidden lg:block w-64 shrink-0">
+        <div className="hidden lg:block w-64 shrink-0 h-screen sticky top-0">
           <Sidebar />
         </div>
 
@@ -16,7 +16,7 @@ export default function HomePage() {
         <Feed />
 
         {/* Right Panel - Hidden on mobile and tablet */}
-        <div className="hidden xl:block shrink-0">
+        <div className="hidden lg:block shrink-0 h-screen sticky top-0 overflow-y-scroll">
           <RightPanel />
         </div>
       </div>
@@ -26,5 +26,5 @@ export default function HomePage() {
         <MobileNav activeLink="home" />
       </div>
     </div>
-  )
+  );
 }

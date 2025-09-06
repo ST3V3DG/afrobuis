@@ -2,10 +2,11 @@
 
 import { PostComposer } from "./post-composer"
 import { Post } from "./post"
+import { ThemeToggle } from "./theme-toggle"
 
 const mockPosts = [
   {
-    id: "1",
+    id: 1,
     user: {
       name: "Sarah Johnson",
       username: "@sarahj",
@@ -21,7 +22,7 @@ const mockPosts = [
     isReposted: false,
   },
   {
-    id: "2",
+    id: 2,
     user: {
       name: "Michael Chen",
       username: "@mchen",
@@ -37,7 +38,7 @@ const mockPosts = [
     isReposted: false,
   },
   {
-    id: "3",
+    id: 3,
     user: {
       name: "Amara Okafor",
       username: "@amarao",
@@ -61,10 +62,16 @@ export function Feed() {
   }
 
   return (
-    <div className="flex-1 border-x border-border">
+    <div className="flex-1 border-x">
       {/* Header */}
-      <div className="sticky top-0 bg-background/80 backdrop-blur-md border-b border-border p-4">
-        <h1 className="text-xl font-bold text-foreground">Home</h1>
+      <div className="sticky w-full flex justify-between z-1 top-0 bg-background/80 backdrop-blur-md border-b p-4">
+        <h1 className="text-xl font-bold text-foreground hidden lg:block">
+          Home
+        </h1>
+        <span className="text-xl font-bold text-primary lg:hidden">
+          {process.env.NEXT_PUBLIC_APP_NAME}
+        </span>
+        <ThemeToggle className="lg:hidden" />
       </div>
 
       {/* Post Composer */}
@@ -77,5 +84,5 @@ export function Feed() {
         ))}
       </div>
     </div>
-  )
+  );
 }

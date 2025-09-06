@@ -6,13 +6,17 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <Card className="border-border bg-card shadow-lg">
+        <Card className=" bg-card shadow-lg">
           <CardHeader className="text-center space-y-4">
             <div className="mx-auto w-16 h-16 bg-primary rounded-full flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xl">A</span>
+              <span className="text-primary-foreground font-bold text-xl">
+                A
+              </span>
             </div>
             <div>
-              <CardTitle className="text-2xl text-foreground">Join AfroBuiss</CardTitle>
+              <CardTitle className="text-2xl text-foreground">
+                Join {process.env.NEXT_PUBLIC_APP_NAME}
+              </CardTitle>
               <CardDescription className="mt-2 text-muted-foreground">
                 Create your account to get started
               </CardDescription>
@@ -23,7 +27,10 @@ export default function RegisterPage() {
             <div className="mt-6 text-center">
               <p className="text-sm text-muted-foreground">
                 Already have an account?{" "}
-                <Link href="/login" className="text-primary hover:underline font-medium">
+                <Link
+                  href="/login"
+                  className="text-primary hover:underline font-medium"
+                >
                   Sign in
                 </Link>
               </p>
@@ -32,5 +39,5 @@ export default function RegisterPage() {
         </Card>
       </div>
     </div>
-  )
+  );
 }

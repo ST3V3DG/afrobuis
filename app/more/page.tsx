@@ -44,7 +44,7 @@ const menuItems = [
     category: "Support",
     items: [
       { icon: HelpCircle, label: "Help Center", description: "Get help and support" },
-      { icon: Share, label: "Share AfroBuiss", description: "Invite friends to join" },
+      { icon: Share, label: `Share ${ process.env.NEXT_PUBLIC_APP_NAME}`, description: "Invite friends to join" },
     ],
   },
 ]
@@ -59,9 +59,9 @@ export default function MorePage() {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 border-x border-border">
+        <div className="flex-1 border-x">
           {/* Header */}
-          <div className="sticky top-0 bg-background/80 backdrop-blur-md border-b border-border p-4">
+          <div className="sticky top-0 bg-background/80 backdrop-blur-md border-b p-4">
             <h1 className="text-xl font-bold text-foreground">More</h1>
           </div>
 
@@ -70,7 +70,9 @@ export default function MorePage() {
             {menuItems.map((section, sectionIndex) => (
               <Card key={sectionIndex}>
                 <CardHeader>
-                  <CardTitle className="text-lg text-foreground">{section.category}</CardTitle>
+                  <CardTitle className="text-lg text-foreground">
+                    {section.category}
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
                   {section.items.map((item, itemIndex) => (
@@ -81,13 +83,17 @@ export default function MorePage() {
                       <div className="flex items-center space-x-3">
                         <item.icon className="h-5 w-5 text-primary" />
                         <div>
-                          <p className="font-medium text-foreground">{item.label}</p>
-                          <p className="text-sm text-muted-foreground">{item.description}</p>
+                          <p className="font-medium text-foreground">
+                            {item.label}
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            {item.description}
+                          </p>
                         </div>
                       </div>
                       <div className="flex items-center space-x-2">
-                        {item.component && item.component}
-                        {!item.component && <ChevronRight className="h-4 w-4 text-muted-foreground" />}
+                        {/* {item.component && item.component}
+                        {!item.component && <ChevronRight className="size-4 text-muted-foreground" />} */}
                       </div>
                     </div>
                   ))}
@@ -103,9 +109,13 @@ export default function MorePage() {
               <CardContent className="space-y-4">
                 <div className="text-center">
                   <div className="h-16 w-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-4">
-                    <span className="text-primary-foreground font-bold text-2xl">A</span>
+                    <span className="text-primary-foreground font-bold text-2xl">
+                      A
+                    </span>
                   </div>
-                  <h2 className="text-xl font-bold text-foreground">AfroBuiss</h2>
+                  <h2 className="text-xl font-bold text-foreground">
+                    {process.env.NEXT_PUBLIC_APP_NAME}
+                  </h2>
                   <p className="text-muted-foreground">Version 1.0.0</p>
                 </div>
 
@@ -132,15 +142,24 @@ export default function MorePage() {
               <CardTitle>Quick Actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              <Button variant="outline" className="w-full justify-start bg-transparent">
+              <Button
+                variant="outline"
+                className="w-full justify-start bg-transparent"
+              >
                 <Settings className="mr-2 h-4 w-4" />
                 Settings
               </Button>
-              <Button variant="outline" className="w-full justify-start bg-transparent">
+              <Button
+                variant="outline"
+                className="w-full justify-start bg-transparent"
+              >
                 <HelpCircle className="mr-2 h-4 w-4" />
                 Help & Support
               </Button>
-              <Button variant="outline" className="w-full justify-start bg-transparent">
+              <Button
+                variant="outline"
+                className="w-full justify-start bg-transparent"
+              >
                 <Share className="mr-2 h-4 w-4" />
                 Share App
               </Button>
@@ -154,5 +173,5 @@ export default function MorePage() {
         <MobileNav />
       </div>
     </div>
-  )
+  );
 }

@@ -23,13 +23,13 @@ export function RightPanel() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
-            <TrendingUp className="h-5 w-5 text-primary" />
+            <TrendingUp className="size-5 text-primary" />
             <span>What's happening</span>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           {trendingTopics.map((topic, index) => (
-            <div key={index} className="hover:bg-muted p-2 rounded cursor-pointer">
+            <div key={index} className="hover:bg-muted p-2 rounded-xs cursor-pointer">
               <p className="font-semibold text-foreground">{topic.tag}</p>
               <p className="text-sm text-muted-foreground">{topic.posts}</p>
             </div>
@@ -41,7 +41,7 @@ export function RightPanel() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
-            <Users className="h-5 w-5 text-primary" />
+            <Users className="size-5 text-primary" />
             <span>Who to follow</span>
           </CardTitle>
         </CardHeader>

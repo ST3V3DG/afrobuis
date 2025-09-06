@@ -29,7 +29,7 @@ export function Post({ post }: PostProps) {
             <span className="text-muted-foreground">{post.timestamp}</span>
             <div className="ml-auto">
               <Button variant="ghost" size="sm">
-                <MoreHorizontal className="h-4 w-4" />
+                <MoreHorizontal className="size-4" />
               </Button>
             </div>
           </div>

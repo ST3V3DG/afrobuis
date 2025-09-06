@@ -7,11 +7,16 @@ import { useState } from "react"
 import { Eye, EyeOff } from "lucide-react"
 import { toast } from "sonner"
 import Loader from "./loader"
-import type { UserFormProps } from "@/lib/types"
 import { useMutation } from "@tanstack/react-query"
 import { apiClient } from "@/lib/axios"
 import { Label } from "./ui/label"
 import type { AxiosError } from "axios"
+import { User } from "@/lib/types"
+
+export type UserFormProps = {
+  data?: User;
+  operation: "create" | "update";
+};
 
 export default function UsersForm({ data, operation }: UserFormProps) {
   const [showPassword, setShowPassword] = useState(false)
@@ -23,7 +28,7 @@ export default function UsersForm({ data, operation }: UserFormProps) {
       password: string
       password_confirmation: string
     }) => {
-      return apiClient.get("/v1/auth/csrf-cookie").then(() => apiClient.post("/api/v1/auth/register", data))
+      return apiClient.get("/v1/auth/csrf-cookie").then(() => apiClient.post("/v1/auth/register", data))
     },
     onSuccess: () => {
       toast.success("Success!", {

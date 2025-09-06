@@ -16,14 +16,16 @@ export function Sidebar() {
   ]
 
   return (
-    <div className="sticky top-0 h-full p-4 flex flex-col bg-background border-r border-border">
+    <div className="sticky top-0 h-full p-4 flex flex-col bg-background">
       {/* Logo */}
       <div className="mb-8">
         <div className="flex items-center space-x-2">
-          <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center">
+          <div className="size-8 rounded-full bg-primary flex items-center justify-center">
             <span className="text-primary-foreground font-bold text-lg">A</span>
           </div>
-          <span className="font-bold text-xl text-primary">AfroBuiss</span>
+          <span className="font-bold text-xl text-primary">
+            {process.env.NEXT_PUBLIC_APP_NAME}
+          </span>
         </div>
       </div>
 
@@ -33,7 +35,7 @@ export function Sidebar() {
           <Link key={item.label} href={item.href}>
             <Button
               variant="ghost"
-              className="w-full justify-start text-xl py-6 px-4 cursor-pointer hover:bg-primary hover:text-primary-foreground rounded text-foreground"
+              className="w-full justify-start text-xl py-6 px-4 cursor-pointer hover:bg-primary hover:text-primary-foreground rounded-xs text-foreground"
             >
               <item.icon className="size-6 mr-4" />
               <span>{item.label}</span>
@@ -43,25 +45,31 @@ export function Sidebar() {
       </nav>
 
       {/* Post Button */}
-      <Button className="bg-primary hover:bg-primary/90 rounded py-3 text-lg font-bold mb-4 cursor-pointer text-primary-foreground">
+      <Button className="bg-primary hover:bg-primary/90 rounded-xs py-3 text-lg font-bold mb-4 cursor-pointer text-primary-foreground">
         <span>Post</span>
       </Button>
 
       {/* User Profile */}
-      <div className="flex items-center space-x-3 p-3 rounded hover:bg-primary cursor-pointer group">
+      <div className="flex items-center space-x-3 p-3 rounded-xs hover:bg-primary cursor-pointer group">
         <Avatar>
           <AvatarImage src="/placeholder.svg?height=40&width=40" />
-          <AvatarFallback className="bg-muted text-muted-foreground">JD</AvatarFallback>
+          <AvatarFallback className="bg-muted text-muted-foreground">
+            JD
+          </AvatarFallback>
         </Avatar>
-        <div className="flex-1">
-          <p className="font-semibold text-foreground group-hover:text-primary-foreground">John Doe</p>
-          <p className="text-muted-foreground text-sm group-hover:text-primary-foreground/80">@johndoe</p>
-        </div>
+        <Link href="/profile" className="flex-1">
+          <p className="font-semibold text-foreground group-hover:text-primary-foreground">
+            John Doe
+          </p>
+          <p className="text-muted-foreground text-sm group-hover:text-primary-foreground/80">
+            @johndoe
+          </p>
+        </Link>
         <div className="flex items-center space-x-2">
           <ThemeToggle />
           <MoreHorizontal className="size-5 text-muted-foreground group-hover:text-primary-foreground" />
         </div>
       </div>
     </div>
-  )
+  );
 }

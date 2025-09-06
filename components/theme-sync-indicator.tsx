@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Wifi, WifiOff } from "lucide-react"
 
-interface SyncStatus {
+type SyncStatus = {
   lastSync: Date | null
   isOnline: boolean
   syncCount: number
@@ -53,11 +53,11 @@ export function ThemeSyncIndicator() {
 
   return (
     <div className="fixed bottom-4 right-4 z-50">
-      <Badge variant="secondary" className="flex items-center space-x-2 bg-card border border-border shadow-lg">
+      <Badge variant="secondary" className="flex items-center space-x-2 bg-card border shadow-lg rounded-xs">
         {syncStatus.isOnline ? (
-          <Wifi className="h-3 w-3 text-primary" />
+          <Wifi className="size-3 text-primary" />
         ) : (
-          <WifiOff className="h-3 w-3 text-destructive" />
+          <WifiOff className="size-3 text-destructive" />
         )}
         <span className="text-xs">Sync: {formatLastSync(syncStatus.lastSync)}</span>
       </Badge>

@@ -1,5 +1,5 @@
-export const THEME_STORAGE_KEY = "afrobuiss-theme"
-export const THEME_DATA_STORAGE_KEY = "afrobuiss-theme-data"
+export const THEME_STORAGE_KEY = "app-theme"
+export const THEME_DATA_STORAGE_KEY = "app-theme-data"
 
 export type ThemeOption = "light" | "dark" | "system"
 

@@ -23,7 +23,7 @@ export function LoginForm() {
       email: string
       password: string
     }) => {
-      return apiClient.get("/v1/auth/csrf-cookie").then(() => apiClient.post("/api/v1/auth/login", data))
+      return apiClient.get("/v1/auth/csrf-cookie").then(() => apiClient.post("/v1/auth/login", data))
     },
     onSuccess: () => {
       toast.success("Success!", {

@@ -5,7 +5,7 @@ import { MobileNav } from "@/components/mobile-nav"
 
 const userPosts = [
   {
-    id: "1",
+    id: 1,
     user: {
       name: "John Doe",
       username: "@johndoe",
@@ -20,7 +20,7 @@ const userPosts = [
     isReposted: false,
   },
   {
-    id: "2",
+    id: 2,
     user: {
       name: "John Doe",
       username: "@johndoe",
@@ -42,14 +42,14 @@ export default function ProfilePage() {
     <div className="min-h-screen bg-background">
       <div className="flex max-w-7xl mx-auto">
         {/* Sidebar - Hidden on mobile */}
-        <div className="hidden lg:block w-64 shrink-0">
+        <div className="hidden lg:block w-64 shrink-0 h-screen sticky top-0">
           <Sidebar />
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 border-x border-border">
+        <div className="flex-1 border-x">
           {/* Header */}
-          <div className="sticky top-0 bg-background/80 backdrop-blur-md border-b border-border p-4">
+          <div className="sticky top-0 bg-background/80 backdrop-blur-md border-b p-4">
             <h1 className="text-xl font-bold text-foreground">Profile</h1>
           </div>
 
@@ -67,8 +67,10 @@ export default function ProfilePage() {
         </div>
 
         {/* Right Panel - Hidden on mobile and tablet */}
-        <div className="hidden xl:block w-80 p-4">
-          <div className="space-y-4">{/* Additional profile info or suggestions could go here */}</div>
+        <div className="hidden xl:block w-80 p-4 h-screen sticky top-0 overflow-y-scroll">
+          <div className="space-y-4">
+            {/* Additional profile info or suggestions could go here */}
+          </div>
         </div>
       </div>
 
@@ -77,5 +79,5 @@ export default function ProfilePage() {
         <MobileNav activeLink="profile" />
       </div>
     </div>
-  )
+  );
 }

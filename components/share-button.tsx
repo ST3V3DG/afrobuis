@@ -6,7 +6,7 @@ export default function ShareButton() {
     <Button
       variant="ghost"
       size="sm"
-      className="text-muted-foreground hover:text-primary hover:bg-primary/10 cursor-pointer"
+      className="text-muted-foreground hover:text-sky-600 hover:bg-sky-600/10 cursor-pointer"
     >
       <Share className="size-5" />
     </Button>

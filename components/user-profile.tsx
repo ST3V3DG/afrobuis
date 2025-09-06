@@ -19,17 +19,17 @@ export function UserProfile() {
   return (
     <div className="space-y-4">
       {/* Cover Photo */}
-      <div className="h-48 bg-gradient-to-r from-primary/20 to-primary/40 rounded-lg"></div>
+      <div className="h-48 bg-gradient-to-r from-primary/20 to-primary/40 rounded-xs"></div>
 
       {/* Profile Info */}
-      <Card className="relative -mt-16">
+      <Card className="relative -mt-16 rounded-xs">
         <CardHeader className="pb-2">
           <div className="flex justify-between items-start">
             <Avatar className="h-24 w-24 border-4 border-background">
               <AvatarImage src="/placeholder.svg?height=96&width=96" />
               <AvatarFallback className="bg-muted text-muted-foreground text-2xl">JD</AvatarFallback>
             </Avatar>
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">Edit Profile</Button>
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs">Edit Profile</Button>
           </div>
 
           <div className="space-y-2">

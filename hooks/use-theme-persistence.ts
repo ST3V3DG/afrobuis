@@ -19,7 +19,7 @@ export function useThemePersistence() {
         timestamp: Date.now(),
         userAgent: navigator.userAgent,
       }
-      localStorage.setItem("afrobuiss-theme-data", JSON.stringify(themeData))
+      localStorage.setItem("app-theme-data", JSON.stringify(themeData))
     }
   }, [theme, mounted])
 
@@ -27,7 +27,7 @@ export function useThemePersistence() {
   useEffect(() => {
     if (mounted) {
       try {
-        const savedThemeData = localStorage.getItem("afrobuiss-theme-data")
+        const savedThemeData = localStorage.getItem("app-theme-data")
         if (savedThemeData) {
           const { theme: savedTheme } = JSON.parse(savedThemeData)
           if (savedTheme && savedTheme !== theme) {

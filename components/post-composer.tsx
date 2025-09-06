@@ -6,12 +6,12 @@ import { Textarea } from "@/components/ui/textarea"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ImageIcon, Smile, Calendar, MapPin } from "lucide-react"
 
-interface PostComposerProps {
-  onPost?: (content: string) => void
-}
+type PostComposerProps = {
+  onPost?: (content: string) => void;
+};
 
 export function PostComposer({ onPost }: PostComposerProps) {
-  const [content, setContent] = useState("")
+  const [content, setContent] = useState<string>("")
 
   const handleSubmit = () => {
     if (content.trim()) {
@@ -21,7 +21,7 @@ export function PostComposer({ onPost }: PostComposerProps) {
   }
 
   return (
-    <div className="border-b border-border p-4 bg-card">
+    <div className="border-b p-4 bg-card">
       <div className="flex space-x-3">
         <Avatar>
           <AvatarImage src="/placeholder.svg?height=40&width=40" />
@@ -32,7 +32,7 @@ export function PostComposer({ onPost }: PostComposerProps) {
             placeholder="What's happening?"
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="bg-transparent border-none text-xl placeholder:text-muted-foreground resize-none min-h-[120px] focus-visible:ring-0 text-foreground"
+            className="bg-transparent border-none text-xl placeholder:text-muted-foreground resize-none min-h-[120px] rounded-none focus-visible:ring-0 text-foreground"
           />
 
           <div className="flex items-center justify-between mt-4">
@@ -70,7 +70,7 @@ export function PostComposer({ onPost }: PostComposerProps) {
             <Button
               onClick={handleSubmit}
               disabled={!content.trim()}
-              className="bg-primary hover:bg-primary/90 rounded px-6 cursor-pointer text-primary-foreground"
+              className="bg-primary hover:bg-primary/90 rounded-xs cursor-pointer text-primary-foreground"
             >
               Post
             </Button>

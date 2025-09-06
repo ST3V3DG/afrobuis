@@ -14,9 +14,9 @@ import { ArrowLeft, Mail } from "lucide-react"
 import { apiClient } from "@/lib/axios"
 import type { AxiosError } from "axios"
 
-interface ForgotPasswordFormData {
-  email: string
-}
+export type ForgotPasswordFormData = {
+  email: string;
+};
 
 export function ForgotPasswordForm() {
   const [emailSent, setEmailSent] = useState(false)
@@ -50,7 +50,7 @@ export function ForgotPasswordForm() {
 
   if (emailSent) {
     return (
-      <Card className="border-border bg-card shadow-lg">
+      <Card className="bg-card shadow-lg">
         <CardHeader className="text-center space-y-4">
           <div className="mx-auto w-16 h-16 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center">
             <Mail className="w-8 h-8 text-primary" />
@@ -85,7 +85,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <Card className="border-border bg-card shadow-lg">
+    <Card className=" bg-card shadow-lg">
       <CardHeader className="text-center space-y-4">
         <div className="mx-auto w-16 h-16 bg-primary rounded-full flex items-center justify-center">
           <span className="text-primary-foreground font-bold text-xl">A</span>
