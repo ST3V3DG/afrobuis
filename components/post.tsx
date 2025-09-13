@@ -1,18 +1,28 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { MoreHorizontal } from "lucide-react"
+import { Bookmark, CircleSlashed, HandPlatter, MoreHorizontal } from "lucide-react"
 import LikeButton from "./like-button"
 import CommentButton from "./comment-button"
 import RepostButton from "./repost-button"
 import ShareButton from "./share-button"
 import type { PostProps } from "@/lib/types"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Post({ post }: PostProps) {
   return (
     <div className="p-4 hover:bg-muted/50 transition-colors cursor-pointer">
       <div className="flex space-x-3">
         <Avatar>
-          <AvatarImage src={post.user.avatar || "/placeholder.svg?height=40&width=40"} />
+          <AvatarImage
+            src={post.user.avatar || "/placeholder.svg?height=40&width=40"}
+          />
           <AvatarFallback className="bg-muted text-muted-foreground">
             {post.user.name
               .split(" ")
@@ -28,14 +38,38 @@ export function Post({ post }: PostProps) {
             <span className="text-muted-foreground">·</span>
             <span className="text-muted-foreground">{post.timestamp}</span>
             <div className="ml-auto">
-              <Button variant="ghost" size="sm">
-                <MoreHorizontal className="size-4" />
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger>
+                  <MoreHorizontal className="size-4 cursor-pointer" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="rounded-xs">
+                  <DropdownMenuItem className="p-0">
+                    <Button
+                      variant="link"
+                      className="w-full p-0 cursor-pointer justify-start"
+                    >
+                      <Bookmark className="mr-1" />
+                      Register
+                    </Button>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="p-0">
+                    <Button
+                      variant="link"
+                      className="w-full p-0 cursor-pointer justify-start"
+                    >
+                      <CircleSlashed className="mr-1" />
+                      Not interested
+                    </Button>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
 
           <div className="mt-2">
-            <p className="text-foreground whitespace-pre-wrap">{post.content}</p>
+            <p className="text-foreground whitespace-pre-wrap">
+              {post.content}
+            </p>
           </div>
 
           <div className="flex items-center justify-between mt-4 max-w-md">
@@ -47,5 +81,5 @@ export function Post({ post }: PostProps) {
         </div>
       </div>
     </div>
-  )
+  );
 }

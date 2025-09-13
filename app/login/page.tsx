@@ -6,9 +6,9 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <Card className="bg-card shadow-lg">
+        <Card className="rounded-xs bg-card shadow-lg">
           <CardHeader className="text-center space-y-4">
-            <div className="mx-auto w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+            <div className="mx-auto size-16 bg-primary rounded-full flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-xl">
                 A
               </span>

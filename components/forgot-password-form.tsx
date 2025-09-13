@@ -52,8 +52,8 @@ export function ForgotPasswordForm() {
     return (
       <Card className="bg-card shadow-lg">
         <CardHeader className="text-center space-y-4">
-          <div className="mx-auto w-16 h-16 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center">
-            <Mail className="w-8 h-8 text-primary" />
+          <div className="mx-auto size-16 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center">
+            <Mail className="size-8 text-primary" />
           </div>
           <div>
             <CardTitle className="text-2xl text-foreground">Check your email</CardTitle>
@@ -75,7 +75,7 @@ export function ForgotPasswordForm() {
           </div>
           <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
             <Link href="/login">
-              <ArrowLeft className="w-4 h-4 mr-2" />
+              <ArrowLeft className="size-4 mr-2" />
               Back to login
             </Link>
           </Button>
@@ -85,9 +85,9 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <Card className=" bg-card shadow-lg">
+    <Card className="rounded-xs bg-card shadow-lg">
       <CardHeader className="text-center space-y-4">
-        <div className="mx-auto w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+        <div className="mx-auto size-16 bg-primary rounded-full flex items-center justify-center">
           <span className="text-primary-foreground font-bold text-xl">A</span>
         </div>
         <div>
@@ -131,7 +131,7 @@ export function ForgotPasswordForm() {
                   onChange={(e) => field.handleChange(e.target.value)}
                   type="email"
                   placeholder="Enter your email address"
-                  className={`bg-background border-input text-foreground placeholder:text-muted-foreground ${
+                  className={`bg-background border-input text-foreground placeholder:text-muted-foreground rounded-xs ${
                     field.state.meta.errors.length > 0 ? "border-destructive" : ""
                   }`}
                 />
@@ -144,7 +144,7 @@ export function ForgotPasswordForm() {
 
           <Button
             type="submit"
-            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
             disabled={forgotPasswordMutation.isPending}
           >
             {forgotPasswordMutation.isPending ? (
@@ -160,7 +160,7 @@ export function ForgotPasswordForm() {
           <div className="text-center">
             <Button asChild variant="link" className="text-sm text-muted-foreground hover:text-foreground">
               <Link href="/login">
-                <ArrowLeft className="w-4 h-4 mr-1" />
+                <ArrowLeft className="size-4 mr-1" />
                 Back to login
               </Link>
             </Button>

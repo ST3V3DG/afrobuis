@@ -3,9 +3,10 @@ export type User = {
   name: string;
   username: string;
   avatar: string;
+  phone: string;
   email?: string;
   bio?: string;
-  location?: string;
+  adresse?: string;
   website?: string;
   birthdate?: string;
   joined?: string;

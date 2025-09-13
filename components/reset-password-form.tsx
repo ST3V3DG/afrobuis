@@ -72,7 +72,7 @@ export function ResetPasswordForm() {
 
   if (!token || !email) {
     return (
-      <Card className="bg-card shadow-lg">
+      <Card className="bg-card shadow-lg rounded-xs">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl text-foreground">
             Invalid Reset Link
@@ -84,7 +84,7 @@ export function ResetPasswordForm() {
         <CardContent>
           <Button
             asChild
-            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
           >
             <Link href="/forgot-password">Request new reset link</Link>
           </Button>
@@ -95,10 +95,10 @@ export function ResetPasswordForm() {
 
   if (resetSuccess) {
     return (
-      <Card className="bg-card shadow-lg">
+      <Card className="bg-card shadow-lg rounded-xs">
         <CardHeader className="text-center space-y-4">
-          <div className="mx-auto w-16 h-16 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center">
-            <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
+          <div className="mx-auto size-16 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center">
+            <CheckCircle className="size-8 text-green-600 dark:text-green-400" />
           </div>
           <div>
             <CardTitle className="text-2xl text-foreground">
@@ -113,7 +113,7 @@ export function ResetPasswordForm() {
         <CardContent>
           <Button
             asChild
-            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
           >
             <Link href="/login">Continue to login</Link>
           </Button>
@@ -123,9 +123,9 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <Card className="bg-card shadow-lg">
+    <Card className="bg-card shadow-lg rounded-xs">
       <CardHeader className="text-center space-y-4">
-        <div className="mx-auto w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+        <div className="mx-auto size-16 bg-primary rounded-full flex items-center justify-center">
           <span className="text-primary-foreground font-bold text-xl">A</span>
         </div>
         <div>
@@ -171,7 +171,7 @@ export function ResetPasswordForm() {
                     onChange={(e) => field.handleChange(e.target.value)}
                     type={showPassword ? "text" : "password"}
                     placeholder="Enter your new password"
-                    className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 ${
+                    className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-xs ${
                       field.state.meta.errors.length > 0
                         ? "border-destructive"
                         : ""
@@ -185,9 +185,9 @@ export function ResetPasswordForm() {
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
+                      <EyeOff className="size-4" />
                     ) : (
-                      <Eye className="h-4 w-4" />
+                      <Eye className="size-4" />
                     )}
                   </Button>
                 </div>
@@ -225,7 +225,7 @@ export function ResetPasswordForm() {
                     onChange={(e) => field.handleChange(e.target.value)}
                     type={showConfirmPassword ? "text" : "password"}
                     placeholder="Confirm your new password"
-                    className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 ${
+                    className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-xs ${
                       field.state.meta.errors.length > 0
                         ? "border-destructive"
                         : ""
@@ -239,9 +239,9 @@ export function ResetPasswordForm() {
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   >
                     {showConfirmPassword ? (
-                      <EyeOff className="h-4 w-4" />
+                      <EyeOff className="size-4" />
                     ) : (
-                      <Eye className="h-4 w-4" />
+                      <Eye className="size-4" />
                     )}
                   </Button>
                 </div>
@@ -256,7 +256,7 @@ export function ResetPasswordForm() {
 
           <Button
             type="submit"
-            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
             disabled={resetPasswordMutation.isPending}
           >
             {resetPasswordMutation.isPending ? (

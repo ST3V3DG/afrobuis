@@ -9,10 +9,10 @@ import { Eye, EyeOff } from "lucide-react"
 import { toast } from "sonner"
 import Loader from "./loader"
 import { useMutation } from "@tanstack/react-query"
-import { apiClient } from "@/lib/axios"
 import { Label } from "./ui/label"
 import type { AxiosError } from "axios"
 import { useRouter } from "next/navigation"
+import { Login } from "./server/user"
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false)
@@ -23,7 +23,7 @@ export function LoginForm() {
       email: string
       password: string
     }) => {
-      return apiClient.get("/v1/auth/csrf-cookie").then(() => apiClient.post("/v1/auth/login", data))
+      return Login(data);
     },
     onSuccess: () => {
       toast.success("Success!", {
@@ -86,7 +86,7 @@ export function LoginForm() {
               value={field.state.value}
               onBlur={field.handleBlur}
               onChange={(e) => field.handleChange(e.target.value)}
-              className={`bg-background border-input text-foreground placeholder:text-muted-foreground ${
+              className={`bg-background border-input text-foreground placeholder:text-muted-foreground rounded-xs ${
                 !field.state.meta.isValid ? "border-destructive" : ""
               }`}
             />
@@ -121,7 +121,7 @@ export function LoginForm() {
                 value={field.state.value}
                 onBlur={field.handleBlur}
                 onChange={(e) => field.handleChange(e.target.value)}
-                className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 ${
+                className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-xs ${
                   !field.state.meta.isValid ? "border-destructive" : ""
                 }`}
               />
@@ -141,7 +141,7 @@ export function LoginForm() {
       </form.Field>
 
       <Button
-        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer rounded-xs"
         type="submit"
         disabled={loginMutation.isPending}
       >

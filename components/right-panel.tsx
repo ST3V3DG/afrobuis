@@ -20,7 +20,7 @@ export function RightPanel() {
   return (
     <div className="w-80 p-4 space-y-4">
       {/* Trending Topics */}
-      <Card>
+      <Card className="rounded-xs">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
             <TrendingUp className="size-5 text-primary" />
@@ -29,7 +29,10 @@ export function RightPanel() {
         </CardHeader>
         <CardContent className="space-y-3">
           {trendingTopics.map((topic, index) => (
-            <div key={index} className="hover:bg-muted p-2 rounded-xs cursor-pointer">
+            <div
+              key={index}
+              className="hover:bg-muted p-2 rounded-xs cursor-pointer"
+            >
               <p className="font-semibold text-foreground">{topic.tag}</p>
               <p className="text-sm text-muted-foreground">{topic.posts}</p>
             </div>
@@ -38,7 +41,7 @@ export function RightPanel() {
       </Card>
 
       {/* Who to Follow */}
-      <Card>
+      <Card className="rounded-xs">
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
             <Users className="size-5 text-primary" />
@@ -65,7 +68,10 @@ export function RightPanel() {
                   </p>
                 </div>
               </div>
-              <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+              <Button
+                size="sm"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs"
+              >
                 Follow
               </Button>
             </div>
@@ -73,5 +79,5 @@ export function RightPanel() {
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

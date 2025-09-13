@@ -3,6 +3,14 @@ import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Home, Search, Bell, Mail, Bookmark, User, MoreHorizontal } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Sidebar() {
   const menuItems = [
@@ -67,7 +75,19 @@ export function Sidebar() {
         </Link>
         <div className="flex items-center space-x-2">
           <ThemeToggle />
-          <MoreHorizontal className="size-5 text-muted-foreground group-hover:text-primary-foreground" />
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <MoreHorizontal className="size-5 text-muted-foreground group-hover:text-primary-foreground" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="rounded-xs">
+              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Profile</DropdownMenuItem>
+              <DropdownMenuItem>Billing</DropdownMenuItem>
+              <DropdownMenuItem>Team</DropdownMenuItem>
+              <DropdownMenuItem>Subscription</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </div>

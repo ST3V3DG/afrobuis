@@ -35,7 +35,9 @@ export default function ExplorePage() {
         <div className="flex-1 border-x">
           {/* Header */}
           <div className="sticky grid grid-cols-2 justify-between top-0 bg-background/80 backdrop-blur-md border-b p-4">
-            <h1 className="text-xl font-bold text-foreground mb-4 hidden lg:block">Explore</h1>
+            <h1 className="text-xl font-bold text-foreground mb-4 hidden lg:block">
+              Explore
+            </h1>
             <span className="text-xl font-bold text-primary lg:hidden">
               {process.env.NEXT_PUBLIC_APP_NAME}
             </span>
@@ -137,25 +139,25 @@ export default function ExplorePage() {
               <CardContent className="space-y-2">
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-transparent"
+                  className="w-full justify-start bg-transparent rounded-xs"
                 >
                   Technology
                 </Button>
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-transparent"
+                  className="w-full justify-start bg-transparent rounded-xs"
                 >
                   Business
                 </Button>
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-transparent"
+                  className="w-full justify-start bg-transparent rounded-xs"
                 >
                   Culture
                 </Button>
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-transparent"
+                  className="w-full justify-start bg-transparent rounded-xs"
                 >
                   Sports
                 </Button>
