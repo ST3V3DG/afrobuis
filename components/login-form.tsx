@@ -6,15 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { toast } from "sonner";
+// import { toast } from "sonner";
 import Loader from "./loader";
 import { useMutation } from "@tanstack/react-query";
 import { Label } from "./ui/label";
-import type { AxiosError } from "axios";
-import { useRouter, useSearchParams } from "next/navigation";
+// import type { AxiosError } from "axios";
+// import { useRouter, useSearchParams } from "next/navigation";
 // import { login } from "@/server/user";
 import { apiClient } from "@/lib/axios";
-import { getAuthUser } from "@/server/user";
+// import { getAuthUser } from "@/server/user";
 
 export type LoginFormData = {
   email: string;
@@ -23,9 +23,9 @@ export type LoginFormData = {
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState<Boolean>(false);
-  const searchParams = useSearchParams();
-  const returnTo = searchParams.get("returnTo") || "/";
-  const router = useRouter();
+  // const searchParams = useSearchParams();
+  // const returnTo = searchParams.get("returnTo") || "/";
+  // const router = useRouter();
 
   const loginMutation = useMutation({
     mutationFn: async (data: LoginFormData) => {
