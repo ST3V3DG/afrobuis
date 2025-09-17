@@ -1,43 +1,58 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useForm } from "@tanstack/react-form"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { useState } from "react"
-import { Eye, EyeOff } from "lucide-react"
-import { toast } from "sonner"
-import Loader from "./loader"
-import { useMutation } from "@tanstack/react-query"
-import { Label } from "./ui/label"
-import type { AxiosError } from "axios"
-import { useRouter } from "next/navigation"
-import { Login } from "./server/user"
+import Link from "next/link";
+import { useForm } from "@tanstack/react-form";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { toast } from "sonner";
+import Loader from "./loader";
+import { useMutation } from "@tanstack/react-query";
+import { Label } from "./ui/label";
+import type { AxiosError } from "axios";
+import { useRouter, useSearchParams } from "next/navigation";
+// import { login } from "@/server/user";
+import { apiClient } from "@/lib/axios";
+import { getAuthUser } from "@/server/user";
+
+export type LoginFormData = {
+  email: string;
+  password: string;
+};
 
 export function LoginForm() {
-  const [showPassword, setShowPassword] = useState(false)
-  const router = useRouter()
+  const [showPassword, setShowPassword] = useState<Boolean>(false);
+  const searchParams = useSearchParams();
+  const returnTo = searchParams.get("returnTo") || "/";
+  const router = useRouter();
 
   const loginMutation = useMutation({
-    mutationFn: (data: {
-      email: string
-      password: string
-    }) => {
-      return Login(data);
+    mutationFn: async (data: LoginFormData) => {
+      const response = await apiClient.post("/v1/auth/login", data);
+      return response.data;
     },
-    onSuccess: () => {
-      toast.success("Success!", {
-        description: "Logged in successfully.",
-      })
-      // Redirect to home page after successful login
-      router.push("/")
-    },
-    onError: (error: AxiosError<{ message: string }>) => {
-      toast.error("Login failed", {
-        description: error.response?.data?.message || "Invalid credentials",
-      })
-    },
-  })
+    // onSuccess: (response) => {
+    //   if (response.status === 'success') {
+    //     toast.success("Success!", {
+    //       description: "User logged in.",
+    //     });
+    //     document.cookie = `token=${response.data.access_token}`;
+    //     router.push(String(returnTo));
+    //     // router.refresh();
+    //     // console.log(String(returnTo));      
+    //   } else {
+    //     toast.error("Login failed", {
+    //       description: response.message || "Invalid credentials.",
+    //     });
+    //   }
+    // },
+    // onError: (error: AxiosError<{ message: string }>) => {
+    //   toast.error("Login failed", {
+    //     description: error.message || "Invalid credentials",
+    //   });
+    // },
+  });
 
   const form = useForm({
     defaultValues: {
@@ -45,25 +60,18 @@ export function LoginForm() {
       password: "",
     },
     onSubmit: async (value) => {
-      try {
-        loginMutation.mutate({
-          email: value.value.email,
-          password: value.value.password,
-        })
-      } catch (error) {
-        console.error("Error logging in:", error)
-        toast.error("Login failed", {
-          description: "Something went wrong.",
-        })
-      }
+      loginMutation.mutate({
+        email: value.value.email,
+        password: value.value.password,
+      });
     },
-  })
+  });
 
   return (
     <form
       onSubmit={(e) => {
-        e.preventDefault()
-        form.handleSubmit()
+        e.preventDefault();
+        form.handleSubmit();
       }}
       className="space-y-4"
     >
@@ -71,7 +79,11 @@ export function LoginForm() {
         name="email"
         validators={{
           onSubmitAsync: async ({ value }) =>
-            !value ? "The email field is required" : !/\S+@\S+\.\S+/.test(value) ? "Enter a valid email" : undefined,
+            !value
+              ? "The email field is required"
+              : !/\S+@\S+\.\S+/.test(value)
+                ? "Enter a valid email"
+                : undefined,
         }}
       >
         {(field) => (
@@ -91,7 +103,9 @@ export function LoginForm() {
               }`}
             />
             {!field.state.meta.isValid && (
-              <p className="text-sm text-destructive">{field.state.meta.errors.join(", ")}</p>
+              <p className="text-sm text-destructive">
+                {field.state.meta.errors.join(", ")}
+              </p>
             )}
           </div>
         )}
@@ -100,7 +114,8 @@ export function LoginForm() {
       <form.Field
         name="password"
         validators={{
-          onSubmitAsync: async ({ value }) => (!value ? "The password field is required" : undefined),
+          onSubmitAsync: async ({ value }) =>
+            !value ? "The password field is required" : undefined,
         }}
       >
         {(field) => (
@@ -109,7 +124,10 @@ export function LoginForm() {
               <Label htmlFor={field.name} className="text-foreground">
                 Password:
               </Label>
-              <Link href="/forgot-password" className="text-sm text-primary hover:text-primary/80 hover:underline">
+              <Link
+                href="/forgot-password"
+                className="text-sm text-primary hover:text-primary/80 hover:underline"
+              >
                 Forgot password?
               </Link>
             </div>
@@ -130,11 +148,17 @@ export function LoginForm() {
                 className="flex absolute inset-y-0 right-0 items-center px-3 hover:cursor-pointer text-muted-foreground hover:text-foreground"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                {showPassword ? (
+                  <EyeOff className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
               </button>
             </div>
             {!field.state.meta.isValid && (
-              <p className="text-sm text-destructive">{field.state.meta.errors.join(", ")}</p>
+              <p className="text-sm text-destructive">
+                {field.state.meta.errors.join(", ")}
+              </p>
             )}
           </div>
         )}
@@ -148,5 +172,5 @@ export function LoginForm() {
         {loginMutation.isPending ? <Loader size="sm" /> : "Sign In"}
       </Button>
     </form>
-  )
+  );
 }

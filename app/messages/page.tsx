@@ -1,12 +1,13 @@
-"use client"
+"use client";
 
-import { Sidebar } from "@/components/sidebar"
-import { MobileNav } from "@/components/mobile-nav"
-import { Search, Send, MoreHorizontal } from "lucide-react"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { useState } from "react"
+import { Sidebar } from "@/components/sidebar";
+import { MobileNav } from "@/components/mobile-nav";
+import { Search, Send, MoreHorizontal } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useState } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const conversations = [
   {
@@ -36,10 +37,16 @@ const conversations = [
     time: "3h",
     unread: true,
   },
-]
+];
 
 const messages = [
-  { id: 1, sender: "Sarah Johnson", content: "Hey! How's the new project going?", time: "2:30 PM", isOwn: false },
+  {
+    id: 1,
+    sender: "Sarah Johnson",
+    content: "Hey! How's the new project going?",
+    time: "2:30 PM",
+    isOwn: false,
+  },
   {
     id: 2,
     sender: "You",
@@ -54,19 +61,27 @@ const messages = [
     time: "2:33 PM",
     isOwn: false,
   },
-  { id: 4, sender: "You", content: "I'll share some screenshots with you later today.", time: "2:35 PM", isOwn: true },
-]
+  {
+    id: 4,
+    sender: "You",
+    content: "I'll share some screenshots with you later today.",
+    time: "2:35 PM",
+    isOwn: true,
+  },
+];
 
 export default function MessagesPage() {
-  const [selectedConversation, setSelectedConversation] = useState(conversations[0])
-  const [newMessage, setNewMessage] = useState<string>("")
+  const [selectedConversation, setSelectedConversation] = useState(
+    conversations[0]
+  );
+  const [newMessage, setNewMessage] = useState<string>("");
 
   const handleSendMessage = () => {
     if (newMessage.trim()) {
       // Handle sending message
-      setNewMessage("")
+      setNewMessage("");
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -82,14 +97,21 @@ export default function MessagesPage() {
           <div className="w-80 border-r">
             {/* Header */}
             <div className="sticky top-0 bg-background border-b p-4">
-              <h1 className="text-xl font-bold text-foreground mb-4">
-                Messages
-              </h1>
-              <div className="relative">
+              <div className="flex items-center justify-between lg:justify-start space-x-3">
+                {/* <Bell className="size-6 text-primary hidden lg:block" /> */}
+                <h1 className="text-xl font-bold text-foreground hidden lg:block">
+                  Messages
+                </h1>
+                <span className="text-xl font-bold text-primary lg:hidden">
+                  {process.env.NEXT_PUBLIC_APP_NAME}
+                </span>
+                <ThemeToggle className="lg:hidden" />
+              </div>
+              <div className="relative w-full mt-4">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground size-4" />
                 <Input
                   placeholder="Search messages"
-                  className="pl-10 bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary"
+                  className="pl-10 bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
                 />
               </div>
             </div>
@@ -132,7 +154,7 @@ export default function MessagesPage() {
                           {conversation.lastMessage}
                         </p>
                         {conversation.unread && (
-                          <div className="w-2 h-2 bg-primary rounded-full"></div>
+                          <div className="size-2 bg-primary rounded-full"></div>
                         )}
                       </div>
                     </div>

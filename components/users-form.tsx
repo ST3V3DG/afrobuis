@@ -8,7 +8,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import Loader from "./loader";
 import { useMutation } from "@tanstack/react-query";
-import { registerUser, updateUser } from "./server/user";
+import { registerUser, updateUser } from "../server/user";
 import { Label } from "./ui/label";
 import type { AxiosError } from "axios";
 import { User } from "@/lib/types";
@@ -18,42 +18,50 @@ export type UserFormProps = {
   operation: "create" | "update";
 };
 
+export type CreateUserFormData = {
+  name: string;
+  email: string;
+  phone: string;
+  adresse: string;
+  password: string;
+  password_confirmation: string;
+};
+
+export type UpdateUserFormData = {
+  id: string;
+  name: string;
+  email: string;
+  password?: string;
+  password_confirmation?: string;
+};
+
 export default function UsersForm({ data, operation }: UserFormProps) {
   const [showPassword, setShowPassword] = useState(false);
 
   const createMutation = useMutation({
-    mutationFn: async (data: {
-      name: string;
-      email: string;
-      phone: string;
-      adresse: string;
-      password: string;
-      password_confirmation: string;
-    }) => {
+    mutationFn: async (data: CreateUserFormData) => {
       return await registerUser(data);
     },
-    onSuccess: () => {
+    onSuccess: (response) => {
       toast.success("Success!", {
         description: "User created successfully.",
       });
       // Reset form after successful creation
       form.reset();
+
+      console.log(response);
     },
     onError: (error: AxiosError<{ message: string }>) => {
       toast.error("Operation failed", {
-        description: error.response?.data?.message,
+        description: error.message || "Failed to register the user.",
       });
+
+      console.log(error.message);
     },
   });
 
   const updateMutation = useMutation({
-    mutationFn: async (data: {
-      id: string;
-      name: string;
-      email: string;
-      password?: string;
-      password_confirmation?: string;
-    }) => {
+    mutationFn: async (data: UpdateUserFormData) => {
       return await updateUser(data);
     },
     onSuccess: () => {
@@ -78,39 +86,29 @@ export default function UsersForm({ data, operation }: UserFormProps) {
       password_confirmation: "",
     },
     onSubmit: async (value) => {
-      try {
-        if (operation === "update") {
-          if (!data || typeof data.id !== "number") {
-            toast.error("Error!", {
-              description: "User ID is missing for update.",
-            });
-            return;
-          }
-
-          updateMutation.mutate({
-            id: String(data.id),
-            name: value.value.name,
-            email: value.value.email,
-            password: value.value.password,
-            password_confirmation: value.value.password_confirmation,
+      if (operation === "update") {
+        if (!data || typeof data.id !== "number") {
+          toast.error("Error!", {
+            description: "User ID is missing for update.",
           });
-        } else if (operation === "create") {
-          createMutation.mutate({
-            name: value.value.name,
-            email: value.value.email,
-            phone: value.value.phone,
-            adresse: value.value.adresse,
-            password: value.value.password,
-            password_confirmation: value.value.password_confirmation,
-          });
+          return;
         }
-      } catch (error) {
-        console.error(
-          `Error ${operation === "create" ? "creating" : "updating"} user:`,
-          error
-        );
-        toast.error("Operation failed", {
-          description: "Something went wrong.",
+
+        updateMutation.mutate({
+          id: String(data.id),
+          name: value.value.name,
+          email: value.value.email,
+          password: value.value.password,
+          password_confirmation: value.value.password_confirmation,
+        });
+      } else if (operation === "create") {
+        createMutation.mutate({
+          name: value.value.name,
+          email: value.value.email,
+          phone: value.value.phone,
+          adresse: value.value.adresse,
+          password: value.value.password,
+          password_confirmation: value.value.password_confirmation,
         });
       }
     },
@@ -131,8 +129,8 @@ export default function UsersForm({ data, operation }: UserFormProps) {
             !value
               ? "The name field is required"
               : value.length < 4
-              ? "The name field should have minimum 4 characters"
-              : undefined,
+                ? "The name field should have minimum 4 characters"
+                : undefined,
         }}
       >
         {(field) => (
@@ -162,8 +160,8 @@ export default function UsersForm({ data, operation }: UserFormProps) {
             !value
               ? "The email field is required"
               : !/\S+@\S+\.\S+/.test(value)
-              ? "Enter a valid email"
-              : undefined,
+                ? "Enter a valid email"
+                : undefined,
         }}
       >
         {(field) => (
@@ -255,8 +253,8 @@ export default function UsersForm({ data, operation }: UserFormProps) {
             !value && operation === "create"
               ? "The password field is required"
               : value && value.length < 8
-              ? "The password field should have minimum 8 characters"
-              : undefined,
+                ? "The password field should have minimum 8 characters"
+                : undefined,
         }}
       >
         {(field) => (

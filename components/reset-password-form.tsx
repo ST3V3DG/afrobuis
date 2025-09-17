@@ -18,8 +18,8 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import Loader from "./loader";
 import { Eye, EyeOff, CheckCircle } from "lucide-react";
-import { apiClient } from "@/lib/axios";
 import type { AxiosError } from "axios";
+import { resetPassword } from "@/server/user";
 
 type ResetPasswordFormData = {
   password: string;
@@ -37,12 +37,7 @@ export function ResetPasswordForm() {
 
   const resetPasswordMutation = useMutation({
     mutationFn: async (data: ResetPasswordFormData) => {
-      const response = await apiClient.post("/reset-password", {
-        ...data,
-        token,
-        email,
-      });
-      return response.data;
+      resetPassword({ ...data, token: token!, email: email! });
     },
     onSuccess: () => {
       setResetSuccess(true);
@@ -54,7 +49,7 @@ export function ResetPasswordForm() {
     onError: (error: AxiosError<{ message: string }>) => {
       toast.error("Error", {
         description:
-          error.response?.data?.message ||
+          error.message ||
           "Failed to reset password. Please try again.",
       });
     },

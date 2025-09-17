@@ -11,11 +11,12 @@ import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
 import Loader from "./loader"
 import { ArrowLeft, Mail } from "lucide-react"
-import { apiClient } from "@/lib/axios"
 import type { AxiosError } from "axios"
+import { forgotPassword } from "@/server/user"
 
 export type ForgotPasswordFormData = {
   email: string;
+  user_id?: number;
 };
 
 export function ForgotPasswordForm() {
@@ -23,8 +24,7 @@ export function ForgotPasswordForm() {
 
   const forgotPasswordMutation = useMutation({
     mutationFn: async (data: ForgotPasswordFormData) => {
-      const response = await apiClient.post("/forgot-password", data)
-      return response.data
+      forgotPassword(data);
     },
     onSuccess: () => {
       setEmailSent(true)
@@ -34,7 +34,7 @@ export function ForgotPasswordForm() {
     },
     onError: (error: AxiosError<{ message: string }>) => {
       toast.error("Error", {
-        description: error.response?.data?.message || "Failed to send reset email. Please try again.",
+        description: error.message || "Failed to send reset email. Please try again.",
       })
     },
   })

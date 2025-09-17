@@ -5,18 +5,48 @@ import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ImageIcon, Smile, Calendar, MapPin } from "lucide-react"
+import { addAnnouncement } from "@/server/announcements"
+import { useMutation } from "@tanstack/react-query"
+import { AxiosError } from "axios"
+import { toast } from "sonner"
+import { apiClient } from "@/lib/axios"
 
-type PostComposerProps = {
-  onPost?: (content: string) => void;
+export type AddPostType = {
+  title: string;
+  content: string;
+  post_type: string;
+  tag: Number[]
 };
 
-export function PostComposer({ onPost }: PostComposerProps) {
+export function PostComposer() {
   const [content, setContent] = useState<string>("")
+
+  const addPostMutation = useMutation({
+    mutationFn: async (data: AddPostType) => {
+      const response = await apiClient.post("/v1/annonces", data);
+      return response.data;
+    },
+    onSuccess: () => {
+      toast.success("Success", {
+        description: "Post added.",
+      });
+    },
+    onError: (error: AxiosError<{ message: string }>) => {
+      toast.error("Error", {
+        description:
+          error.message || "Failed to send your post. Please try again.",
+      });
+    },
+  });
 
   const handleSubmit = () => {
     if (content.trim()) {
-      onPost?.(content)
-      setContent("")
+      addPostMutation.mutate({
+        title: "title",
+        content: content.trim(),
+        post_type: "annonce_marketplace",
+        tag: [1],
+      });
     }
   }
 
