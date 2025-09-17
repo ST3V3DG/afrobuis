@@ -2,7 +2,7 @@
 
 import { PostComposer } from "./post-composer"
 import { ThemeToggle } from "./theme-toggle"
-import PostsList from "./post-list";
+import PostsList from "./posts-list";
 
 export function Feed() {
   return (
