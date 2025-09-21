@@ -31,7 +31,6 @@ export async function login(data: LoginFormData) {
 
 export async function logout() {
   const response = await apiClient.post("/v1/auth/logout");
-  console.log(response);
   return response.data;
 }
 

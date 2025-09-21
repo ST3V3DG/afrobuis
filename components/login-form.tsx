@@ -6,14 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-// import { toast } from "sonner";
+import { toast } from "sonner";
 import Loader from "./loader";
 import { useMutation } from "@tanstack/react-query";
 import { Label } from "./ui/label";
-// import type { AxiosError } from "axios";
-// import { useRouter, useSearchParams } from "next/navigation";
-// import { login } from "@/server/user";
-import { apiClient } from "@/lib/axios";
+import type { AxiosError } from "axios";
+import { useRouter, useSearchParams } from "next/navigation";
+// import { apiClient } from "@/lib/axios";
+import { login } from "@/server/user";
 // import { getAuthUser } from "@/server/user";
 
 export type LoginFormData = {
@@ -23,35 +23,33 @@ export type LoginFormData = {
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState<Boolean>(false);
-  // const searchParams = useSearchParams();
-  // const returnTo = searchParams.get("returnTo") || "/";
-  // const router = useRouter();
+  const searchParams = useSearchParams();
+  const returnTo = searchParams.get("returnTo") || "/";
+  const router = useRouter();
 
   const loginMutation = useMutation({
     mutationFn: async (data: LoginFormData) => {
-      const response = await apiClient.post("/v1/auth/login", data);
-      return response.data;
+      const response = await login(data);
+      return response;
     },
-    // onSuccess: (response) => {
-    //   if (response.status === 'success') {
-    //     toast.success("Success!", {
-    //       description: "User logged in.",
-    //     });
-    //     document.cookie = `token=${response.data.access_token}`;
-    //     router.push(String(returnTo));
-    //     // router.refresh();
-    //     // console.log(String(returnTo));      
-    //   } else {
-    //     toast.error("Login failed", {
-    //       description: response.message || "Invalid credentials.",
-    //     });
-    //   }
-    // },
-    // onError: (error: AxiosError<{ message: string }>) => {
-    //   toast.error("Login failed", {
-    //     description: error.message || "Invalid credentials",
-    //   });
-    // },
+    onSuccess: (response) => {
+      if (response.status === 'success') {
+        toast.success("Success!", {
+          description: "User logged in.",
+        });
+        document.cookie = `token=${response.data.access_token}`;
+        router.push(String(returnTo));    
+      } else {
+        toast.error("Login failed", {
+          description: response.message || "Invalid credentials.",
+        });
+      }
+    },
+    onError: (error: AxiosError<{ message: string }>) => {
+      toast.error("Login failed", {
+        description: error.message || "Invalid credentials",
+      });
+    },
   });
 
   const form = useForm({

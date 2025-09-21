@@ -9,25 +9,12 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Separator } from "@/components/ui/separator"
 import { Heart, MessageCircle, Repeat2, Share, ImageIcon, Smile, MapPin } from "lucide-react"
 import { CommentItem } from "./comment-item"
+import { Post } from "@/lib/types"
 
 interface CommentDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  post: {
-    id: string
-    content: string
-    user: {
-      name: string
-      username: string
-      avatar: string
-    }
-    timestamp: string
-    likes: number
-    comments: number
-    reposts: number
-    isLiked: boolean
-    isReposted: boolean
-  }
+  post: Post
 }
 
 // Fake comments data with replies
@@ -193,17 +180,20 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] p-0 gap-0">
+      <DialogContent className="max-w-2xl overflow-y-scroll rounded-xs no-scrollbar max-h-[90vh] p-0 gap-0">
         <DialogHeader className="p-6 pb-0">
           <DialogTitle className="sr-only">Post Comments</DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-full rounded-xs">
           {/* Original Post */}
           <div className="p-6 pb-4">
             <div className="flex space-x-3">
-              <Avatar className="h-10 w-10 ring-2 ring-primary/10">
-                <AvatarImage src={post.user.avatar || "/placeholder.svg"} alt={post.user.name} />
+              <Avatar className="size-10 ring-2 ring-primary/10">
+                <AvatarImage
+                  src={post.user.avatar || "/placeholder.svg"}
+                  alt={post.user.name}
+                />
                 <AvatarFallback className="bg-primary/10 text-primary font-semibold">
                   {post.user.name.charAt(0)}
                 </AvatarFallback>
@@ -211,9 +201,13 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center space-x-2">
                   <h3 className="font-semibold text-sm">{post.user.name}</h3>
-                  <span className="text-muted-foreground text-sm">{post.user.username}</span>
+                  <span className="text-muted-foreground text-sm">
+                    {post.user.username}
+                  </span>
                   <span className="text-muted-foreground text-sm">·</span>
-                  <span className="text-muted-foreground text-sm">{post.timestamp}</span>
+                  <span className="text-muted-foreground text-sm">
+                    {post.timestamp}
+                  </span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed">{post.content}</p>
 
@@ -224,7 +218,7 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
                     size="sm"
                     className="text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors p-0"
                   >
-                    <MessageCircle className="h-4 w-4 mr-1" />
+                    <MessageCircle className="size-4 mr-1" />
                     <span className="text-xs">{post.comments}</span>
                   </Button>
                   <Button
@@ -232,7 +226,7 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
                     size="sm"
                     className={`hover:text-green-500 hover:bg-green-500/10 transition-colors p-0 ${post.isReposted ? "text-green-500" : "text-muted-foreground"}`}
                   >
-                    <Repeat2 className="h-4 w-4 mr-1" />
+                    <Repeat2 className="size-4 mr-1" />
                     <span className="text-xs">{post.reposts}</span>
                   </Button>
                   <Button
@@ -240,7 +234,9 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
                     size="sm"
                     className={`hover:text-red-500 hover:bg-red-500/10 transition-colors p-0 ${post.isLiked ? "text-red-500" : "text-muted-foreground"}`}
                   >
-                    <Heart className={`h-4 w-4 mr-1 ${post.isLiked ? "fill-current" : ""}`} />
+                    <Heart
+                      className={`size-4 mr-1 ${post.isLiked ? "fill-current" : ""}`}
+                    />
                     <span className="text-xs">{post.likes}</span>
                   </Button>
                   <Button
@@ -248,7 +244,7 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
                     size="sm"
                     className="text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors p-0"
                   >
-                    <Share className="h-4 w-4" />
+                    <Share className="size-4" />
                   </Button>
                 </div>
               </div>
@@ -260,13 +256,18 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
           {/* Enhanced Comment Input */}
           <div className="p-6 py-4">
             <div className="flex space-x-3">
-              <Avatar className="h-10 w-10 ring-2 ring-primary/20">
-                <AvatarImage src="/placeholder.svg?height=32&width=32" alt="You" />
-                <AvatarFallback className="bg-primary text-primary-foreground font-semibold">Y</AvatarFallback>
+              <Avatar className="size-10 ring-2 ring-primary/20">
+                <AvatarImage
+                  src="/placeholder.svg?height=32&width=32"
+                  alt="You"
+                />
+                <AvatarFallback className="bg-primary text-primary-foreground font-semibold">
+                  Y
+                </AvatarFallback>
               </Avatar>
               <div className="flex-1">
                 <div
-                  className={`relative transition-all duration-200 ${isFocused ? "ring-2 ring-primary/20 rounded-lg" : ""}`}
+                  className={`relative transition-all duration-200 ${isFocused ? "ring-2 ring-primary/20 rounded-xs" : ""}`}
                 >
                   <Textarea
                     placeholder="Post your reply"
@@ -274,7 +275,7 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
                     onChange={(e) => setComment(e.target.value)}
                     onFocus={() => setIsFocused(true)}
                     onBlur={() => setIsFocused(false)}
-                    className={`min-h-[100px] resize-none border-none p-3 text-base placeholder:text-muted-foreground focus-visible:ring-0 transition-all duration-200 ${
+                    className={`min-h-[100px] resize-none border-none p-3 text-base rounded-xs placeholder:text-muted-foreground focus-visible:ring-0 transition-all duration-200 ${
                       isFocused ? "bg-muted/30" : "bg-transparent"
                     }`}
                     maxLength={maxCharacters + 50} // Allow slight overflow for warning
@@ -306,33 +307,33 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-8 w-8 p-0 text-primary hover:bg-primary/10 transition-colors"
+                      className="size-8 p-0 text-primary hover:bg-primary/10 transition-colors rounded-xs"
                       disabled={isSubmitting}
                     >
-                      <ImageIcon className="h-4 w-4" />
+                      <ImageIcon className="size-4" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-8 w-8 p-0 text-primary hover:bg-primary/10 transition-colors"
+                      className="size-8 p-0 text-primary hover:bg-primary/10 transition-colors rounded-xs"
                       disabled={isSubmitting}
                     >
-                      <Smile className="h-4 w-4" />
+                      <Smile className="size-4" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-8 w-8 p-0 text-primary hover:bg-primary/10 transition-colors"
+                      className="size-8 p-0 text-primary hover:bg-primary/10 transition-colors rounded-xs"
                       disabled={isSubmitting}
                     >
-                      <MapPin className="h-4 w-4" />
+                      <MapPin className="size-4" />
                     </Button>
                   </div>
 
                   <Button
                     onClick={handleSubmit}
                     disabled={!comment.trim() || isSubmitting || isOverLimit}
-                    className={`px-6 py-2 font-semibold transition-all duration-200 ${
+                    className={`px-6 py-2 font-semibold transition-all duration-200 rounded-xs ${
                       comment.trim() && !isOverLimit
                         ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg"
                         : "bg-muted text-muted-foreground cursor-not-allowed"
@@ -352,7 +353,8 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
                 {/* Error message for character limit */}
                 {isOverLimit && (
                   <div className="mt-2 text-sm text-red-500 animate-in slide-in-from-top-1 duration-200">
-                    Your reply is too long. Please keep it under {maxCharacters} characters.
+                    Your reply is too long. Please keep it under {maxCharacters}{" "}
+                    characters.
                   </div>
                 )}
               </div>
@@ -378,5 +380,5 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
         </div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

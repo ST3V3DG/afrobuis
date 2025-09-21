@@ -9,7 +9,6 @@ import { addAnnouncement } from "@/server/announcements"
 import { useMutation } from "@tanstack/react-query"
 import { AxiosError } from "axios"
 import { toast } from "sonner"
-import { apiClient } from "@/lib/axios"
 
 export type AddPostType = {
   title: string;
@@ -23,8 +22,8 @@ export function PostComposer() {
 
   const addPostMutation = useMutation({
     mutationFn: async (data: AddPostType) => {
-      const response = await apiClient.post("/v1/annonces", data);
-      return response.data;
+      const response = await addAnnouncement(data);
+      return response;
     },
     onSuccess: () => {
       toast.success("Success", {
@@ -70,28 +69,28 @@ export function PostComposer() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-primary hover:text-primary/80 cursor-pointer hover:bg-primary/10"
+                className="text-primary hover:text-primary/80 cursor-pointer hover:bg-primary/10 rounded-xs"
               >
                 <ImageIcon className="size-5" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-primary hover:text-primary/80 cursor-pointer hover:bg-primary/10"
+                className="text-primary hover:text-primary/80 cursor-pointer hover:bg-primary/10 rounded-xs"
               >
                 <Smile className="size-5" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-primary hover:text-primary/80 cursor-pointer hover:bg-primary/10"
+                className="text-primary hover:text-primary/80 cursor-pointer hover:bg-primary/10 rounded-xs"
               >
                 <Calendar className="size-5" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-primary hover:text-primary/80 cursor-pointer hover:bg-primary/10"
+                className="text-primary hover:text-primary/80 cursor-pointer hover:bg-primary/10 rounded-xs"
               >
                 <MapPin className="size-5" />
               </Button>

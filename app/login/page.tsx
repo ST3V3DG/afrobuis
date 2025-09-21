@@ -1,6 +1,14 @@
-import Link from "next/link"
-import { LoginForm } from "@/components/login-form"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import Link from "next/link";
+import { LoginForm } from "@/components/login-form";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Suspense } from "react";
+import Loader from "@/components/loader";
 
 export default function LoginPage() {
   return (
@@ -23,7 +31,9 @@ export default function LoginPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <LoginForm />
+            <Suspense fallback={<Loader />}>
+              <LoginForm />
+            </Suspense>
             <div className="mt-6 text-center">
               <p className="text-sm text-muted-foreground">
                 Don't have an account?{" "}
