@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Home, Search, Bell, Mail, Bookmark, User, MoreHorizontal, LogOut } from "lucide-react"
+import { Home, Search, Bell, Mail, Bookmark, User, MoreHorizontal } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import {
   DropdownMenu,
