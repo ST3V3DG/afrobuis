@@ -2,7 +2,7 @@ export type User = {
   id: string;
   name: string;
   username: string;
-  avatar: string;
+  profile_photo_path: string;
   phone: string;
   email?: string;
   bio?: string;
@@ -22,7 +22,7 @@ export type Post = {
   user: {
     name: string;
     username: string;
-    avatar?: string;
+    profile_photo_path?: string;
     email?: string;
   };
   timestamp: string;

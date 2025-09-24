@@ -53,7 +53,7 @@ export function RightPanel() {
             <div key={index} className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Avatar className="h-10 w-10">
-                  <AvatarImage src="/placeholder.svg?height=40&width=40" />
+                  <AvatarImage src="/placeholder.svg?height=40&width=40" alt={user.name} />
                   <AvatarFallback className="bg-muted text-muted-foreground">
                     {user.name
                       .split(" ")

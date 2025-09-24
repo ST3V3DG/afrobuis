@@ -26,7 +26,7 @@ export function UserProfile() {
         <CardHeader className="pb-2">
           <div className="flex justify-between items-start">
             <Avatar className="h-24 w-24 border-4 border-background">
-              <AvatarImage src="/placeholder.svg?height=96&width=96" />
+              <AvatarImage src="/placeholder.svg?height=96&width=96" alt="JD" />
               <AvatarFallback className="bg-muted text-muted-foreground text-2xl">JD</AvatarFallback>
             </Avatar>
             <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs">Edit Profile</Button>

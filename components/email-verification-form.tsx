@@ -9,22 +9,29 @@ import { toast } from "sonner";
 import InputOTPOutlined from "./input-otp-outline";
 import Loader from "./loader";
 import { verifyEmail } from "@/server/user";
+import { getCookie } from "@/lib/helpers";
+import { useRouter } from "next/navigation";
 
-export type VerifyEmailFormData = {
+export type EmailVerificationFormData = {
   code: string;
   user_id: number;
 };
 
-export default function VerifyEmailForm() {
+export default function EmailVerificationForm() {
+  const router = useRouter();
   const verifyEmailMutation = useMutation({
-    mutationFn: async (data: VerifyEmailFormData) => {
-      verifyEmail(data);
+    mutationFn: async (data: EmailVerificationFormData) => {
+      const response = await verifyEmail(data);
+      return response;
     },
-    onSuccess: () => {
-      toast.success("Email verification successful!", {
-        description:
-          "Your email is now verified. You would be redirect to the home page.",
-      });
+    onSuccess: (response) => {
+      if (response.status === "success") {
+        toast.success("Email verification successful!", {
+          description:
+            "Your email is now verified. You would be redirect to the home page.",
+        });
+        router.push("/");
+      }
     },
     onError: (error: AxiosError<{ message: string }>) => {
       toast.error("Error", {
@@ -38,8 +45,7 @@ export default function VerifyEmailForm() {
       code: "",
     },
     onSubmit: async ({ value }) => {
-      //   console.log({...value, user_id: 4})
-      verifyEmailMutation.mutate({ ...value, user_id: 4 });
+      verifyEmailMutation.mutate({ ...value, user_id: Number(getCookie("user_id")) });
     },
   });
 

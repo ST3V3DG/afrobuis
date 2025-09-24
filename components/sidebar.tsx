@@ -12,8 +12,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import LogoutButton from "./logout-button"
+import { getAuthUser } from "@/server/user";
+import { cookies } from "next/headers"
 
-export function Sidebar() {
+export async function Sidebar() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+  const user = await getAuthUser(String(token));
   const menuItems = [
     { icon: Home, label: "Home", href: "/" },
     { icon: Search, label: "Explore", href: "/explore" },
@@ -61,17 +66,17 @@ export function Sidebar() {
       {/* User Profile */}
       <div className="flex items-center space-x-3 p-3 rounded-xs hover:bg-primary cursor-pointer group">
         <Avatar>
-          <AvatarImage src="/placeholder.svg?height=40&width=40" />
+          <AvatarImage src={`/storage/users/${user?.profile_photo_path}`} alt={user?.name} />
           <AvatarFallback className="bg-muted text-muted-foreground">
-            JD
+            {user?.name.charAt(0).toUpperCase()}
           </AvatarFallback>
         </Avatar>
         <Link href="/profile" className="flex-1">
           <p className="font-semibold text-foreground group-hover:text-primary-foreground">
-            John Doe
+            {user?.name}
           </p>
           <p className="text-muted-foreground text-sm group-hover:text-primary-foreground/80">
-            @johndoe
+            @{user?.name}
           </p>
         </Link>
         <div className="flex items-center space-x-2">

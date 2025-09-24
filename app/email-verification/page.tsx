@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import VerifyEmailForm from "@/components/verify-email-form";
+import EmailVerificationForm from "@/components/email-verification-form";
 
-export default function VerifyEmailPage() {
+export default function EmailVerificationPage() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md">
@@ -19,7 +19,7 @@ export default function VerifyEmailPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <VerifyEmailForm />
+            <EmailVerificationForm />
           </CardContent>
         </Card>
       </div>

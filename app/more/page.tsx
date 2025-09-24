@@ -1,4 +1,4 @@
-"use client"
+// server component: can render server-only Sidebar
 
 import { Sidebar } from "@/components/sidebar"
 import { MobileNav } from "@/components/mobile-nav"

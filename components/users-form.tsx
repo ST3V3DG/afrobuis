@@ -12,6 +12,8 @@ import { registerUser, updateUser } from "../server/user";
 import { Label } from "./ui/label";
 import type { AxiosError } from "axios";
 import { User } from "@/lib/types";
+import { apiClient } from "@/lib/axios";
+import { useRouter } from "next/navigation";
 
 export type UserFormProps = {
   data?: User;
@@ -37,26 +39,27 @@ export type UpdateUserFormData = {
 
 export default function UsersForm({ data, operation }: UserFormProps) {
   const [showPassword, setShowPassword] = useState(false);
-
+  const router = useRouter();
   const createMutation = useMutation({
     mutationFn: async (data: CreateUserFormData) => {
-      return await registerUser(data);
+      const response = await apiClient.post("/v1/auth/register", data);
+      return response.data;
     },
     onSuccess: (response) => {
-      toast.success("Success!", {
-        description: "User created successfully.",
-      });
-      // Reset form after successful creation
-      form.reset();
-
-      console.log(response);
+      if (response.status === "success") {
+        toast.success("Success!", {
+          description: "User created successfully.",
+        });
+        // Reset form after successful creation
+        form.reset();
+        document.cookie = `user_id=${response.data.user_id}`;
+        router.push("/email-verification");
+      }
     },
     onError: (error: AxiosError<{ message: string }>) => {
       toast.error("Operation failed", {
         description: error.message || "Failed to register the user.",
       });
-
-      console.log(error.message);
     },
   });
 

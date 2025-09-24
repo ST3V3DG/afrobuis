@@ -21,7 +21,8 @@ export function Post({ post }: PostProps) {
       <div className="flex space-x-3">
         <Avatar>
           <AvatarImage
-            src={post.user.avatar || "/placeholder.svg?height=40&width=40"}
+            src={post.user.profile_photo_path || "/placeholder.svg?height=40&width=40"}
+            alt={post.user.name}
           />
           <AvatarFallback className="bg-muted text-muted-foreground">
             {post.user.name

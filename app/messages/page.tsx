@@ -1,6 +1,5 @@
 "use client";
 
-import { Sidebar } from "@/components/sidebar";
 import { MobileNav } from "@/components/mobile-nav";
 import { Search, Send, MoreHorizontal } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -86,13 +85,10 @@ export default function MessagesPage() {
   return (
     <div className="min-h-screen bg-background">
       <div className="flex">
-        {/* Sidebar - Hidden on mobile */}
-        <div className="hidden lg:block w-64 shrink-0 h-screen sticky top-0">
-          <Sidebar />
-        </div>
-
+        {/* Sidebar intentionally omitted on this client page to avoid importing server-only component */}
+ 
         {/* Messages Layout */}
-        <div className="flex-1 flex border-x">
+        <div className="flex-1 flex border-x h-screen">
           {/* Conversations List */}
           <div className="w-80 border-r">
             {/* Header */}
@@ -107,11 +103,11 @@ export default function MessagesPage() {
                 </span>
                 <ThemeToggle className="lg:hidden" />
               </div>
-              <div className="relative w-full mt-4">
+              <div className="relative w-full mt-4 w-full">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground size-4" />
                 <Input
                   placeholder="Search messages"
-                  className="pl-10 bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+                  className="pl-10 w-full bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
                 />
               </div>
             </div>
@@ -132,6 +128,7 @@ export default function MessagesPage() {
                     <Avatar>
                       <AvatarImage
                         src={conversation.avatar || "/placeholder.svg"}
+                        alt={conversation.name}
                       />
                       <AvatarFallback className="bg-muted text-muted-foreground">
                         {conversation.name
@@ -173,6 +170,7 @@ export default function MessagesPage() {
                   <Avatar>
                     <AvatarImage
                       src={selectedConversation.avatar || "/placeholder.svg"}
+                      alt={selectedConversation.name}
                     />
                     <AvatarFallback className="bg-muted text-muted-foreground">
                       {selectedConversation.name
@@ -190,7 +188,7 @@ export default function MessagesPage() {
                     </p>
                   </div>
                 </div>
-                <Button variant="ghost" size="sm">
+                <Button variant="ghost" size="sm" className="cursor-pointer rounded-xs">
                   <MoreHorizontal className="size-4" />
                 </Button>
               </div>

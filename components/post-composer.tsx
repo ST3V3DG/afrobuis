@@ -53,7 +53,7 @@ export function PostComposer() {
     <div className="border-b p-4 bg-card">
       <div className="flex space-x-3">
         <Avatar>
-          <AvatarImage src="/placeholder.svg?height=40&width=40" />
+          <AvatarImage src="/placeholder.svg?height=40&width=40" alt="JD" />
           <AvatarFallback className="bg-muted text-muted-foreground">JD</AvatarFallback>
         </Avatar>
         <div className="flex-1">

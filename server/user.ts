@@ -6,8 +6,10 @@ import {
   CreateUserFormData,
   UpdateUserFormData,
 } from "@/components/users-form";
-import { VerifyEmailFormData } from "@/components/verify-email-form";
+import { EmailVerificationFormData } from "@/components/email-verification-form";
 import { apiClient } from "@/lib/axios";
+import { User } from "@/lib/types";
+import { getCookie } from "@/lib/helpers";
 
 export async function registerUser(data: CreateUserFormData) {
   const response = await apiClient.post("/v1/auth/register", data);
@@ -34,12 +36,26 @@ export async function logout() {
   return response.data;
 }
 
-export async function getAuthUser() {
-  const response = await apiClient.get("/v1/auth/me");
-  return response.data;
+export async function getAuthUser(token: string): Promise<User> {
+  try {
+    if (!token) {
+      throw new Error("Unauthorized");
+    }
+    const response = await apiClient.get("/v1/auth/me"
+        , {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+  return response.data.data.user;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
 }
 
-export async function verifyEmail(data: VerifyEmailFormData) {
+export async function verifyEmail(data: EmailVerificationFormData) {
   const response = await apiClient.post("/v1/auth/verify", data);
   return response.data;
 }
