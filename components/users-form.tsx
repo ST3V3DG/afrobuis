@@ -11,39 +11,16 @@ import { useMutation } from "@tanstack/react-query";
 import { registerUser, updateUser } from "../server/user";
 import { Label } from "./ui/label";
 import type { AxiosError } from "axios";
-import { User } from "@/lib/types";
-import { apiClient } from "@/lib/axios";
 import { useRouter } from "next/navigation";
-
-export type UserFormProps = {
-  data?: User;
-  operation: "create" | "update";
-};
-
-export type CreateUserFormData = {
-  name: string;
-  email: string;
-  phone: string;
-  adresse: string;
-  password: string;
-  password_confirmation: string;
-};
-
-export type UpdateUserFormData = {
-  id: string;
-  name: string;
-  email: string;
-  password?: string;
-  password_confirmation?: string;
-};
+import { CreateUserFormData, UpdateUserFormData, UserFormProps } from "@/lib/types";
 
 export default function UsersForm({ data, operation }: UserFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   const createMutation = useMutation({
     mutationFn: async (data: CreateUserFormData) => {
-      const response = await apiClient.post("/v1/auth/register", data);
-      return response.data;
+      const response = await registerUser(data);
+      return response;
     },
     onSuccess: (response) => {
       if (response.status === "success") {
@@ -57,11 +34,10 @@ export default function UsersForm({ data, operation }: UserFormProps) {
       }
     },
     onError: (error: AxiosError<{ message: string }>) => {
-      toast.error("Operation failed", {
-        description: error.message || "Failed to register the user.",
+      toast.error("Operation failed !", {
+        description: error.response?.data?.message || "Oops ! Something went wrong. Try again please.",
       });
-    },
-  });
+    },  });
 
   const updateMutation = useMutation({
     mutationFn: async (data: UpdateUserFormData) => {

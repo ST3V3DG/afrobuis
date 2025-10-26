@@ -5,51 +5,77 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Heart, MessageCircle, MoreHorizontal, ImageIcon, Smile } from "lucide-react"
-
-interface Reply {
-  id: string
-  content: string
-  user: {
-    name: string
-    username: string
-    avatar: string
-  }
-  timestamp: string
-  likes: number
-  isLiked: boolean
-}
-
-interface CommentItemProps {
-  comment: {
-    id: string
-    content: string
-    user: {
-      name: string
-      username: string
-      avatar: string
-    }
-    timestamp: string
-    likes: number
-    replies: number
-    isLiked: boolean
-    repliesData?: Reply[]
-  }
-}
+import { AddCommentType, CommentItemProps, Comment } from "@/lib/types"
+import CommentButton from "./comment-button"
+import Loader from "./loader"
+import { addComment } from "@/server/comment"
+import { useUserStore } from "@/state/use-store"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { AxiosError } from "axios"
+import { toast } from "sonner"
 
 export function CommentItem({ comment }: CommentItemProps) {
-  const [isLiked, setIsLiked] = useState(comment.isLiked)
-  const [likes, setLikes] = useState(comment.likes)
-  const [showActions, setShowActions] = useState(false)
-  const [showReplyInput, setShowReplyInput] = useState(false)
-  const [showReplies, setShowReplies] = useState(false)
-  const [replyText, setReplyText] = useState("")
-  const [replies, setReplies] = useState<Reply[]>(comment.repliesData || [])
-  const [isSubmittingReply, setIsSubmittingReply] = useState(false)
-  const [replyFocused, setReplyFocused] = useState(false)
+  const [isLiked, setIsLiked] = useState<boolean>(comment.isLiked)
+  const [likes, setLikes] = useState<Number>(comment.likes)
+  const [showActions, setShowActions] = useState<boolean>(false)
+  const [showReplyInput, setShowReplyInput] = useState<boolean>(false)
+  const [showReplies, setShowReplies] = useState<boolean>(false)
+  const [replyText, setReplyText] = useState<string>("")
+  const [replyFocused, setReplyFocused] = useState<boolean>(false)
+  const { user } = useUserStore();
+  const queryClient = useQueryClient();
+
+  const commentMutation = useMutation({
+    mutationFn: addComment,
+    onSuccess: (response) => {
+        if (response.status === "success") {
+          toast.success("Success !", {
+              description: "Reply added successfully !",
+          });
+        }
+
+        const newReply = response?.data.data;
+
+        queryClient.setQueryData(['post-comments', comment.post_id], (old: any) => {
+            if (!old) return old;
+
+            const newComments = old.data.data.data.map((c: Comment) => {
+                if (c.id === comment.id) {
+                    return {
+                        ...c,
+                        replies: [...c.replies, newReply]
+                    };
+                }
+                return c;
+            });
+
+            return {
+              ...old,
+              data: {
+                ...old.data,
+                data: {
+                    ...old.data.data,
+                    data: newComments,
+                }
+              },
+            };
+        });
+
+        setReplyText("")
+        setShowReplyInput(false)
+        setShowReplies(true)
+        setReplyFocused(false)
+    },
+    onError: (error: AxiosError<{ message: string }>) => {
+        toast.error("Operation failed !", {
+        description: error.message || "Oops ! Something went wrong. Try again please.",
+        });
+    },
+  });
 
   const handleLike = () => {
     setIsLiked(!isLiked)
-    setLikes(isLiked ? likes - 1 : likes + 1)
+    setLikes(isLiked ? Number(likes) - 1 : Number(likes) + 1)
   }
 
   const handleReply = () => {
@@ -64,45 +90,11 @@ export function CommentItem({ comment }: CommentItemProps) {
 
   const handleSubmitReply = async () => {
     if (!replyText.trim()) return
-
-    setIsSubmittingReply(true)
-
-    // Simulate API call delay
-    await new Promise((resolve) => setTimeout(resolve, 300))
-
-    const newReply: Reply = {
-      id: Date.now().toString(),
-      content: replyText,
-      user: {
-        name: "You",
-        username: "@you",
-        avatar: "/placeholder.svg?height=32&width=32",
-      },
-      timestamp: "now",
-      likes: 0,
-      isLiked: false,
-    }
-
-    setReplies([...replies, newReply])
-    setReplyText("")
-    setShowReplyInput(false)
-    setShowReplies(true)
-    setIsSubmittingReply(false)
-    setReplyFocused(false)
+    commentMutation.mutate({post_id: Number(comment.post_id), parent_id: Number(comment.id), content: replyText.trim()})
   }
 
-  const handleLikeReply = (replyId: string) => {
-    setReplies(
-      replies.map((reply) =>
-        reply.id === replyId
-          ? {
-              ...reply,
-              isLiked: !reply.isLiked,
-              likes: reply.isLiked ? reply.likes - 1 : reply.likes + 1,
-            }
-          : reply,
-      ),
-    )
+  const handleLikeReply = (replyId: Number) => {
+    // This needs to be updated to modify the cache as well
   }
 
   const replyCharacterCount = replyText.length
@@ -111,79 +103,61 @@ export function CommentItem({ comment }: CommentItemProps) {
 
   return (
     <div
-      className="p-6 hover:bg-muted/30 transition-all duration-200 group"
+      className="p-6 hover:bg-muted/30 group"
       onMouseEnter={() => setShowActions(true)}
       onMouseLeave={() => setShowActions(false)}
     >
       <div className="flex space-x-3">
-        <Avatar className="h-10 w-10 ring-2 ring-border group-hover:ring-primary/20 transition-all duration-200">
-          <AvatarImage src={comment.user.avatar || "/placeholder.svg"} alt={comment.user.name} />
+        <Avatar className="size-10 ring-2 ring-border group-hover:ring-primary/20">
+          <AvatarImage src={comment.user.profile_photo_url || "/placeholder.svg"} alt={comment.user.name} />
           <AvatarFallback className="bg-muted text-muted-foreground font-semibold">
-            {comment.user.name.charAt(0)}
+            {comment.user.name.charAt(0).toUpperCase()}
           </AvatarFallback>
         </Avatar>
         <div className="flex-1 min-w-0">
           <div className="flex items-center space-x-2">
-            <h4 className="font-semibold text-sm hover:underline cursor-pointer transition-all duration-200">
+            <h4 className="font-semibold text-sm hover:underline cursor-pointer">
               {comment.user.name}
             </h4>
             <span className="text-muted-foreground text-sm">{comment.user.username}</span>
             <span className="text-muted-foreground text-sm">·</span>
-            <span className="text-muted-foreground text-sm">{comment.timestamp}</span>
+            <span className="text-muted-foreground text-sm">{comment.created_at.slice(0, 10)}</span>
             {showActions && (
               <Button
                 variant="ghost"
                 size="sm"
-                className="ml-auto p-1 h-auto opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-muted"
+                className="ml-auto p-1 h-auto opacity-0 group-hover:opacity-100 hover:bg-muted cursor-pointer"
               >
-                <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
+                <MoreHorizontal className="size-4 text-muted-foreground" />
               </Button>
             )}
           </div>
           <p className="mt-2 text-sm leading-relaxed">{comment.content}</p>
 
           {/* Comment Actions */}
-          <div className="flex items-center space-x-6 mt-3">
-            <Button
-              variant="ghost"
-              size="sm"
+          <div className="flex items-center space-x-2 mt-3">
+            <CommentButton
               onClick={handleReply}
-              className="text-muted-foreground hover:text-primary hover:bg-primary/10 p-0 h-auto transition-all duration-200 group/reply"
-            >
-              <MessageCircle className="h-4 w-4 mr-1 group-hover/reply:scale-110 transition-transform duration-200" />
-              {comment.replies + replies.length > 0 && (
-                <span className="text-xs font-medium">{comment.replies + replies.length}</span>
-              )}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleLike}
-              className={`hover:bg-red-500/10 p-0 h-auto transition-all duration-200 group/like ${
-                isLiked ? "text-red-500" : "text-muted-foreground hover:text-red-500"
-              }`}
-            >
-              <Heart
-                className={`h-4 w-4 mr-1 group-hover/like:scale-110 transition-transform duration-200 ${isLiked ? "fill-current" : ""}`}
-              />
-              {likes > 0 && <span className="text-xs font-medium">{likes}</span>}
-            </Button>
+              count={comment.replies.length}
+            />
           </div>
 
           {/* Enhanced Reply Input */}
           {showReplyInput && (
-            <div className="mt-4 animate-in slide-in-from-top-2 duration-300">
+            <div className="mt-4 animate-in slide-in-from-top-2 duration-200">
               <div className="flex space-x-3">
-                <Avatar className="h-8 w-8 ring-2 ring-primary/20">
-                  <AvatarImage src="/placeholder.svg?height=24&width=24" alt="You" />
+                <Avatar className="size-8 ring-2 ring-primary/20">
+                  <AvatarImage
+                    src={user?.profile_photo_url || "/placeholder.svg"}
+                    alt={user?.name}
+                  />
                   <AvatarFallback className="text-xs bg-primary text-primary-foreground font-semibold">
-                    Y
+                    {user?.name?.charAt(0)?.toUpperCase() ?? ""}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1">
                   <div
-                    className={`relative transition-all duration-200 ${replyFocused ? "ring-2 ring-primary/20 rounded-lg" : ""}`}
-                  >
+                    className={`relative ${replyFocused ? "ring-0 ring-primary/20 rounded-xs" : ""}`}>
                     <Textarea
                       id={`reply-${comment.id}`}
                       placeholder={`Reply to ${comment.user.name}`}
@@ -191,50 +165,46 @@ export function CommentItem({ comment }: CommentItemProps) {
                       onChange={(e) => setReplyText(e.target.value)}
                       onFocus={() => setReplyFocused(true)}
                       onBlur={() => setReplyFocused(false)}
-                      className={`min-h-[80px] resize-none text-sm border-none p-3 transition-all duration-200 ${
-                        replyFocused ? "bg-muted/30" : "bg-muted/10"
-                      }`}
+                      className={`min-h-[80px] resize-none rounded-xs text-sm border-none p-3 ${replyFocused ? "bg-muted/30" : "bg-muted/10"}`}
                       maxLength={maxCharacters + 50}
-                      disabled={isSubmittingReply}
+                      disabled={commentMutation.isPending}
                     />
 
                     {/* Character count for reply */}
                     {(replyFocused || replyText.length > 0) && (
                       <div
-                        className={`absolute bottom-2 right-2 text-xs transition-colors ${
+                        className={`absolute bottom-2 right-2 text-xs ${
                           isReplyOverLimit
                             ? "text-red-500"
                             : replyCharacterCount > maxCharacters * 0.8
                               ? "text-yellow-500"
                               : "text-muted-foreground"
-                        }`}
-                      >
+                        }`}>
                         {replyCharacterCount}/{maxCharacters}
                       </div>
                     )}
                   </div>
 
                   <div
-                    className={`flex justify-between items-center mt-3 transition-all duration-200 ${
+                    className={`flex justify-between items-center mt-3 ${
                       replyFocused ? "opacity-100" : "opacity-70"
-                    }`}
-                  >
+                    }`}>
                     <div className="flex items-center space-x-1">
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-7 w-7 p-0 text-primary hover:bg-primary/10 transition-colors"
-                        disabled={isSubmittingReply}
+                        className="size-7 p-0 text-primary hover:bg-primary/10 cursor-pointer"
+                        disabled={commentMutation.isPending}
                       >
-                        <ImageIcon className="h-3 w-3" />
+                        <ImageIcon className="size-4" />
                       </Button>
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-7 w-7 p-0 text-primary hover:bg-primary/10 transition-colors"
-                        disabled={isSubmittingReply}
+                        className="size-7 p-0 text-primary hover:bg-primary/10 cursor-pointer"
+                        disabled={commentMutation.isPending}
                       >
-                        <Smile className="h-3 w-3" />
+                        <Smile className="size-4" />
                       </Button>
                     </div>
 
@@ -247,29 +217,20 @@ export function CommentItem({ comment }: CommentItemProps) {
                           setReplyText("")
                           setReplyFocused(false)
                         }}
-                        disabled={isSubmittingReply}
-                        className="text-muted-foreground hover:text-foreground transition-colors"
+                        disabled={commentMutation.isPending}
+                        className="text-muted-foreground hover:text-foreground rounded-xs cursor-pointer"
                       >
                         Cancel
                       </Button>
                       <Button
                         size="sm"
                         onClick={handleSubmitReply}
-                        disabled={!replyText.trim() || isSubmittingReply || isReplyOverLimit}
-                        className={`px-4 font-semibold transition-all duration-200 ${
+                        disabled={!replyText.trim() || commentMutation.isPending || isReplyOverLimit}
+                        className={`px-4 font-semibold rounded-xs cursor-pointer ${
                           replyText.trim() && !isReplyOverLimit
-                            ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg"
+                            ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg cursor-pointer"
                             : "bg-muted text-muted-foreground cursor-not-allowed"
-                        }`}
-                      >
-                        {isSubmittingReply ? (
-                          <div className="flex items-center space-x-1">
-                            <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                            <span>Replying...</span>
-                          </div>
-                        ) : (
-                          "Reply"
-                        )}
+                        }`}>{ commentMutation.isPending ? <Loader size="sm" /> : "Reply" }
                       </Button>
                     </div>
                   </div>
@@ -286,41 +247,41 @@ export function CommentItem({ comment }: CommentItemProps) {
           )}
 
           {/* Show Replies Toggle */}
-          {(comment.replies > 0 || replies.length > 0) && (
+          {comment.replies.length > 0 && (
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setShowReplies(!showReplies)}
-              className="mt-3 text-primary hover:text-primary/80 hover:bg-primary/10 p-0 h-auto text-sm font-medium transition-all duration-200"
+              className="mt-3 text-primary hover:text-primary/80 hover:bg-primary/10 text-sm font-medium cursor-pointer p-4 rounded-xs"
             >
-              {showReplies ? "Hide" : "Show"} {comment.replies + replies.length}{" "}
-              {comment.replies + replies.length === 1 ? "reply" : "replies"}
+              {showReplies ? "Hide" : "Show"} {comment.replies.length}{" "}
+              {comment.replies.length === 1 ? "reply" : "replies"}
             </Button>
           )}
 
           {/* Enhanced Replies List */}
           {showReplies && (
-            <div className="mt-4 space-y-4 animate-in slide-in-from-top-2 duration-300">
-              {replies.map((reply, index) => (
+            <div className="mt-4 space-y-4 animate-in slide-in-from-top-2 duration-200">
+              {comment.replies.map((reply, index) => (
                 <div
-                  key={reply.id}
+                  key={String(reply.id)}
                   className="flex space-x-3 animate-in slide-in-from-left-2 duration-300"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <Avatar className="h-7 w-7 ring-1 ring-border">
-                    <AvatarImage src={reply.user.avatar || "/placeholder.svg"} alt={reply.user.name} />
+                  <Avatar className="size-7 ring-1 ring-border">
+                    <AvatarImage src={reply.user.profile_photo_url || "/placeholder.svg"} alt={reply.user.name} />
                     <AvatarFallback className="text-xs bg-muted text-muted-foreground font-semibold">
-                      {reply.user.name.charAt(0)}
+                      {reply.user.name.charAt(0).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center space-x-2">
-                      <h5 className="font-semibold text-xs hover:underline cursor-pointer transition-all duration-200">
+                      <h5 className="font-semibold text-xs hover:underline cursor-pointer">
                         {reply.user.name}
                       </h5>
                       <span className="text-muted-foreground text-xs">{reply.user.username}</span>
                       <span className="text-muted-foreground text-xs">·</span>
-                      <span className="text-muted-foreground text-xs">{reply.timestamp}</span>
+                      <span className="text-muted-foreground text-xs">{reply.created_at.slice(0, 10)}</span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed">{reply.content}</p>
 
@@ -329,22 +290,10 @@ export function CommentItem({ comment }: CommentItemProps) {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="text-muted-foreground hover:text-primary hover:bg-primary/10 p-0 h-auto transition-all duration-200 group/reply-action"
+                        onClick={handleReply}
+                        className="text-muted-foreground hover:text-primary hover:bg-primary/10 group/reply-action cursor-pointer p-4 rounded-xs"
                       >
-                        <MessageCircle className="h-3 w-3 mr-1 group-hover/reply-action:scale-110 transition-transform duration-200" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleLikeReply(reply.id)}
-                        className={`hover:bg-red-500/10 p-0 h-auto transition-all duration-200 group/like-reply ${
-                          reply.isLiked ? "text-red-500" : "text-muted-foreground hover:text-red-500"
-                        }`}
-                      >
-                        <Heart
-                          className={`h-3 w-3 mr-1 group-hover/like-reply:scale-110 transition-transform duration-200 ${reply.isLiked ? "fill-current" : ""}`}
-                        />
-                        {reply.likes > 0 && <span className="text-xs font-medium">{reply.likes}</span>}
+                        <MessageCircle className="size-4 mr-.5" />
                       </Button>
                     </div>
                   </div>

@@ -13,28 +13,33 @@ import Loader from "./loader"
 import { ArrowLeft, Mail } from "lucide-react"
 import type { AxiosError } from "axios"
 import { forgotPassword } from "@/server/user"
-
-export type ForgotPasswordFormData = {
-  email: string;
-  user_id?: number;
-};
+import Image from "next/image"
+import { ForgotPasswordFormData } from "@/lib/types"
 
 export function ForgotPasswordForm() {
   const [emailSent, setEmailSent] = useState(false)
 
   const forgotPasswordMutation = useMutation({
     mutationFn: async (data: ForgotPasswordFormData) => {
-      forgotPassword(data);
+      const response = await forgotPassword(data);
+      return response;
     },
-    onSuccess: () => {
-      setEmailSent(true)
-      toast.success("Email sent!", {
-        description: "Check your email for password reset instructions.",
-      })
-    },
-    onError: (error: AxiosError<{ message: string }>) => {
-      toast.error("Error", {
-        description: error.message || "Failed to send reset email. Please try again.",
+    onSuccess: (response) => {
+      if (response.status === "success") {
+        setEmailSent(true)
+        toast.success("Email sent !", {
+          description: response.message || "Check your email for password reset instructions.",
+        })
+      } else {
+        setEmailSent(false)
+        toast.error("Email verification failed !", {
+          description:
+            response.message || "Your email is not yet verified.",
+        });
+      }
+    },    onError: (error: AxiosError<{ message: string }>) => {
+      toast.error("Operation failed !", {
+        description: error.message || "Oops ! Something went wrong. Try again please.",
       })
     },
   })
@@ -87,10 +92,7 @@ export function ForgotPasswordForm() {
   return (
     <Card className="rounded-xs bg-card shadow-lg">
       <CardHeader className="text-center space-y-4">
-        <div className="mx-auto size-16 bg-primary rounded-full flex items-center justify-center">
-          <span className="text-primary-foreground font-bold text-xl">A</span>
-        </div>
-        <div>
+        <Image src={"/images/favicon.png"} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100} className="size-16 mx-auto"/>        <div>
           <CardTitle className="text-2xl text-foreground">Forgot your password?</CardTitle>
           <CardDescription className="mt-2 text-muted-foreground">
             Enter your email address and we'll send you a link to reset your password.

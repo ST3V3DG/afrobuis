@@ -5,6 +5,7 @@ import { Bookmark, Search } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ThemeToggle } from "@/components/theme-toggle"
+import Image from "next/image"
 
 const bookmarkedPosts = [
   {
@@ -12,45 +13,54 @@ const bookmarkedPosts = [
     user: {
       name: "Sarah Johnson",
       username: "@sarahj",
-      avatar: "/placeholder.svg?height=40&width=40",
+      profile_photo_url: "/placeholder.svg?height=40&width=40",
     },
     content:
       "Just launched my new startup focused on sustainable tech solutions! Excited to share this journey with everyone. #TechForGood #Sustainability",
-    timestamp: "2h",
-    likes: 24,
-    reposts: 8,
-    comments: 12,
+    created_at: "2025-09-24",
+    numberLikes: 24,
+    numberReposts: 8,
+    numberComments: 12,
+    comments: [],
     bookmarked: true,
+    isLiked: false,
+    isReposted: false,
   },
   {
     id: 2,
     user: {
       name: "Michael Chen",
       username: "@mchen",
-      avatar: "/placeholder.svg?height=40&width=40",
+      profile_photo_url: "/placeholder.svg?height=40&width=40",
     },
     content:
       "Amazing conference today on AI and machine learning. The future is looking bright for African tech innovation! 🚀",
-    timestamp: "4h",
-    likes: 156,
-    reposts: 43,
-    comments: 28,
+    created_at: "2025-09-24",
+    numberLikes: 156,
+    numberReposts: 43,
+    numberComments: 28,
+    comments: [],
     bookmarked: true,
+    isLiked: false,
+    isReposted: false,
   },
   {
     id: 3,
     user: {
       name: "Amara Okafor",
       username: "@amarao",
-      avatar: "/placeholder.svg?height=40&width=40",
+      profile_photo_url: "/placeholder.svg?height=40&width=40",
     },
     content:
       "Sharing some insights from my latest research on fintech adoption in emerging markets. The data is fascinating!",
-    timestamp: "1d",
-    likes: 89,
-    reposts: 22,
-    comments: 15,
+    created_at: "2025-09-24",
+    numberLikes: 89,
+    numberReposts: 22,
+    numberComments: 15,
+    comments: [],
     bookmarked: true,
+    isLiked: false,
+    isReposted: false,
   },
 ]
 
@@ -70,9 +80,15 @@ export default function BookmarksPage() {
             <div className="flex justify-between items-center space-x-3 mb-4">
               {/* <Bookmark className="size-6 text-primary" /> */}
               <h1 className="text-xl font-bold text-foreground hidden lg:block">Bookmarks</h1>
-              <span className="text-xl font-bold text-primary lg:hidden">
-                {process.env.NEXT_PUBLIC_APP_NAME}
-              </span>
+              <div className="lg:hidden w-36">
+                <Image
+                  src={"/images/full-logo.png"}
+                  priority={true}
+                  alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`}
+                  width={144}
+                  height={29}
+                />
+              </div>
               <ThemeToggle className="lg:hidden"/>
             </div>
             <div className="relative">

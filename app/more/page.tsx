@@ -18,6 +18,7 @@ import {
   ChevronRight,
 } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import Image from "next/image"
 
 const menuItems = [
   {
@@ -62,7 +63,18 @@ export default function MorePage() {
         <div className="flex-1 border-x">
           {/* Header */}
           <div className="sticky top-0 bg-background/80 backdrop-blur-md border-b p-4">
-            <h1 className="text-xl font-bold text-foreground">More</h1>
+            <div className="flex justify-between items-center space-x-3">
+              <h1 className="text-xl font-bold text-foreground hidden lg:block">More</h1>
+              <div className="lg:hidden w-36">
+                <Image
+                  src={"/images/full-logo.png"}
+                  priority={true}
+                  alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`}
+                  width={144}
+                  height={29}
+                />
+                <ThemeToggle className="lg:hidden"/>
+            </div>
           </div>
 
           {/* Content */}
@@ -78,7 +90,7 @@ export default function MorePage() {
                   {section.items.map((item, itemIndex) => (
                     <div
                       key={itemIndex}
-                      className="flex items-center justify-between p-3 rounded-lg hover:bg-muted cursor-pointer transition-colors"
+                      className="flex items-center justify-between p-3 rounded-lg hover:bg-muted cursor-pointer"
                     >
                       <div className="flex items-center space-x-3">
                         <item.icon className="h-5 w-5 text-primary" />
@@ -100,6 +112,7 @@ export default function MorePage() {
                 </CardContent>
               </Card>
             ))}
+          </div>
 
             {/* App Info */}
             <Card>
@@ -146,21 +159,21 @@ export default function MorePage() {
                 variant="outline"
                 className="w-full justify-start bg-transparent"
               >
-                <Settings className="mr-2 h-4 w-4" />
+                <Settings className="mr-2 size-4" />
                 Settings
               </Button>
               <Button
                 variant="outline"
                 className="w-full justify-start bg-transparent"
               >
-                <HelpCircle className="mr-2 h-4 w-4" />
+                <HelpCircle className="mr-2 size-4" />
                 Help & Support
               </Button>
               <Button
                 variant="outline"
                 className="w-full justify-start bg-transparent"
               >
-                <Share className="mr-2 h-4 w-4" />
+                <Share className="mr-2 size-4" />
                 Share App
               </Button>
             </CardContent>

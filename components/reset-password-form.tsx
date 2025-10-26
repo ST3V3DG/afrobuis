@@ -20,11 +20,8 @@ import Loader from "./loader";
 import { Eye, EyeOff, CheckCircle } from "lucide-react";
 import type { AxiosError } from "axios";
 import { resetPassword } from "@/server/user";
-
-type ResetPasswordFormData = {
-  password: string;
-  password_confirmation: string;
-};
+import Image from "next/image";
+import { ResetPasswordFormData } from "@/lib/types";
 
 export function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -37,20 +34,33 @@ export function ResetPasswordForm() {
 
   const resetPasswordMutation = useMutation({
     mutationFn: async (data: ResetPasswordFormData) => {
-      resetPassword({ ...data, token: token!, email: email! });
-    },
-    onSuccess: () => {
-      setResetSuccess(true);
-      toast.success("Password reset successful!", {
-        description:
-          "Your password has been updated. You can now log in with your new password.",
+      const response = await resetPassword({
+        data,
+        email: email!,
+        // token: token!,
       });
+      return response;
+    },
+    onSuccess: (response) => {
+      if (response.status === "success") {
+        setResetSuccess(true);
+        toast.success("Password reset successful!", {
+          description:
+            response.message || "Your password has been updated. You can now log in with your new password.",
+        });
+      } else {
+        setResetSuccess(false);
+        toast.error("Password reset failed !", {
+          description:
+            response.message || "Failed to reset password.",
+        });
+      }
     },
     onError: (error: AxiosError<{ message: string }>) => {
-      toast.error("Error", {
+      toast.error("Operation failed !", {
         description:
           error.message ||
-          "Failed to reset password. Please try again.",
+          "Oops ! Something went wrong. Try again please.",
       });
     },
   });
@@ -69,6 +79,7 @@ export function ResetPasswordForm() {
     return (
       <Card className="bg-card shadow-lg rounded-xs">
         <CardHeader className="text-center">
+        <Image src={"images/favicon.png"} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100} className="size-16 mx-auto"/>
           <CardTitle className="text-2xl text-foreground">
             Invalid Reset Link
           </CardTitle>
@@ -92,6 +103,7 @@ export function ResetPasswordForm() {
     return (
       <Card className="bg-card shadow-lg rounded-xs">
         <CardHeader className="text-center space-y-4">
+        <Image src={"images/favicon.png"} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100} className="size-16 mx-auto"/>
           <div className="mx-auto size-16 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center">
             <CheckCircle className="size-8 text-green-600 dark:text-green-400" />
           </div>
@@ -120,9 +132,7 @@ export function ResetPasswordForm() {
   return (
     <Card className="bg-card shadow-lg rounded-xs">
       <CardHeader className="text-center space-y-4">
-        <div className="mx-auto size-16 bg-primary rounded-full flex items-center justify-center">
-          <span className="text-primary-foreground font-bold text-xl">A</span>
-        </div>
+        <Image src={"images/favicon.png"} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100} className="size-16 mx-auto"/>
         <div>
           <CardTitle className="text-2xl text-foreground">
             Reset your password

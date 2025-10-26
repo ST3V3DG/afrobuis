@@ -3,15 +3,16 @@
 import { useState } from "react"
 import { Button } from "./ui/button"
 import { Heart } from "lucide-react"
-import type { PostProps } from "@/lib/types"
+import { LikeButtonProps } from "@/lib/types"
+import { cn } from "@/lib/utils"
 
-export default function LikeButton({ post }: PostProps) {
+export default function LikeButton({ post, className }: LikeButtonProps) {
   const [isLiked, setIsLiked] = useState(post.isLiked)
-  const [likes, setLikes] = useState(post.likes)
+  // const [likes, setLikes] = useState(post.likes)
 
   const handleLike = () => {
     setIsLiked(!isLiked)
-    setLikes(isLiked ? likes - 1 : likes + 1)
+    // setLikes(isLiked ? likes - 1 : likes + 1)
   }
 
   return (
@@ -19,12 +20,10 @@ export default function LikeButton({ post }: PostProps) {
       variant="ghost"
       size="sm"
       onClick={handleLike}
-      className={`hover:bg-red-500/10 cursor-pointer ${
-        isLiked ? "text-red-500 hover:text-red-500" : "text-muted-foreground hover:text-red-500"
-      }`}
+      className={cn('text-muted-foreground hover:text-red-500 hover:bg-red-500/10 cursor-pointer p-4 rounded-xs', className)}
     >
-      <Heart className={`size-5 mr-2 ${isLiked ? "fill-current" : ""}`} />
-      <span>{likes}</span>
+      <Heart className={`size-4 mr-0.5 ${isLiked ? "fill-current" : ""}`} />
+      {/* <span>{likes}</span> */}
     </Button>
   )
 }

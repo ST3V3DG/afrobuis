@@ -3,6 +3,7 @@ import { NotificationsList } from "@/components/notifications-list"
 import { MobileNav } from "@/components/mobile-nav"
 // import { Bell } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle";
+import Image from "next/image";
 
 export default function NotificationsPage() {
   return (
@@ -22,10 +23,9 @@ export default function NotificationsPage() {
               <h1 className="text-xl font-bold text-foreground hidden lg:block">
                 Notifications
               </h1>
-              <span className="text-xl font-bold text-primary lg:hidden">
-                {process.env.NEXT_PUBLIC_APP_NAME}
-              </span>
-              <ThemeToggle className="lg:hidden" />
+              <div className="lg:hidden w-36">
+                <Image src="/images/full-logo.png" priority={false} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100}/>
+              </div>              <ThemeToggle className="lg:hidden" />
             </div>
           </div>
 

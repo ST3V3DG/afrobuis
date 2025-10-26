@@ -1,76 +1,117 @@
 "use server";
 
-import { ForgotPasswordFormData } from "@/components/forgot-password-form";
-import { LoginFormData } from "@/components/login-form";
+import { apiClient } from "@/lib/axios";
 import {
   CreateUserFormData,
+  EmailVerificationFormData,
+  ForgotPasswordFormData,
+  LoginFormData,
+  ResetPasswordFormData,
   UpdateUserFormData,
-} from "@/components/users-form";
-import { EmailVerificationFormData } from "@/components/email-verification-form";
-import { apiClient } from "@/lib/axios";
-import { User } from "@/lib/types";
-import { getCookie } from "@/lib/helpers";
+  User,
+} from "@/lib/types";
+import { cookies } from "next/headers";
 
 export async function registerUser(data: CreateUserFormData) {
-  const response = await apiClient.post("/v1/auth/register", data);
-  return response.data;
+  try {
+    const response = await apiClient.post("/v1/auth/register", data);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 }
 
 export async function updateUser(data: UpdateUserFormData) {
-  const updateData = { ...data };
-  if (!updateData.password) {
-    delete updateData.password;
-    delete updateData.password_confirmation;
+  try {
+    const updateData = { ...data };
+    if (!updateData.password) {
+      delete updateData.password;
+      delete updateData.password_confirmation;
+    }
+    const response = await apiClient.put(
+      `/v1/auth/users/${data.id}`,
+      updateData
+    );
+    return response.data;
+  } catch (error) {
+    throw error;
   }
-  const response = await apiClient.put(`/v1/auth/users/${data.id}`, updateData);
-  return response.data;
 }
 
 export async function login(data: LoginFormData) {
-  const response = await apiClient.post("/v1/auth/login", data);
-  return response.data;
+  try {
+    const response = await apiClient.post("/v1/auth/login", data);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 }
 
 export async function logout() {
-  const response = await apiClient.post("/v1/auth/logout");
-  return response.data;
-}
-
-export async function getAuthUser(token: string): Promise<User> {
   try {
-    if (!token) {
-      throw new Error("Unauthorized");
-    }
-    const response = await apiClient.get("/v1/auth/me"
-        , {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
+    const response = await apiClient.post("/v1/auth/logout",
+      null,
+      {
       headers: {
         Authorization: `Bearer ${token}`,
       },
-    }
-  );
-  return response.data.data.user;
+    });
+    return response.data;
   } catch (error) {
     console.log(error);
     throw error;
   }
 }
 
+export async function getAuthUser(): Promise<User> {
+  try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
+    const response = await apiClient.get("/v1/auth/me", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data.data.user;
+  } catch (error) {
+    throw error;
+  }
+}
+
 export async function verifyEmail(data: EmailVerificationFormData) {
-  const response = await apiClient.post("/v1/auth/verify", data);
-  return response.data;
+  try {
+    const response = await apiClient.post("/v1/auth/verify", data);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 }
 
 export async function forgotPassword(data: ForgotPasswordFormData) {
-  const response = await apiClient.post("/v1/auth/forgot-password", data);
-  return response.data;
+  try {
+    const response = await apiClient.post("/v1/auth/forgot-password", data);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 }
 
-export async function resetPassword(data: {
-  password: string;
-  password_confirmation: string;
-  token: string;
+export async function resetPassword({
+  data,
+  email,
+}: {
+  data: ResetPasswordFormData;
   email: string;
 }) {
-  const response = await apiClient.post("/v1/auth/reset-password", data);
-  return response.data;
+  try {
+    const response = await apiClient.post("/v1/auth/reset-password", {
+      ...data,
+      email,
+    });
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
 }

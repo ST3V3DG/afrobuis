@@ -25,10 +25,10 @@ export function MobileNav({ activeLink = "home" }: MobileNavProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                className={`flex flex-col items-center space-y-1 h-auto py-2 px-3 ${activeLink === item.key ? "text-primary" : "text-muted-foreground"
+                className={`flex flex-col items-center space-y-1 cursor-pointer rounded-xs h-auto py-2 px-3 ${activeLink === item.key ? "text-primary" : "text-muted-foreground"
                   }`}
               >
-                <item.icon className="h-5 w-5" />
+                <item.icon className="size-5" />
                 <span className="text-xs">{item.label}</span>
               </Button>
             </Link>

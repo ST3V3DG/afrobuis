@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ThemeToggle } from "@/components/theme-toggle"
+import Image from "next/image"
 
 const trendingTopics = [
   { tag: "#AfroBuis", posts: "12.5K posts" },
@@ -38,10 +39,15 @@ export default function ExplorePage() {
             <h1 className="text-xl font-bold text-foreground mb-4 hidden lg:block">
               Explore
             </h1>
-            <span className="text-xl font-bold text-primary lg:hidden">
-              {process.env.NEXT_PUBLIC_APP_NAME}
-            </span>
-            <ThemeToggle className="lg:hidden justify-self-end" />
+            <div className="lg:hidden w-36 mb-4">
+              <Image
+                src={"/images/full-logo.png"}
+                priority={true}
+                alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`}
+                width={144}
+                height={29}
+              />
+            </div>            <ThemeToggle className="lg:hidden justify-self-end" />
             <div className="relative col-span-2">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground size-4" />
               <Input
@@ -65,7 +71,7 @@ export default function ExplorePage() {
                 {trendingTopics.map((topic, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-between p-3 rounded-xs hover:bg-muted cursor-pointer transition-colors"
+                    className="flex items-center justify-between p-3 rounded-xs hover:bg-muted cursor-pointer"
                   >
                     <div className="flex items-center space-x-3">
                       <Hash className="size-4 text-primary" />

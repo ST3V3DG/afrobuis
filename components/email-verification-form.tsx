@@ -11,11 +11,7 @@ import Loader from "./loader";
 import { verifyEmail } from "@/server/user";
 import { getCookie } from "@/lib/helpers";
 import { useRouter } from "next/navigation";
-
-export type EmailVerificationFormData = {
-  code: string;
-  user_id: number;
-};
+import { EmailVerificationFormData } from "@/lib/types";
 
 export default function EmailVerificationForm() {
   const router = useRouter();
@@ -26,16 +22,21 @@ export default function EmailVerificationForm() {
     },
     onSuccess: (response) => {
       if (response.status === "success") {
-        toast.success("Email verification successful!", {
+        toast.success("Email verification successful !", {
           description:
-            "Your email is now verified. You would be redirect to the home page.",
+            response.message || "Your email is now verified. You will be redirected to the home page.",
         });
         router.push("/");
+      } else {
+        toast.error("Email verification failed !", {
+          description:
+            response.message || "Unable to verify your email. Please check the code and try again.",
+        });
       }
     },
     onError: (error: AxiosError<{ message: string }>) => {
-      toast.error("Error", {
-        description: error.message || "Failed to verify your email.",
+      toast.error("Operation failed !", {
+        description: error.response?.data?.message || "Oops! Something went wrong. Please try again.",
       });
     },
   });

@@ -3,15 +3,16 @@
 import { useState } from "react"
 import { Button } from "./ui/button"
 import { Repeat2 } from "lucide-react"
-import type { PostProps } from "@/lib/types"
+import { RepostButtonProps } from "@/lib/types"
+import { cn } from "@/lib/utils"
 
-export default function RepostButton({ post }: PostProps) {
-  const [isReposted, setIsReposted] = useState(post.isReposted)
-  const [reposts, setReposts] = useState(post.reposts)
+export default function RepostButton({ post, count, className }: RepostButtonProps) {
+  const [isReposted, setIsReposted] = useState<boolean | undefined>(post.isReposted)
+  // const [reposts, setReposts] = useState<Number>(post.numberReposts)
 
   const handleRepost = () => {
     setIsReposted(!isReposted)
-    setReposts(isReposted ? reposts - 1 : reposts + 1)
+    // setReposts(isReposted ? Number(reposts) - 1 : Number(reposts) + 1)
   }
 
   return (
@@ -19,12 +20,10 @@ export default function RepostButton({ post }: PostProps) {
       variant="ghost"
       size="sm"
       onClick={handleRepost}
-      className={`hover:bg-green-500/10 cursor-pointer ${
-        isReposted ? "text-green-500 hover:text-green-500" : "text-muted-foreground hover:text-green-500"
-      }`}
+      className={cn('text-muted-foreground hover:text-green-500 hover:bg-green-500/10 cursor-pointer p-4 rounded-xs', className)}
     >
-      <Repeat2 className="size-5 mr-2" />
-      <span>{reposts}</span>
+      <Repeat2 className="size-4 mr-0.5" />
+      {/* <span>{String(reposts) ?? 0}</span> */}
     </Button>
   )
 }

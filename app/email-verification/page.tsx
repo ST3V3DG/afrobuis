@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import EmailVerificationForm from "@/components/email-verification-form";
+import Image from "next/image";
 
 export default function EmailVerificationPage() {
   return (
@@ -7,12 +8,7 @@ export default function EmailVerificationPage() {
       <div className="w-full max-w-md">
         <Card className="bg-card shadow-lg rounded-xs">
           <CardHeader className="text-center space-y-4">
-            <div className="mx-auto size-16 bg-primary rounded-full flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xl">
-                A
-              </span>
-            </div>
-            <div>
+            <Image src={"/images/favicon.png"} alt={`${process.env.NEXT_PUBLIC_APP_NAME || 'App'} logo`} width={64} height={64} className="size-16 mx-auto"/>            <div>
               <CardTitle className="text-2xl text-foreground">
                 Email Verification
               </CardTitle>

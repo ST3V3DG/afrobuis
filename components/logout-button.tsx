@@ -11,29 +11,33 @@ export default function LogoutButton() {
   const router = useRouter();
   const logoutMutation = useMutation({
     mutationFn: async () => {
-      logout();
+      const response = await logout();
+      return response;
     },
-    onSuccess: () => {
-      toast.success("Success!", {
-        description: "Logged out successfully.",
-      });
-      router.push("/login");
+    onSuccess: (response) => {
+      if (response.status === "success") {
+        toast.success("Success!", {
+          description: "Logged out successfully.",
+        });
+        router.push("/login");
+      } else {
+        toast.error("Logout failed", {
+          description:
+            response.message || "Logout process failed.",
+        });
+      }
     },
     onError: (error) => {
-      toast.error("Logout failed", {
-        description: error.message || "Something went wrong.",
+      toast.error("Operation failed !", {
+        description: error.message || "Oops ! Something went wrong. Try again please.",
       });
     },
   });
 
-  const handleLogout = () => {
-    logoutMutation.mutate();
-  };
-
   return (
     <Button
-      onClick={handleLogout}
-      className="bg-red-500 text-white w-full flex justify-start p-0"
+      onClick={() => logoutMutation.mutate()}
+      className="bg-red-500 hover:bg-red-500/80 text-white w-full flex justify-start p-0"
       disabled={logoutMutation.isPending}
     >
       <LogOut />

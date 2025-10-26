@@ -58,7 +58,7 @@ export function NotificationsList() {
       {notifications.map((notification) => (
         <div
           key={notification.id}
-          className={`p-4 hover:bg-muted/50 transition-colors cursor-pointer ${
+          className={`p-4 hover:bg-muted/50 cursor-pointer ${
             !notification.read ? "bg-primary/5" : ""
           }`}
         >

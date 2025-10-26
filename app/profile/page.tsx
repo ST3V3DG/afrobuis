@@ -2,6 +2,8 @@ import { Sidebar } from "@/components/sidebar"
 import { UserProfile } from "@/components/user-profile"
 import { Post } from "@/components/post"
 import { MobileNav } from "@/components/mobile-nav"
+import { ThemeToggle } from "@/components/theme-toggle"
+import Image from "next/image"
 
 const userPosts = [
   {
@@ -12,10 +14,11 @@ const userPosts = [
       avatar: "/placeholder.svg?height=40&width=40",
     },
     content: "Working on some exciting new features for our platform. Can't wait to share them with everyone! 🚀",
-    timestamp: "2h",
-    likes: 45,
-    reposts: 12,
-    comments: 8,
+    created_at: "2025-09-24",
+    numberLikes: 156,
+    numberReposts: 43,
+    numberComments: 28,
+    comments: [],
     isLiked: false,
     isReposted: false,
   },
@@ -28,11 +31,12 @@ const userPosts = [
     },
     content:
       "Just finished reading an amazing article about the future of web development. The possibilities are endless!",
-    timestamp: "1d",
-    likes: 23,
-    reposts: 5,
-    comments: 12,
-    isLiked: true,
+    created_at: "2025-09-24",
+    numberLikes: 156,
+    numberReposts: 43,
+    numberComments: 28,
+    comments: [],
+    isLiked: false,
     isReposted: false,
   },
 ]
@@ -50,7 +54,16 @@ export default function ProfilePage() {
         <div className="flex-1 border-x">
           {/* Header */}
           <div className="sticky top-0 bg-background/80 backdrop-blur-md border-b p-4">
-            <h1 className="text-xl font-bold text-foreground">Profile</h1>
+           <div className="flex items-center justify-between lg:justify-start space-x-3">
+                {/* <Bell className="size-6 text-primary hidden lg:block" /> */}
+                <h1 className="text-xl font-bold text-foreground hidden lg:block">
+                  Profile
+                </h1>
+                <div className="lg:hidden w-36">
+                  <Image src="/images/full-logo.png" priority={true} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100}/>
+                  </div>
+                <ThemeToggle className="lg:hidden" />
+              </div>
           </div>
 
           {/* Profile */}

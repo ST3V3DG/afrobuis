@@ -1,32 +1,35 @@
-import { getAnnouncements } from "@/server/announcements";
+import { getPosts } from "@/server/post";
 import { useQuery } from "@tanstack/react-query";
 import { Post } from "./post";
 import { type Post as PostType } from "@/lib/types";
 import Loader from "./loader";
+import { AlertTriangle } from "lucide-react";
 
 export default function PostsList() {
-  const announcementsQuery = useQuery({
-    queryKey: ["announcements"],
-    queryFn: () => getAnnouncements(),
+  const postsQuery = useQuery({
+    queryKey: ["posts"],
+    queryFn: async () => getPosts(),
   });
 
-  if (announcementsQuery.isLoading) {
+  if (postsQuery.isLoading) {
     return <Loader />;
   }
 
-  if (announcementsQuery.isError) {
-    return <div className="text-center">Error loading posts.</div>;
+  if (postsQuery.isError) {
+    return <div className="text-secondary flex items-center justify-center gap-2"><AlertTriangle /><p>Error: {postsQuery.error.message}</p></div>;
   }
 
-  if (!announcementsQuery.data || announcementsQuery.data.length === 0) {
-    return <div className="text-center">No posts available.</div>;
+  if (!postsQuery.data?.data?.data?.data || postsQuery.data.data.data.data.length === 0) {
+    return (
+      <div className="text-secondary flex items-center justify-center gap-2">
+        <AlertTriangle />
+        <p>No post available.</p>
+      </div>
+    );
   }
-
-  // console.log(announcementsQuery.data);
-
   return (
     <div className="divide-y divide-border">
-      {announcementsQuery.data.data.data.data.map((post: PostType) => (
+      {postsQuery.data.data.data.data.map((post: PostType) => (
         <Post key={post.id} post={post} />
       ))}
     </div>

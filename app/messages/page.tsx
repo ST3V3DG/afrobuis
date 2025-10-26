@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import Image from "next/image";
 
 const conversations = [
   {
@@ -98,12 +99,12 @@ export default function MessagesPage() {
                 <h1 className="text-xl font-bold text-foreground hidden lg:block">
                   Messages
                 </h1>
-                <span className="text-xl font-bold text-primary lg:hidden">
-                  {process.env.NEXT_PUBLIC_APP_NAME}
-                </span>
+                <div className="lg:hidden w-36">
+                  <Image src="/images/logo.png" priority={true} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100}/>
+                </div>
                 <ThemeToggle className="lg:hidden" />
               </div>
-              <div className="relative w-full mt-4 w-full">
+              <div className="relative w-full mt-4">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground size-4" />
                 <Input
                   placeholder="Search messages"
@@ -113,12 +114,12 @@ export default function MessagesPage() {
             </div>
 
             {/* Conversations */}
-            <div className="overflow-y-auto">
+            <div className="overflow-y-auto w-full lg:flex-1">
               {conversations.map((conversation) => (
                 <div
                   key={conversation.id}
                   onClick={() => setSelectedConversation(conversation)}
-                  className={`p-4 border-b cursor-pointer hover:bg-muted transition-colors ${
+                  className={`p-4 border-b cursor-pointer hover:bg-muted ${
                     selectedConversation.id === conversation.id
                       ? "bg-muted"
                       : ""
@@ -162,7 +163,7 @@ export default function MessagesPage() {
           </div>
 
           {/* Chat Area */}
-          <div className="flex-1 flex flex-col">
+          <div className="lg:flex-1 flex flex-col">
             {/* Chat Header */}
             <div className="sticky top-0 bg-background border-b p-4">
               <div className="flex items-center justify-between">

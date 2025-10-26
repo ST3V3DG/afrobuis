@@ -12,20 +12,16 @@ import { useMutation } from "@tanstack/react-query";
 import { Label } from "./ui/label";
 import type { AxiosError } from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
-// import { apiClient } from "@/lib/axios";
 import { login } from "@/server/user";
-// import { getAuthUser } from "@/server/user";
-
-export type LoginFormData = {
-  email: string;
-  password: string;
-};
+import { LoginFormData } from "@/lib/types";
+import { useUserStore } from "@/state/use-store";
 
 export function LoginForm() {
-  const [showPassword, setShowPassword] = useState<Boolean>(false);
+  const [showPassword, setShowPassword] = useState<boolean>(false);
   const searchParams = useSearchParams();
   const returnTo = searchParams.get("returnTo") || "/";
   const router = useRouter();
+  const { setUser } = useUserStore();
 
   const loginMutation = useMutation({
     mutationFn: async (data: LoginFormData) => {
@@ -34,10 +30,19 @@ export function LoginForm() {
     },
     onSuccess: (response) => {
       if (response.status === 'success') {
+        setUser(response.data.user);
+        const encodedToken = encodeURIComponent(response.data.access_token);
+        const cookieFlags = [
+          "Path=/",
+          "SameSite=Lax",
+          window.location.protocol === "https:" ? "Secure" : undefined,
+        ]
+          .filter(Boolean)
+          .join("; ");
+        document.cookie = `token=${encodedToken}; ${cookieFlags}`;
         toast.success("Success!", {
-          description: "User logged in.",
+          description: "User logged in successfully.",
         });
-        document.cookie = `token=${response.data.access_token}`;
         router.push(String(returnTo));    
       } else {
         toast.error("Login failed", {
@@ -46,8 +51,8 @@ export function LoginForm() {
       }
     },
     onError: (error: AxiosError<{ message: string }>) => {
-      toast.error("Login failed", {
-        description: error.message || "Invalid credentials",
+      toast.error("Operation failed !", {
+        description: error.message || "Oops ! Something went wrong. Try again please.",
       });
     },
   });
