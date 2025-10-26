@@ -1,6 +1,5 @@
 "use server";
 
-import { apiClient } from "@/lib/axios";
 import {
   CreateUserFormData,
   EmailVerificationFormData,
@@ -10,6 +9,7 @@ import {
   UpdateUserFormData,
   User,
 } from "@/lib/types";
+import { apiClient } from "@/lib/axios";
 import { cookies } from "next/headers";
 
 export async function registerUser(data: CreateUserFormData) {
@@ -17,6 +17,7 @@ export async function registerUser(data: CreateUserFormData) {
     const response = await apiClient.post("/v1/auth/register", data);
     return response.data;
   } catch (error) {
+    console.error(error);
     throw error;
   }
 }
@@ -34,6 +35,7 @@ export async function updateUser(data: UpdateUserFormData) {
     );
     return response.data;
   } catch (error) {
+    console.error(error);
     throw error;
   }
 }
@@ -43,6 +45,7 @@ export async function login(data: LoginFormData) {
     const response = await apiClient.post("/v1/auth/login", data);
     return response.data;
   } catch (error) {
+    console.error(error);
     throw error;
   }
 }
@@ -51,24 +54,25 @@ export async function logout() {
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get("token")?.value;
-    const response = await apiClient.post("/v1/auth/logout",
-      null,
-      {
+    const response = await apiClient.post("/v1/auth/logout", null, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
     return response.data;
   } catch (error) {
-    console.log(error);
+    console.error(error);
     throw error;
   }
 }
 
-export async function getAuthUser(): Promise<User> {
+export async function getAuthUser(): Promise<User | null> {
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get("token")?.value;
+    if (!token) {
+      return null;
+    }
     const response = await apiClient.get("/v1/auth/me", {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -76,7 +80,8 @@ export async function getAuthUser(): Promise<User> {
     });
     return response.data.data.user;
   } catch (error) {
-    throw error;
+    console.error(error);
+    return null;
   }
 }
 
@@ -85,6 +90,7 @@ export async function verifyEmail(data: EmailVerificationFormData) {
     const response = await apiClient.post("/v1/auth/verify", data);
     return response.data;
   } catch (error) {
+    console.error(error);
     throw error;
   }
 }
@@ -94,6 +100,7 @@ export async function forgotPassword(data: ForgotPasswordFormData) {
     const response = await apiClient.post("/v1/auth/forgot-password", data);
     return response.data;
   } catch (error) {
+    console.error(error);
     throw error;
   }
 }
@@ -112,6 +119,7 @@ export async function resetPassword({
     });
     return response.data;
   } catch (error) {
+    console.error(error);
     throw error;
   }
 }

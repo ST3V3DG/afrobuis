@@ -82,7 +82,7 @@ export function NotificationsList() {
               </div>
               {notification.type === "follow" && (
                 <div className="mt-2">
-                  <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs">
+                  <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer">
                     Follow back
                   </Button>
                 </div>

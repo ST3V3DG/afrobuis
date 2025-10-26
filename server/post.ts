@@ -1,6 +1,6 @@
 "use server";
 
-import { AddPostType } from "@/lib/types";
+import {type AddPostType } from "@/lib/types";
 import { apiClient } from "@/lib/axios";
 import { cookies } from "next/headers";
 

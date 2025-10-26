@@ -23,7 +23,8 @@ export default function LoginPage() {
               width={64}
               height={64}
               className="size-16 mx-auto"
-            />            <div>
+            />            
+            <div>
               <CardTitle className="text-2xl text-foreground">
                 Welcome back
               </CardTitle>

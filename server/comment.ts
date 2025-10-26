@@ -1,7 +1,7 @@
 "use server"
 
 import { apiClient } from "@/lib/axios";
-import { AddCommentType } from "@/lib/types";
+import { type AddCommentType } from "@/lib/types";
 import { cookies } from "next/headers";
 
 export async function getPostComments(post_id: number) {
@@ -20,6 +20,7 @@ export async function getPostComments(post_id: number) {
     
     return response.data;
   } catch (error) {
+    console.log(error);
     throw error;
   }
 }
@@ -38,6 +39,7 @@ export async function addComment(data: AddCommentType) {
         );
       return response.data;
   } catch (error) {
+    console.log(error);
     throw error;
   }
 }

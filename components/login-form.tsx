@@ -12,9 +12,9 @@ import { useMutation } from "@tanstack/react-query";
 import { Label } from "./ui/label";
 import type { AxiosError } from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
-import { login } from "@/server/user";
-import { LoginFormData } from "@/lib/types";
+import { type LoginFormData } from "@/lib/types";
 import { useUserStore } from "@/state/use-store";
+import { login } from "@/server/user";
 
 export function LoginForm() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -26,12 +26,12 @@ export function LoginForm() {
   const loginMutation = useMutation({
     mutationFn: async (data: LoginFormData) => {
       const response = await login(data);
-      return response;
+      return response.data;
     },
     onSuccess: (response) => {
-      if (response.status === 'success') {
-        setUser(response.data.user);
-        const encodedToken = encodeURIComponent(response.data.access_token);
+      if (response.user) {
+        setUser(response.user);
+        const encodedToken = encodeURIComponent(response.access_token);
         const cookieFlags = [
           "Path=/",
           "SameSite=Lax",
@@ -43,7 +43,7 @@ export function LoginForm() {
         toast.success("Success!", {
           description: "User logged in successfully.",
         });
-        router.push(String(returnTo));    
+        router.push(String(returnTo));
       } else {
         toast.error("Login failed", {
           description: response.message || "Invalid credentials.",
@@ -52,7 +52,8 @@ export function LoginForm() {
     },
     onError: (error: AxiosError<{ message: string }>) => {
       toast.error("Operation failed !", {
-        description: error.message || "Oops ! Something went wrong. Try again please.",
+        description:
+          error.message || "Oops ! Something went wrong. Try again please.",
       });
     },
   });

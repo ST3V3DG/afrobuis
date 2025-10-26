@@ -118,7 +118,7 @@ export default function MessagesPage() {
               {conversations.map((conversation) => (
                 <div
                   key={conversation.id}
-                  onClick={() => setSelectedConversation(conversation)}
+                  // onClick={() => setSelectedConversation(conversation)}
                   className={`p-4 border-b cursor-pointer hover:bg-muted ${
                     selectedConversation.id === conversation.id
                       ? "bg-muted"
@@ -205,7 +205,7 @@ export default function MessagesPage() {
                   }`}
                 >
                   <div
-                    className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+                    className={`max-w-xs lg:max-w-md px-4 py-2 rounded-xs ${
                       message.isOwn
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted text-foreground"
@@ -234,12 +234,12 @@ export default function MessagesPage() {
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                   onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
-                  className="flex-1 bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary"
+                  className="flex-1 bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
                 />
                 <Button
                   onClick={handleSendMessage}
                   disabled={!newMessage.trim()}
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs"
                 >
                   <Send className="size-4" />
                 </Button>

@@ -5,9 +5,9 @@ import { ImageIcon, Smile, MapPin } from "lucide-react";
 import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
 import { useState } from "react";
-import { AddCommentType, Comment } from "@/lib/types";
+// import { type AddCommentType, type Comment } from "@/lib/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { AxiosError } from "axios";
+import { type AxiosError } from "axios";
 import { toast } from "sonner";
 import Loader from "./loader";
 import { addComment } from "@/server/comment";
@@ -137,7 +137,7 @@ export default function CommentComposer(
                 <Button
                 onClick={() => commentMutation.mutate({post_id: Number(post_id), parent_id: parent_id, content: comment.trim()})}
                 disabled={!comment.trim() || commentMutation.isPending || isOverLimit}
-                className="bg-primary hover:bg-primary/90 rounded-xs cursor-pointer text-primary-foreground"
+                className="bg-primary hover:bg-primary/90 rounded-xs cursor-pointer text-primary-foreground disable:bg-primary/90"
                 >
                 { commentMutation.isPending ? <Loader size="sm" /> : "Reply"}
                 </Button>

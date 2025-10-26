@@ -90,7 +90,7 @@ export function CommentDialog({ open, onOpenChange, post }: CommentDialogProps) 
 
                 {/* Post Actions */}
                 <div className="flex items-center justify-start gap-2 mt-4 max-w-md">
-                  <CommentButton post={post} count={post.comments.length} />
+                  {/*<CommentButton post={post} count={post.comments.length} />*/}
                   {/* <LikeButton post={post} />
                   <RepostButton post={post} /> */}
                   <ShareButton />

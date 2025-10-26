@@ -25,7 +25,8 @@ export default function NotificationsPage() {
               </h1>
               <div className="lg:hidden w-36">
                 <Image src="/images/full-logo.png" priority={false} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100}/>
-              </div>              <ThemeToggle className="lg:hidden" />
+              </div>              
+              <ThemeToggle className="lg:hidden" />
             </div>
           </div>
 

@@ -70,7 +70,7 @@ export default function ExplorePage() {
               <CardContent className="space-y-3">
                 {trendingTopics.map((topic, index) => (
                   <div
-                    key={index}
+                    key={(index)}
                     className="flex items-center justify-between p-3 rounded-xs hover:bg-muted cursor-pointer"
                   >
                     <div className="flex items-center space-x-3">
@@ -100,7 +100,7 @@ export default function ExplorePage() {
               <CardContent className="space-y-4">
                 {suggestedUsers.map((user, index) => (
                   <div
-                    key={index}
+                    key={(index)}
                     className="flex items-center justify-between"
                   >
                     <div className="flex items-center space-x-3">
