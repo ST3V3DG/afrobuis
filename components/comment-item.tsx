@@ -113,7 +113,7 @@ export function CommentItem({ comment }: CommentItemProps) {
   //   // This needs to be updated to modify the cache as well
   // };
 
-  const replyCharacterCount = replyText.length;
+  const replyCharacterCount = replyText?.length;
   const maxCharacters = 280;
   const isReplyOverLimit = replyCharacterCount > maxCharacters;
 
@@ -165,20 +165,20 @@ export function CommentItem({ comment }: CommentItemProps) {
           <div className="flex items-center space-x-2 mt-3">
             <CommentButton
               onClick={handleReply}
-              count={comment.replies.length}
+              count={comment.replies?.length}
             />
           </div>
 
           {/* Show Replies Toggle */}
-          {comment.replies.length > 0 && (
+          {comment.replies?.length > 0 && (
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setShowReplies(!showReplies)}
               className="mt-3 text-primary hover:text-primary/80 hover:bg-primary/10 text-sm font-medium cursor-pointer p-4 rounded-xs"
             >
-              {showReplies ? "Hide" : "Show"} {comment.replies.length}{" "}
-              {comment.replies.length === 1 ? "reply" : "replies"}
+              {showReplies ? "Hide" : "Show"} {comment.replies?.length}{" "}
+              {comment.replies?.length === 1 ? "reply" : "replies"}
             </Button>
           )}
 
@@ -261,7 +261,7 @@ export function CommentItem({ comment }: CommentItemProps) {
                               />
           
                               {/* Character count for reply */}
-                              {(replyFocused || replyText.length > 0) && (
+                              {(replyFocused || replyText?.length > 0) && (
                                 <div
                                   className={`absolute bottom-2 right-2 text-xs ${
                                     isReplyOverLimit

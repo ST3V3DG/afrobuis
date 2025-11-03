@@ -58,7 +58,7 @@ export default function CommentComposer(
     },
  });
 
- const characterCount = comment.length;
+ const characterCount = comment?.length;
  const maxCharacters = 280;
  const isOverLimit = characterCount > maxCharacters;
 
@@ -88,7 +88,7 @@ export default function CommentComposer(
                 />
 
                 {/* Character count indicator */}
-                {(comment.length > 0) && (
+                {(comment?.length > 0) && (
                 <div
                     className={`absolute bottom-2 right-2 text-xs ${
                     isOverLimit
