@@ -1,6 +1,8 @@
 "use server";
 
-import {
+import { cookies } from "next/headers";
+import { apiClient } from "@/lib/axios";
+import type {
   CreateUserFormData,
   EmailVerificationFormData,
   ForgotPasswordFormData,
@@ -9,8 +11,6 @@ import {
   UpdateUserFormData,
   User,
 } from "@/lib/types";
-import { apiClient } from "@/lib/axios";
-import { cookies } from "next/headers";
 
 export async function registerUser(data: CreateUserFormData) {
   try {
@@ -60,9 +60,9 @@ export async function logout() {
       },
     });
     return response.data;
-  } catch (error) {
+  } catch (error: any) {
     console.error(error);
-    throw error;
+    return {error: error.message};
   }
 }
 
