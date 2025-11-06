@@ -12,7 +12,7 @@ import { useMutation } from "@tanstack/react-query";
 import { Label } from "./ui/label";
 import type { AxiosError } from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
-import { type LoginFormData } from "@/lib/types";
+import type { LoginFormData } from "@/lib/types";
 import { useUserStore } from "@/state/use-store";
 import { login } from "@/server/user";
 
@@ -24,14 +24,11 @@ export function LoginForm() {
   const { setUser } = useUserStore();
 
   const loginMutation = useMutation({
-    mutationFn: async (data: LoginFormData) => {
-      const response = await login(data);
-      return response.data;
-    },
+    mutationFn: async (data: LoginFormData) => login(data),
     onSuccess: (response) => {
-      if (response.user) {
-        setUser(response.user);
-        const encodedToken = encodeURIComponent(response.access_token);
+      if (response.status === "success") {
+        setUser(response.data.user);
+        const encodedToken = encodeURIComponent(response.data.access_token);
         const cookieFlags = [
           "Path=/",
           "SameSite=Lax",

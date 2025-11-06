@@ -16,9 +16,9 @@ export async function registerUser(data: CreateUserFormData) {
   try {
     const response = await apiClient.post("/v1/auth/register", data);
     return response.data;
-  } catch (error) {
-    console.error(error);
-    throw error;
+  } catch (error: any) {
+    console.log(error);
+    throw new Error(error.message)
   }
 }
 
@@ -34,9 +34,9 @@ export async function updateUser(data: UpdateUserFormData) {
       updateData
     );
     return response.data;
-  } catch (error) {
-    console.error(error);
-    throw error;
+  } catch (error: any) {
+    console.log(error);
+    throw new Error(error.message)
   }
 }
 
@@ -44,9 +44,9 @@ export async function login(data: LoginFormData) {
   try {
     const response = await apiClient.post("/v1/auth/login", data);
     return response.data;
-  } catch (error) {
-    console.error(error);
-    throw error;
+  } catch (error: any) {
+    console.log(error);
+    throw new Error(error.message)
   }
 }
 
@@ -61,8 +61,8 @@ export async function logout() {
     });
     return response.data;
   } catch (error: any) {
-    console.error(error);
-    return {error: error.message};
+    console.log(error);
+    throw new Error(error.message)
   }
 }
 
@@ -79,9 +79,9 @@ export async function getAuthUser(): Promise<User | null> {
       },
     });
     return response.data.data.user;
-  } catch (error) {
-    console.error(error);
-    return null;
+  } catch (error: any) {
+    console.log(error);
+    throw new Error(error.message)
   }
 }
 
@@ -89,9 +89,9 @@ export async function verifyEmail(data: EmailVerificationFormData) {
   try {
     const response = await apiClient.post("/v1/auth/verify", data);
     return response.data;
-  } catch (error) {
-    console.error(error);
-    throw error;
+  } catch (error: any) {
+    console.log(error);
+    throw new Error(error.message)
   }
 }
 
@@ -99,9 +99,9 @@ export async function forgotPassword(data: ForgotPasswordFormData) {
   try {
     const response = await apiClient.post("/v1/auth/forgot-password", data);
     return response.data;
-  } catch (error) {
-    console.error(error);
-    throw error;
+  } catch (error: any) {
+    console.log(error);
+    throw new Error(error.message)
   }
 }
 
@@ -118,8 +118,8 @@ export async function resetPassword({
       email,
     });
     return response.data;
-  } catch (error) {
-    console.error(error);
-    throw error;
+  } catch (error: any) {
+    console.log(error);
+    throw new Error(error.message)
   }
 }

@@ -324,7 +324,7 @@ export function CommentItem({ comment }: CommentItemProps) {
                                   }
                                   className={`px-4 font-semibold rounded-xs cursor-pointer ${
                                     replyText.trim() && !isReplyOverLimit
-                                      ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg cursor-pointer"
+                                      ? "bg-primary hover:bg-primary/90 text-white disabled:text-primary-foreground shadow-md hover:shadow-lg cursor-pointer"
                                       : "bg-muted text-muted-foreground cursor-not-allowed"
                                   }`}
                                 >

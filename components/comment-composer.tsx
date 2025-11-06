@@ -5,13 +5,13 @@ import { ImageIcon, Smile, MapPin } from "lucide-react";
 import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
 import { useState } from "react";
-// import { type AddCommentType, type Comment } from "@/lib/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { type AxiosError } from "axios";
+import type { AxiosError } from "axios";
 import { toast } from "sonner";
 import Loader from "./loader";
 import { addComment } from "@/server/comment";
 import { useUserStore } from "@/state/use-store";
+import type { AddCommentType } from "@/lib/types";
 
 export default function CommentComposer(
   { post_id, parent_id }: { post_id: number; parent_id?: number }
@@ -21,11 +21,11 @@ export default function CommentComposer(
   const queryClient = useQueryClient();
 
   const commentMutation = useMutation({
-    mutationFn: addComment,
+    mutationFn: async (data: AddCommentType) => addComment(data),
     onSuccess: (response) => {
         if (response.status === "success") {
             toast.success("Success !", {
-                description: "Reply added successfully !",
+                description: "Comment added successfully !",
             });
             const newComment = response.data;
 
@@ -137,9 +137,9 @@ export default function CommentComposer(
                 <Button
                 onClick={() => commentMutation.mutate({post_id: Number(post_id), parent_id: parent_id, content: comment.trim()})}
                 disabled={!comment.trim() || commentMutation.isPending || isOverLimit}
-                className="bg-primary hover:bg-primary/90 rounded-xs cursor-pointer text-primary-foreground disable:bg-primary/90"
+                className="bg-primary hover:bg-primary/90 rounded-xs cursor-pointer text-white disabled:text-primary-foreground disabled:bg-primary/90"
                 >
-                { commentMutation.isPending ? <Loader size="sm" /> : "Reply"}
+                { commentMutation.isPending ? <Loader size="sm" /> : "Comment"}
                 </Button>
             </div>
 

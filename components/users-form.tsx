@@ -12,16 +12,13 @@ import { registerUser, updateUser } from "../server/user";
 import { Label } from "./ui/label";
 import type { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
-import { CreateUserFormData, UpdateUserFormData, UserFormProps } from "@/lib/types";
+import type { CreateUserFormData, UpdateUserFormData, UserFormProps } from "@/lib/types";
 
 export default function UsersForm({ data, operation }: UserFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   const createMutation = useMutation({
-    mutationFn: async (data: CreateUserFormData) => {
-      const response = await registerUser(data);
-      return response;
-    },
+    mutationFn: async (data: CreateUserFormData) => registerUser(data),
     onSuccess: (response) => {
       if (response.status === "success") {
         toast.success("Success!", {
@@ -35,7 +32,7 @@ export default function UsersForm({ data, operation }: UserFormProps) {
     },
     onError: (error: AxiosError<{ message: string }>) => {
       toast.error("Operation failed !", {
-        description: error.response?.data?.message || "Oops ! Something went wrong. Try again please.",
+        description: error.message || "Oops ! Something went wrong. Try again please.",
       });
     },  });
 

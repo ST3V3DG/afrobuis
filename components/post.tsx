@@ -104,8 +104,8 @@ export function Post({ post }: PostProps) {
               {renderContent()}
             </div>
 
-            <div className="flex items-center justify-start gap-8 mt-4 max-w-md" onClick={(e) => e.stopPropagation()}>
-              <CommentButton post={post} count={post.comments.length} />
+            <div className="flex items-center justify-start gap-8 mt-4 max-w-md">
+              <CommentButton post={post} count={post.comments?.length} />
               {/* <RepostButton post={post} count={post.numberReposts} />
               <LikeButton post={post} /> */}
               <ShareButton />

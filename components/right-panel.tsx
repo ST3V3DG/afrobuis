@@ -70,7 +70,7 @@ export function RightPanel() {
               </div>
               <Button
                 size="sm"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
               >
                 Follow
               </Button>

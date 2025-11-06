@@ -1,6 +1,3 @@
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
-
 export type User = {
   id: number;
   name: string;
