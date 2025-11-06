@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -12,11 +14,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import LogoutButton from "./logout-button"
-import { getAuthUser } from "@/server/user";
 import Image from "next/image"
+import { useUserStore } from "@/state/use-store";
 
-export async function Sidebar() {
-  const user = await getAuthUser();
+export function Sidebar() {
+  const {user} = useUserStore();
   
   const menuItems = [
     { icon: Home, label: "Home", href: "/" },

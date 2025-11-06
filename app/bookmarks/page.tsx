@@ -1,11 +1,13 @@
-import { Sidebar } from "@/components/sidebar"
-import { MobileNav } from "@/components/mobile-nav"
-import { Search } from "lucide-react"
-import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { ThemeToggle } from "@/components/theme-toggle"
-import Image from "next/image"
-import BookmarksList from "@/components/bookmarks-list"
+import { Sidebar } from "@/components/sidebar";
+import { MobileNav } from "@/components/mobile-nav";
+import { Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ThemeToggle } from "@/components/theme-toggle";
+import Image from "next/image";
+import BookmarksList from "@/components/bookmarks-list";
+import { Suspense } from "react";
+import Loader from "@/components/loader";
 
 export default function BookmarksPage() {
   const bookmarkedPosts = [
@@ -63,8 +65,8 @@ export default function BookmarksPage() {
       isLiked: false,
       isReposted: false,
     },
-  ]
-  
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <div className="flex">
@@ -79,7 +81,9 @@ export default function BookmarksPage() {
           <div className="sticky top-0 bg-background/80 backdrop-blur-md border-b p-4">
             <div className="flex justify-between items-center space-x-3 mb-4">
               {/* <Bookmark className="size-6 text-primary" /> */}
-              <h1 className="text-xl font-bold text-foreground hidden lg:block">Bookmarks</h1>
+              <h1 className="text-xl font-bold text-foreground hidden lg:block">
+                Bookmarks
+              </h1>
               <div className="lg:hidden w-36">
                 <Image
                   src={"/images/full-logo.png"}
@@ -89,7 +93,7 @@ export default function BookmarksPage() {
                   height={29}
                 />
               </div>
-              <ThemeToggle className="lg:hidden"/>
+              <ThemeToggle className="lg:hidden" />
             </div>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground size-4" />
@@ -101,7 +105,9 @@ export default function BookmarksPage() {
           </div>
 
           {/* Bookmarked Posts */}
-          <BookmarksList bookmarkedPosts={bookmarkedPosts} />
+          <Suspense fallback={<Loader />}>
+            <BookmarksList bookmarkedPosts={bookmarkedPosts} />
+          </Suspense>
         </div>
 
         {/* Right Panel - Hidden on mobile and tablet */}

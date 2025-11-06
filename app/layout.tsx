@@ -7,9 +7,8 @@ import { Toaster } from "sonner"
 import { ThemeSyncIndicator } from "@/components/theme-sync-indicator"
 
 export const metadata: Metadata = {
-  title: `${ process.env.NEXT_PUBLIC_APP_NAME}`,
-  description: "A Twitter-inspired social media platform",
-  generator: "v0.app",
+  title: `${process.env.NEXT_PUBLIC_APP_NAME}`,
+  description: "Social media platform to find jobs in Russia",
 };
 
 export default function RootLayout({

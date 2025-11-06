@@ -1,8 +1,8 @@
 "use client"
 
+import { Wifi, WifiOff } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Badge } from "@/components/ui/badge"
-import { Wifi, WifiOff } from "lucide-react"
 
 type SyncStatus = {
   lastSync: Date | null
@@ -21,7 +21,7 @@ export function ThemeSyncIndicator() {
     const handleOnline = () => setSyncStatus((prev) => ({ ...prev, isOnline: true }))
     const handleOffline = () => setSyncStatus((prev) => ({ ...prev, isOnline: false }))
 
-    const handleThemeSync = (e: CustomEvent) => {
+    const handleThemeSync = (_e: CustomEvent) => {
       setSyncStatus((prev) => ({
         ...prev,
         lastSync: new Date(),

@@ -14,7 +14,7 @@ import { ArrowLeft, Mail } from "lucide-react"
 import type { AxiosError } from "axios"
 import { forgotPassword } from "@/server/user"
 import Image from "next/image"
-import { ForgotPasswordFormData } from "@/lib/types"
+import type { ForgotPasswordFormData } from "@/lib/types"
 
 export function ForgotPasswordForm() {
   const [emailSent, setEmailSent] = useState(false)

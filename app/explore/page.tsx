@@ -1,4 +1,3 @@
-import { Sidebar } from "@/components/sidebar"
 import { MobileNav } from "@/components/mobile-nav"
 import { Search, TrendingUp, Users, Hash } from "lucide-react"
 import { Input } from "@/components/ui/input"
@@ -7,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ThemeToggle } from "@/components/theme-toggle"
 import Image from "next/image"
+import { Sidebar } from "@/components/sidebar"
 
 const trendingTopics = [
   { tag: "#AfroBuis", posts: "12.5K posts" },
@@ -51,7 +51,7 @@ export default function ExplorePage() {
             <div className="relative col-span-2">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground size-4" />
               <Input
-                placeholder={"Search " + process.env.NEXT_PUBLIC_APP_NAME}
+              placeholder={`Search ${process.env.NEXT_PUBLIC_APP_NAME}`}
                 className="pl-10 bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
               />
             </div>
@@ -124,7 +124,7 @@ export default function ExplorePage() {
                     </div>
                     <Button
                       size="sm"
-                      className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs"
+                      className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
                     >
                       Follow
                     </Button>
@@ -145,25 +145,25 @@ export default function ExplorePage() {
               <CardContent className="space-y-2">
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-transparent rounded-xs"
+                  className="w-full justify-start bg-transparent rounded-xs cursor-pointer"
                 >
                   Technology
                 </Button>
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-transparent rounded-xs"
+                  className="w-full justify-start bg-transparent rounded-xs cursor-pointer"
                 >
                   Business
                 </Button>
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-transparent rounded-xs"
+                  className="w-full justify-start bg-transparent rounded-xs cursor-pointer"
                 >
                   Culture
                 </Button>
                 <Button
                   variant="outline"
-                  className="w-full justify-start bg-transparent rounded-xs"
+                  className="w-full justify-start bg-transparent rounded-xs cursor-pointer"
                 >
                   Sports
                 </Button>

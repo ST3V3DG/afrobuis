@@ -1,7 +1,6 @@
 import { Sidebar } from "@/components/sidebar"
 import { NotificationsList } from "@/components/notifications-list"
 import { MobileNav } from "@/components/mobile-nav"
-// import { Bell } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle";
 import Image from "next/image";
 

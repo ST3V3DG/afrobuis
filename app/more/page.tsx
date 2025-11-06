@@ -1,5 +1,3 @@
-// server component: can render server-only Sidebar
-
 import { Sidebar } from "@/components/sidebar"
 import { MobileNav } from "@/components/mobile-nav"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -122,10 +120,8 @@ export default function MorePage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="text-center">
-                  <div className="size-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-4">
-                    <span className="text-primary-foreground font-bold text-2xl">
-                      A
-                    </span>
+                  <div className="space-y-4 mx-auto mb-4">
+                    <Image src={"/images/favicon.png"} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100} className="size-16 mx-auto"/> 
                   </div>
                   <h2 className="text-xl font-bold text-foreground">
                     {process.env.NEXT_PUBLIC_APP_NAME}
@@ -159,21 +155,21 @@ export default function MorePage() {
             <CardContent className="space-y-2">
               <Button
                 variant="outline"
-                className="w-full justify-start bg-transparent rounded-xs"
+                className="w-full justify-start bg-transparent rounded-xs cursor-pointer"
               >
                 <Settings className="mr-2 size-4" />
                 Settings
               </Button>
               <Button
                 variant="outline"
-                className="w-full justify-start bg-transparent rounded-xs"
+                className="w-full justify-start bg-transparent rounded-xs cursor-pointer"
               >
                 <HelpCircle className="mr-2 size-4" />
                 Help & Support
               </Button>
               <Button
                 variant="outline"
-                className="w-full justify-start bg-transparent rounded-xs"
+                className="w-full justify-start bg-transparent rounded-xs cursor-pointer"
               >
                 <Share className="mr-2 size-4" />
                 Share App
