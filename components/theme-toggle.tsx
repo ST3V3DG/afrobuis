@@ -27,21 +27,21 @@ export function ThemeToggle( {className}: {className?: string} ) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40 rounded-xs">
-        <DropdownMenuItem onClick={() => handleThemeChange("light")} className="flex items-center justify-between">
+        <DropdownMenuItem onClick={() => handleThemeChange("light")} className="flex items-center justify-between cursor-pointer rounded-xs">
           <div className="flex items-center">
             <Sun className="mr-2 size-4" />
             <span>Light</span>
           </div>
           {theme === "light" && <Check className="size-4 text-primary" />}
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => handleThemeChange("dark")} className="flex items-center justify-between">
+        <DropdownMenuItem onClick={() => handleThemeChange("dark")} className="flex items-center justify-between cursor-pointer rounded-xs">
           <div className="flex items-center">
             <Moon className="mr-2 size-4" />
             <span>Dark</span>
           </div>
           {theme === "dark" && <Check className="size-4 text-primary" />}
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => handleThemeChange("system")} className="flex items-center justify-between">
+        <DropdownMenuItem onClick={() => handleThemeChange("system")} className="flex items-center justify-between cursor-pointer rounded-xs">
           <div className="flex items-center">
             <Monitor className="mr-2 size-4" />
             <span>System</span>

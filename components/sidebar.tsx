@@ -32,7 +32,7 @@ export async function Sidebar() {
     <div className="sticky top-0 h-full p-4 flex flex-col bg-background">
       {/* Logo */}
       <div className="mb-8">
-        <Image src={"/images/full-logo.png"} priority={true} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={500} height={100} className="scale-70"/>      </div>
+        <Image src={"/images/full-logo.png"} priority={true} alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`} width={300} height={200} className="scale-70"/>      </div>
 
       {/* Navigation */}
       <nav className="flex-1 space-y-2">
