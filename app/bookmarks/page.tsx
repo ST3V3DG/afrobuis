@@ -11,64 +11,64 @@ import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-export default function BookmarksPage() {
-	const bookmarkedPosts = [
-		{
-			id: 1,
-			user: {
-				name: "Sarah Johnson",
-				username: "@sarahj",
-				profile_photo_path: "/placeholder.svg?height=40&width=40",
-			},
-			content:
-				"Just launched my new startup focused on sustainable tech solutions! Excited to share this journey with everyone. #TechForGood #Sustainability",
-			created_at: "2025-09-24",
-			numberLikes: 24,
-			numberReposts: 8,
-			numberComments: 12,
-			comments: [],
-			bookmarked: true,
-			isLiked: false,
-			isReposted: false,
+const bookmarkedPosts = [
+	{
+		id: 1,
+		user: {
+			name: "Sarah Johnson",
+			username: "@sarahj",
+			profile_photo_path: "/placeholder.svg?height=40&width=40",
 		},
-		{
-			id: 2,
-			user: {
-				name: "Michael Chen",
-				username: "@mchen",
-				profile_photo_path: "/placeholder.svg?height=40&width=40",
-			},
-			content:
-				"Amazing conference today on AI and machine learning. The future is looking bright for African tech innovation! 🚀",
-			created_at: "2025-09-24",
-			numberLikes: 156,
-			numberReposts: 43,
-			numberComments: 28,
-			comments: [],
-			bookmarked: true,
-			isLiked: false,
-			isReposted: false,
+		content:
+			"Just launched my new startup focused on sustainable tech solutions! Excited to share this journey with everyone. #TechForGood #Sustainability",
+		created_at: "2025-09-24",
+		numberLikes: 24,
+		numberReposts: 8,
+		numberComments: 12,
+		comments: [],
+		bookmarked: true,
+		isLiked: false,
+		isReposted: false,
+	},
+	{
+		id: 2,
+		user: {
+			name: "Michael Chen",
+			username: "@mchen",
+			profile_photo_path: "/placeholder.svg?height=40&width=40",
 		},
-		{
-			id: 3,
-			user: {
-				name: "Amara Okafor",
-				username: "@amarao",
-				profile_photo_path: "/placeholder.svg?height=40&width=40",
-			},
-			content:
-				"Sharing some insights from my latest research on fintech adoption in emerging markets. The data is fascinating!",
-			created_at: "2025-09-24",
-			numberLikes: 89,
-			numberReposts: 22,
-			numberComments: 15,
-			comments: [],
-			bookmarked: true,
-			isLiked: false,
-			isReposted: false,
+		content:
+			"Amazing conference today on AI and machine learning. The future is looking bright for African tech innovation! 🚀",
+		created_at: "2025-09-24",
+		numberLikes: 156,
+		numberReposts: 43,
+		numberComments: 28,
+		comments: [],
+		bookmarked: true,
+		isLiked: false,
+		isReposted: false,
+	},
+	{
+		id: 3,
+		user: {
+			name: "Amara Okafor",
+			username: "@amarao",
+			profile_photo_path: "/placeholder.svg?height=40&width=40",
 		},
-	];
+		content:
+			"Sharing some insights from my latest research on fintech adoption in emerging markets. The data is fascinating!",
+		created_at: "2025-09-24",
+		numberLikes: 89,
+		numberReposts: 22,
+		numberComments: 15,
+		comments: [],
+		bookmarked: true,
+		isLiked: false,
+		isReposted: false,
+	},
+];
 
+export default function BookmarksPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			<div className="flex">

@@ -3,7 +3,6 @@ import { Header } from "@/components/header";
 import { MobileNav } from "@/components/mobile-nav";
 import { NotificationsList } from "@/components/notifications-list";
 import { Sidebar } from "@/components/sidebar";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function NotificationsPage() {
 	return (

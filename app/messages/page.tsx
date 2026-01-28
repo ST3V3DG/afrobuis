@@ -1,11 +1,9 @@
 "use client";
 
 import { MoreHorizontal, Search, Send } from "lucide-react";
-import Image from "next/image";
 import { useState } from "react";
 import { Header } from "@/components/header";
 import { MobileNav } from "@/components/mobile-nav";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -236,11 +234,12 @@ export default function MessagesPage() {
 								<Input
 									placeholder="Start a new message"
 									value={newMessage}
-									onChange={(e) =>
-										setNewMessage(e.target.value)
+									onChange={(event) =>
+										setNewMessage(event.target.value)
 									}
-									onKeyPress={(e) =>
-										e.key === "Enter" && handleSendMessage()
+									onKeyPress={(event) =>
+										event.key === "Enter" &&
+										handleSendMessage()
 									}
 									className="flex-1 bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
 								/>

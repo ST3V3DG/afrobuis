@@ -6,6 +6,19 @@ import { useAuth } from "@/hooks/use-auth";
 import echo from "@/lib/echo";
 import type { User } from "@/lib/types";
 
+async function handleNotification(notification: any) {
+	const notificationPermission = await Notification.requestPermission();
+	if (notificationPermission === "granted") {
+		// Show notification
+		new Notification(notification.message, {
+			body: notification.message,
+			icon: "/images/favicon.png",
+			badge: "/images/favicon.png",
+			tag: "new-post",
+		});
+	}
+}
+
 function EchoSubscriber({ user }: { user: User }) {
 	useEffect(() => {
 		if (!user.id) {
@@ -23,9 +36,17 @@ function EchoSubscriber({ user }: { user: User }) {
 				notification,
 			);
 
-			toast.info(notification.annonce_title, {
-				description: notification.message,
-			});
+			toast.info(notification.message);
+
+			// Notification.requestPermission().then((permission) => {
+			//   alert(permission);
+			//   if (permission === "granted") {
+			//     // Show notification
+			//     new Notification(notification.message);
+			//   }
+			// });
+
+			handleNotification(notification);
 		});
 
 		// Cleanup function to leave the channel when the component unmounts or user changes

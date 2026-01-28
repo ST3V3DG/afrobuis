@@ -69,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 					width={400}
 					height={200}
 					className="scale-70 animate-pulse"
-				/>{" "}
+				/>
 			</div>
 		);
 	}
