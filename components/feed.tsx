@@ -36,13 +36,14 @@ export function Feed() {
 		},
 	});
 
-	const handlePostSubmit = (content: string) => {
+	const handlePostSubmit = (content: string, location: string | undefined, post_type?: string) => {
 		if (content.trim()) {
 			addPostMutation.mutate({
 				user_id: user?.id as number,
 				title: "announcement",
 				content: content.trim(),
-				post_type: "annonce_job",
+				post_type: post_type,
+				localisation: location,
 				tag: [1],
 			});
 		}
@@ -65,6 +66,7 @@ export function Feed() {
 					className="[&_textarea]:min-h-[120px]"
 					onSubmit={handlePostSubmit}
 					placeholder="What's happening?"
+					post_type="annonce_job"
 				/>
 			</div>
 

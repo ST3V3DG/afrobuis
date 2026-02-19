@@ -103,7 +103,8 @@ export type AddPostType = {
 	user_id: number;
 	title: string;
 	content: string;
-	post_type: string;
+	post_type?: string;
+	localisation?: string,
 	tag: number[];
 };
 

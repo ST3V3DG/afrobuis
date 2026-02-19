@@ -1,12 +1,13 @@
 "use client";
 
-import { ImageIcon, Paperclip, Send, Smile } from "lucide-react";
+import { ImageIcon, MapPin, Paperclip, Send, Smile } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
+import { LocationButton } from "@/components/location-button";
 
 export function Composer({
 	placeholder = "What are your thoughts?",
@@ -17,18 +18,21 @@ export function Composer({
 	inputId,
 	labelId,
 	isReply = false,
+	post_type
 }: {
 	placeholder?: string;
-	onSubmit: (content: string) => void;
+	onSubmit: (content: string, location: string | undefined, post_type?: string) => void;
 	onCancel?: () => void;
 	autoFocus?: boolean;
 	className?: string;
 	inputId?: string;
 	labelId?: string;
 	isReply?: boolean;
+	post_type?: string
 }) {
-	const [content, setContent] = useState("");
-	const [isFocused, setIsFocused] = useState(autoFocus);
+	const [content, setContent] = useState<string>("");
+	const [location, setLocation] = useState<string>("");
+	const [isFocused, setIsFocused] = useState<boolean>(autoFocus);
 	const textareaRef = useRef<HTMLTextAreaElement>(null);
 	const { user } = useAuth();
 
@@ -40,7 +44,7 @@ export function Composer({
 
 	const handleSubmit = () => {
 		if (!content.trim()) return;
-		onSubmit(content);
+		onSubmit(content, location, post_type);
 		setContent("");
 		setIsFocused(false);
 	};
@@ -154,6 +158,7 @@ export function Composer({
 					>
 						<Smile className="size-5" aria-hidden="true" />
 					</Button>
+					<LocationButton setLocation={setLocation} />
 				</div>
 				<div className="flex items-center gap-2">
 					{onCancel && (
@@ -173,7 +178,7 @@ export function Composer({
 						disabled={!content.trim()}
 						size="sm"
 						type="submit"
-						className="gap-1.5 transition-all h-8 rounded-xs text-xs"
+						className="gap-1.5 transition-all h-8 rounded-xs text-xs cursor-pointer"
 						aria-label={isReply ? "Submit reply" : "Submit comment"}
 					>
 						{isReply ? "Reply" : "Post"}
