@@ -15,9 +15,9 @@ const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
 
 const echo = new Echo({
 	broadcaster: "pusher",
-	key: process.env.PUSHER_APP_KEY!,
-	cluster: process.env.PUSHER_APP_CLUSTER!,
-	forceTLS: process.env.PUSHER_SCHEME === "https",
+	key: process.env.NEXT_PUBLIC_PUSHER_APP_KEY!,
+	cluster: process.env.NEXT_PUBLIC_PUSHER_APP_CLUSTER!,
+	forceTLS: process.env.NEXT_PUBLIC_PUSHER_SCHEME === "https",
 	authorizer: (channel: any, options: any) => {
 		return {
 			authorize: (
