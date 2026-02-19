@@ -1,34 +1,34 @@
-"use client"
+"use client";
 
-import { useEffect } from "react"
-import { useTheme } from "next-themes"
-import { ThemeSyncManager } from "@/lib/theme-sync"
+import { useTheme } from "next-themes";
+import { useEffect } from "react";
+import { ThemeSyncManager } from "@/lib/theme-sync";
 
 export function useThemeSync() {
-  const { theme, setTheme } = useTheme()
+	const { theme, setTheme } = useTheme();
 
-  useEffect(() => {
-    const syncManager = ThemeSyncManager.getInstance()
+	useEffect(() => {
+		const syncManager = ThemeSyncManager.getInstance();
 
-    // Listen for theme changes from other tabs
-    const handleThemeSync = (newTheme: string) => {
-      if (newTheme !== theme) {
-        setTheme(newTheme)
-      }
-    }
+		// Listen for theme changes from other tabs
+		const handleThemeSync = (newTheme: string) => {
+			if (newTheme !== theme) {
+				setTheme(newTheme);
+			}
+		};
 
-    syncManager.onThemeChange(handleThemeSync)
+		syncManager.onThemeChange(handleThemeSync);
 
-    return () => {
-      syncManager.cleanup()
-    }
-  }, [theme, setTheme])
+		return () => {
+			syncManager.cleanup();
+		};
+	}, [theme, setTheme]);
 
-  // Broadcast theme changes to other tabs
-  useEffect(() => {
-    if (theme) {
-      const syncManager = ThemeSyncManager.getInstance()
-      syncManager.broadcastThemeChange(theme, "theme-provider")
-    }
-  }, [theme])
+	// Broadcast theme changes to other tabs
+	useEffect(() => {
+		if (theme) {
+			const syncManager = ThemeSyncManager.getInstance();
+			syncManager.broadcastThemeChange(theme, "theme-provider");
+		}
+	}, [theme]);
 }

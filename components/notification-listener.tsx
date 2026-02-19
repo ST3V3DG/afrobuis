@@ -1,0 +1,47 @@
+"use client";
+
+import { useEffect } from "react";
+import { toast } from "sonner";
+import { useAuth } from "@/hooks/use-auth";
+import echo from "@/lib/echo";
+import type { User } from "@/lib/types";
+
+function EchoSubscriber({ user }: { user: User }) {
+	useEffect(() => {
+		if (!user.id) {
+			return;
+		}
+
+		const channelName = `App.Models.User.${user.id}`;
+		const channel = echo.private(channelName);
+
+		console.log(`Subscribing to channel: ${channelName}`);
+
+		channel.notification((notification: any) => {
+			console.log(
+				"BroadcastNotificationCreated event received:",
+				notification,
+			);
+
+			toast.info(notification.annonce_title, {
+				description: notification.message,
+			});
+		});
+
+		// Cleanup function to leave the channel when the component unmounts or user changes
+		return () => {
+			console.log(`Leaving channel: ${channelName}`);
+			echo.leave(channelName);
+		};
+	}, [user.id]);
+
+	return null;
+}
+
+export function NotificationListener() {
+	const { user } = useAuth();
+
+	// The Echo instance is now configured and managed in lib/echo.ts
+	// We just need to render the subscriber if the user exists.
+	return user ? <EchoSubscriber user={user} /> : null;
+}

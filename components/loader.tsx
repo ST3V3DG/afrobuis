@@ -1,32 +1,32 @@
 import { cn } from "@/lib/utils";
 
 type LoaderProps = {
-  size?: "sm" | "md" | "lg" | "xl";
-  variant?: "light" | "dark";
-  className?: string;
+	size?: "sm" | "md" | "lg" | "xl";
+	variant?: "light" | "dark";
+	className?: string;
 };
 
 const sizeMap = {
-  sm: "size-4",
-  md: "size-8",
-  lg: "size-16",
-  xl: "size-24",
+	sm: "size-4",
+	md: "size-8",
+	lg: "size-16",
+	xl: "size-24",
 };
 
-export default function Loader({
-  size = "lg",
-  // variant = "light",
-  className,
+export function Loader({
+	size = "lg",
+	// variant = "light",
+	className,
 }: LoaderProps) {
-  return (
-    <div className="flex h-full w-full items-center justify-center min-w-4">
-      <div
-        className={cn(
-          "animate-spin rounded-full border-4 border-white border-t-transparent",
-          sizeMap[size],
-          className
-        )}
-      />
-    </div>
-  );
+	return (
+		<div className="flex h-full w-full items-center justify-center min-w-4">
+			<div
+				className={cn(
+					"animate-spin rounded-full border-4 border-white border-t-transparent",
+					sizeMap[size],
+					className,
+				)}
+			/>
+		</div>
+	);
 }

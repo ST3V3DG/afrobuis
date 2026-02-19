@@ -1,35 +1,80 @@
-"use client"
+"use client";
 
-import Image from "next/image";
-import { PostComposer } from "./post-composer"
-import PostsList from "./posts-list";
-import { ThemeToggle } from "./theme-toggle"
+import { useMutation, useQuery } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
+import { toast } from "sonner";
+import { Composer } from "@/components/composer";
+import { Header } from "@/components/header";
+import { PostsList } from "@/components/posts-list";
+import { useAuth } from "@/hooks/use-auth";
+import type { AddPostType } from "@/lib/types";
+import { addPost, getPosts } from "@/server/post";
 
 export function Feed() {
-  return (
-    <div className="flex-1 border-x overflow-hidden">
-      {/* Header */}
-      <div className="sticky w-full flex justify-between items-center z-1 top-0 bg-background/80 backdrop-blur-md border-b p-4">
-        <h1 className="text-xl font-bold text-foreground hidden lg:block">
-          Home
-        </h1>
-        <div className="lg:hidden w-36">
-          <Image
-            src={"/images/full-logo.png"}
-            priority={true}
-            alt={`${process.env.NEXT_PUBLIC_APP_NAME} logo`}
-            width={500}
-            height={100}
-          />
-        </div>
-        <ThemeToggle className="lg:hidden" />
-      </div>
+	const { user } = useAuth();
 
-      {/* Post Composer */}
-      <PostComposer />
+	const addPostMutation = useMutation({
+		mutationFn: (data: AddPostType) => addPost(data),
+		onSuccess: (response) => {
+			if (response.status === "success") {
+				toast.success("Success", {
+					description: response.message || "Post added.",
+				});
+			} else {
+				toast.error("Post add failed !", {
+					description:
+						response.message || "Failed to send your post.",
+				});
+			}
+		},
+		onError: (error: AxiosError<{ message: string }>) => {
+			toast.error("Operation failed !", {
+				description:
+					error.message ||
+					"Oops ! Something went wrong. Try again please.",
+			});
+		},
+	});
 
-      {/* Posts */}
-      <PostsList />
-    </div>
-  );
+	const handlePostSubmit = (content: string) => {
+		if (content.trim()) {
+			addPostMutation.mutate({
+				user_id: user?.id as number,
+				title: "announcement",
+				content: content.trim(),
+				post_type: "annonce_job",
+				tag: [1],
+			});
+		}
+	};
+
+	const postsQuery = useQuery({
+		queryKey: ["posts"],
+		queryFn: async () => getPosts(),
+		refetchOnWindowFocus: false,
+	});
+
+	return (
+		<div className="flex-1 border-x overflow-hidden">
+			{/* Header */}
+			<Header title="Home" />
+
+			{/* Post Composer */}
+			<div className="border-b bg-card">
+				<Composer
+					className="[&_textarea]:min-h-[120px]"
+					onSubmit={handlePostSubmit}
+					placeholder="What's happening?"
+				/>
+			</div>
+
+			{/* Posts */}
+			<PostsList
+				error={postsQuery.error?.message}
+				isError={postsQuery.isError}
+				isLoading={postsQuery.isLoading}
+				posts={postsQuery.data}
+			/>
+		</div>
+	);
 }

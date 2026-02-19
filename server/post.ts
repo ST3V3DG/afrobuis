@@ -1,39 +1,57 @@
 "use server";
 
-import {type AddPostType } from "@/lib/types";
-import { apiClient } from "@/lib/axios";
 import { cookies } from "next/headers";
+import { apiClient } from "@/lib/axios";
+import type { AddPostType, Post } from "@/lib/types";
 
-export async function getPosts() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('token')?.value;
+export async function getPosts(): Promise<Post[] | null> {
+	try {
+		const cookieStore = await cookies();
+		const token = cookieStore.get("token")?.value;
 
-  if (!token) {
-    throw new Error('Authentication token not found');
-  }
+		if (!token) {
+			throw new Error("Authentication token not found");
+		}
 
-  const response = await apiClient.get("/v1/annonces", {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+		const response = await apiClient.get("/api/v1/annonces", {
+			headers: {
+				Authorization: `Bearer ${token}`,
+			},
+		});
 
-  return response.data;
+		return response.data.data.data.data;
+	} catch (error: any) {
+		console.log(error.message);
+		throw new Error(error.message);
+	}
 }
 
 export async function addPost(data: AddPostType) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('token')?.value;
-  
-  if (!token) {
-    throw new Error('Authentication token not found');
-  }
-  
-  const response = await apiClient.post("/v1/annonces", data, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-  
-  return response.data;
+	try {
+		const cookieStore = await cookies();
+		const token = cookieStore.get("token")?.value;
+
+		if (!token) {
+			throw new Error("Authentication token not found");
+		}
+
+		const response = await apiClient.post(
+			"/api/v1/annonces",
+			{
+				...data,
+				latitude: 4.091063471438287,
+				longitude: 9.670224274566474,
+			},
+			{
+				headers: {
+					Authorization: `Bearer ${token}`,
+				},
+			},
+		);
+
+		return response.data;
+	} catch (error: any) {
+		console.log(error.message);
+		throw new Error(error.message);
+	}
 }

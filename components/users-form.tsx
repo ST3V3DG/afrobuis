@@ -1,344 +1,196 @@
 "use client";
 
-import { useForm } from "@tanstack/react-form";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
-import { toast } from "sonner";
-import Loader from "./loader";
 import { useMutation } from "@tanstack/react-query";
-import { registerUser, updateUser } from "../server/user";
-import { Label } from "./ui/label";
 import type { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
-import type { CreateUserFormData, UpdateUserFormData, UserFormProps } from "@/lib/types";
+import { toast } from "sonner";
+import { Loader } from "@/components/loader";
+import { PasswordField } from "@/components/password-field";
+import { UserForm } from "@/components/user-form";
+import type {
+	CreateUserFormData,
+	UpdateUserFormData,
+	UserFormProps,
+} from "@/lib/types";
+import { registerUser, updateUser } from "@/server/user";
 
-export default function UsersForm({ data, operation }: UserFormProps) {
-  const [showPassword, setShowPassword] = useState(false);
-  const router = useRouter();
-  const createMutation = useMutation({
-    mutationFn: async (data: CreateUserFormData) => registerUser(data),
-    onSuccess: (response) => {
-      if (response.status === "success") {
-        toast.success("Success!", {
-          description: "User created successfully.",
-        });
-        // Reset form after successful creation
-        form.reset();
-        document.cookie = `user_id=${response.data.user_id}`;
-        router.push("/email-verification");
-      }
-    },
-    onError: (error: AxiosError<{ message: string }>) => {
-      toast.error("Operation failed !", {
-        description: error.message || "Oops ! Something went wrong. Try again please.",
-      });
-    },  });
+function FormFields({ operation }: { operation: "create" | "update" }) {
+	return (
+		<>
+			<UserForm.Input
+				name="name"
+				label="Name:"
+				placeholder="Enter your full name"
+				validators={{
+					onSubmit: ({ value }: { value: string }) =>
+						!value
+							? "The name field is required"
+							: value.length < 4
+								? "The name field should have minimum 4 characters"
+								: undefined,
+				}}
+			/>
+			<UserForm.Input
+				name="email"
+				label="Email:"
+				type="email"
+				placeholder="Enter your email address"
+				validators={{
+					onSubmit: ({ value }: { value: string }) =>
+						!value
+							? "The email field is required"
+							: !/\S+@\S+\.\S+/.test(value)
+								? "Enter a valid email"
+								: undefined,
+				}}
+			/>
+			<UserForm.Input
+				name="phone"
+				label="Phone:"
+				placeholder="Enter your phone number"
+			/>
+			<UserForm.Input
+				name="adresse"
+				label="Address:"
+				placeholder="Enter your address"
+			/>
+			<UserForm.Textarea
+				name="bio"
+				label="Bio:"
+				placeholder="Tell us a little bit about yourself"
+			/>
+			<PasswordField
+				name="password"
+				label="Password:"
+				placeholder="Enter a password"
+				validators={{
+					onSubmit: ({ value }: { value: string }) =>
+						!value && operation === "create"
+							? "The password field is required"
+							: value && value.length < 8
+								? "The password must be at least 8 characters"
+								: undefined,
+				}}
+			/>
+			<PasswordField
+				name="password_confirmation"
+				label="Password confirmation:"
+				placeholder="Confirm your password"
+				validators={{
+					onChangeListenTo: ["password"],
+					onChange: ({
+						value,
+						fieldApi,
+					}: {
+						value: string;
+						fieldApi: any;
+					}) => {
+						const password =
+							fieldApi.form.getFieldValue("password");
+						if (value !== password) {
+							return "Passwords do not match";
+						}
+						return undefined;
+					},
+				}}
+			/>
+		</>
+	);
+}
 
-  const updateMutation = useMutation({
-    mutationFn: async (data: UpdateUserFormData) => {
-      return await updateUser(data);
-    },
-    onSuccess: () => {
-      toast.success("Success!", {
-        description: "User updated successfully.",
-      });
-    },
-    onError: (error: AxiosError<{ message: string }>) => {
-      toast.error("Operation failed", {
-        description: error.response?.data?.message,
-      });
-    },
-  });
+export function UsersForm({ data, operation }: UserFormProps) {
+	const router = useRouter();
 
-  const form = useForm({
-    defaultValues: {
-      name: data?.name ?? "",
-      email: data?.email ?? "",
-      phone: data?.phone ?? "",
-      adresse: data?.adresse ?? "",
-      password: "",
-      password_confirmation: "",
-    },
-    onSubmit: async (value) => {
-      if (operation === "update") {
-        if (!data || typeof data.id !== "number") {
-          toast.error("Error!", {
-            description: "User ID is missing for update.",
-          });
-          return;
-        }
+	const createMutation = useMutation({
+		mutationFn: (data: CreateUserFormData) => registerUser(data),
+		onSuccess: (response) => {
+			if (response.status === "success") {
+				toast.success("Success!", {
+					description: "User created successfully.",
+				});
+				document.cookie = `user_id=${response.data.user_id}`;
+				router.push("/email-verification");
+			}
+		},
+		onError: (error: AxiosError<{ message: string }>) => {
+			toast.error("Operation failed!", {
+				description:
+					error.message ||
+					"Oops! Something went wrong. Try again please.",
+			});
+		},
+	});
 
-        updateMutation.mutate({
-          id: String(data.id),
-          name: value.value.name,
-          email: value.value.email,
-          password: value.value.password,
-          password_confirmation: value.value.password_confirmation,
-        });
-      } else if (operation === "create") {
-        createMutation.mutate({
-          name: value.value.name,
-          email: value.value.email,
-          phone: value.value.phone,
-          adresse: value.value.adresse,
-          password: value.value.password,
-          password_confirmation: value.value.password_confirmation,
-        });
-      }
-    },
-  });
+	const updateMutation = useMutation({
+		mutationFn: (data: UpdateUserFormData) => updateUser(data),
+		onSuccess: () => {
+			toast.success("Success!", {
+				description: "User updated successfully.",
+			});
+		},
+		onError: (error: AxiosError<{ message: string }>) => {
+			toast.error("Operation failed", {
+				description: error.response?.data?.message,
+			});
+		},
+	});
 
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        form.handleSubmit();
-      }}
-      className="space-y-4"
-    >
-      <form.Field
-        name="name"
-        validators={{
-          onSubmitAsync: async ({ value }) =>
-            !value
-              ? "The name field is required"
-              : value.length < 4
-                ? "The name field should have minimum 4 characters"
-                : undefined,
-        }}
-      >
-        {(field) => (
-          <div className="space-y-2">
-            <Label htmlFor={field.name}>Name:</Label>
-            <Input
-              placeholder="Enter the username"
-              id={field.name}
-              value={field.state.value}
-              onBlur={field.handleBlur}
-              onChange={(e) => field.handleChange(e.target.value)}
-              className="rounded-xs"
-            />
-            {!field.state.meta.isValid && (
-              <p className="text-sm text-red-500/90">
-                {field.state.meta.errors.join(", ")}
-              </p>
-            )}
-          </div>
-        )}
-      </form.Field>
+	const handleCreateSubmit = (values: CreateUserFormData) => {
+		createMutation.mutate(values);
+	};
 
-      <form.Field
-        name="email"
-        validators={{
-          onSubmitAsync: async ({ value }) =>
-            !value
-              ? "The email field is required"
-              : !/\S+@\S+\.\S+/.test(value)
-                ? "Enter a valid email"
-                : undefined,
-        }}
-      >
-        {(field) => (
-          <div className="space-y-2">
-            <Label htmlFor={field.name}>Email:</Label>
-            <Input
-              placeholder="Enter the user email address"
-              id={field.name}
-              value={field.state.value}
-              onBlur={field.handleBlur}
-              onChange={(e) => field.handleChange(e.target.value)}
-              className="rounded-xs"
-            />
-            {!field.state.meta.isValid && (
-              <p className="text-sm text-red-500/90">
-                {field.state.meta.errors.join(", ")}
-              </p>
-            )}
-          </div>
-        )}
-      </form.Field>
+	const handleUpdateSubmit = (values: UpdateUserFormData) => {
+		if (data) {
+			updateMutation.mutate({
+				...values,
+				id: String(data.id),
+			});
+		}
+	};
 
-      <form.Field
-        name="phone"
-        // validators={{
-        //   onSubmitAsync: async ({ value }) =>
-        //     !value
-        //       ? "The phone field is required"
-        //       : !/\S+@\S+\.\S+/.test(value)
-        //       ? "Enter a valid phone"
-        //       : undefined,
-        // }}
-      >
-        {(field) => (
-          <div className="space-y-2">
-            <Label htmlFor={field.name}>Phone:</Label>
-            <Input
-              placeholder="Enter the user phone adresse"
-              id={field.name}
-              value={field.state.value}
-              onBlur={field.handleBlur}
-              onChange={(e) => field.handleChange(e.target.value)}
-              className="rounded-xs"
-            />
-            {!field.state.meta.isValid && (
-              <p className="text-sm text-red-500/90">
-                {field.state.meta.errors.join(", ")}
-              </p>
-            )}
-          </div>
-        )}
-      </form.Field>
+	if (operation === "create") {
+		return (
+			<UserForm variant="register" onSubmit={handleCreateSubmit}>
+				<FormFields operation="create" />
+				<UserForm.Submit disabled={createMutation.isPending}>
+					{createMutation.isPending ? (
+						<Loader size="sm" />
+					) : (
+						"Create Account"
+					)}
+				</UserForm.Submit>
+			</UserForm>
+		);
+	}
 
-      <form.Field
-        name="adresse"
-        // validators={{
-        //   onSubmitAsync: async ({ value }) =>
-        //     !value
-        //       ? "The adresse field is required"
-        //       : !/\S+@\S+\.\S+/.test(value)
-        //       ? "Enter a valid adresse"
-        //       : undefined,
-        // }}
-      >
-        {(field) => (
-          <div className="space-y-2">
-            <Label htmlFor={field.name}>Adresse:</Label>
-            <Input
-              placeholder="Enter the user adresse"
-              id={field.name}
-              value={field.state.value}
-              onBlur={field.handleBlur}
-              onChange={(e) => field.handleChange(e.target.value)}
-              className="rounded-xs"
-            />
-            {!field.state.meta.isValid && (
-              <p className="text-sm text-red-500/90">
-                {field.state.meta.errors.join(", ")}
-              </p>
-            )}
-          </div>
-        )}
-      </form.Field>
+	if (operation === "update") {
+		return (
+			<UserForm
+				variant="update"
+				onSubmit={handleUpdateSubmit}
+				defaultValues={
+					data
+						? {
+								name: data.name,
+								email: data.email,
+								phone: data.phone,
+								adresse: data.adresse,
+								bio: data.bio,
+							}
+						: undefined
+				}
+			>
+				<FormFields operation="update" />
+				<UserForm.Submit disabled={updateMutation.isPending}>
+					{updateMutation.isPending ? (
+						<Loader size="sm" />
+					) : (
+						"Update Account"
+					)}
+				</UserForm.Submit>
+			</UserForm>
+		);
+	}
 
-      <form.Field
-        name="password"
-        validators={{
-          onSubmitAsync: async ({ value }) =>
-            !value && operation === "create"
-              ? "The password field is required"
-              : value && value.length < 8
-                ? "The password field should have minimum 8 characters"
-                : undefined,
-        }}
-      >
-        {(field) => (
-          <div className="space-y-2">
-            <Label htmlFor={field.name}>Password:</Label>
-            <div className="relative w-full">
-              <Input
-                placeholder="Enter the password"
-                id={field.name}
-                type={showPassword ? "text" : "password"}
-                value={field.state.value}
-                onBlur={field.handleBlur}
-                onChange={(e) => field.handleChange(e.target.value)}
-                className="rounded-xs"
-              />
-              <button
-                type="button"
-                className="flex absolute inset-y-0 right-0 items-center px-3 hover:cursor-pointer"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? (
-                  <EyeOff className="size-4" />
-                ) : (
-                  <Eye className="size-4" />
-                )}
-              </button>
-            </div>
-            {!field.state.meta.isValid && (
-              <p className="text-sm text-red-500/90">
-                {field.state.meta.errors.join(", ")}
-              </p>
-            )}
-          </div>
-        )}
-      </form.Field>
-
-      <form.Field
-        name="password_confirmation"
-        validators={{
-          onChangeListenTo: ["password"],
-          onChange: ({ value, fieldApi }) => {
-            const password = fieldApi.form.getFieldValue("password");
-
-            if (!password) return undefined; // No validation if password is empty
-
-            if (!value && operation === "create") {
-              return "The password confirmation field is required";
-            }
-
-            if (value && value.length < 8) {
-              return "Password confirmation must be at least 8 characters";
-            }
-
-            if (value !== password) {
-              return "Passwords do not match";
-            }
-
-            return undefined;
-          },
-        }}
-      >
-        {(field) => (
-          <div className="space-y-2">
-            <Label htmlFor={field.name}>Password confirmation:</Label>
-            <div className="relative w-full">
-              <Input
-                placeholder="Confirm the password"
-                id={field.name}
-                type={showPassword ? "text" : "password"}
-                value={field.state.value}
-                onBlur={field.handleBlur}
-                onChange={(e) => field.handleChange(e.target.value)}
-                className="rounded-xs"
-              />
-              <button
-                type="button"
-                className="flex absolute inset-y-0 right-0 items-center px-3 hover:cursor-pointer"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? (
-                  <EyeOff className="size-4" />
-                ) : (
-                  <Eye className="size-4" />
-                )}
-              </button>
-            </div>
-            {!field.state.meta.isValid && (
-              <p className="text-sm text-red-500/90">
-                {field.state.meta.errors.join(", ")}
-              </p>
-            )}
-          </div>
-        )}
-      </form.Field>
-
-      <Button
-        className="w-full rounded-xs cursor-pointer"
-        type="submit"
-        disabled={createMutation.isPending || updateMutation.isPending}
-      >
-        {createMutation.isPending || updateMutation.isPending ? (
-          <Loader size="sm" />
-        ) : operation === "create" ? (
-          "Create User"
-        ) : (
-          "Update User"
-        )}
-      </Button>
-    </form>
-  );
+	return null;
 }
