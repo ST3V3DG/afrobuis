@@ -39,13 +39,8 @@ export async function addPost(data: AddPostType) {
 			"/api/v1/annonces",
 			{
 				...data,
-<<<<<<< HEAD
-				latitude: 4.091063471438287,
-				longitude: 9.670224274566474,
-=======
 				// latitude: 4.091063471438287,
 				// longitude: 9.670224274566474,
->>>>>>> e258777 (feat: notifications)
 			},
 			{
 				headers: {
