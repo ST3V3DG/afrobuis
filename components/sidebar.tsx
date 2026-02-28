@@ -8,6 +8,7 @@ import {
 	MoreHorizontal,
 	Search,
 	Send,
+	ShoppingBag,
 	User,
 } from "lucide-react";
 import Image from "next/image";
@@ -31,6 +32,7 @@ export function Sidebar() {
 
 	const menuItems = [
 		{ icon: Home, label: "Home", href: "/" },
+		{ icon: ShoppingBag, label: "Marketplace", href: "/marketplace" },
 		{ icon: Search, label: "Explore", href: "/explore" },
 		{ icon: Bell, label: "Notifications", href: "/notifications" },
 		{ icon: Mail, label: "Messages", href: "/messages" },

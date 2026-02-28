@@ -39,7 +39,7 @@ export function PostItem({ post }: PostProps) {
 						{post.content}
 					</p>
 					{post.images && post.images?.length > 0 && (
-						<div>
+						<div className="max-h-76 overflow-hidden">
 							<Image
 								src={
 									`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.images[0].path}` ||
@@ -95,7 +95,7 @@ export function PostItem({ post }: PostProps) {
 						</AvatarFallback>
 					</Avatar>
 
-					<div className="flex-1 min-w-0">
+					<div className="flex-1 min-w-0 gap-6 flex flex-col">
 						<div className="flex items-center space-x-2">
 							<h3
 								className="font-semibold text-foreground"
@@ -147,7 +147,7 @@ export function PostItem({ post }: PostProps) {
 							</div>
 						</div>
 
-						<div className="my-4">{renderContent()}</div>
+						<div>{renderContent()}</div>
 
 						{/*<div className="flex items-center justify-start gap-2 mt-4 max-w-md">
 							<CommentButton post={post} count={post.comments?.length} />

@@ -179,7 +179,7 @@ export function Composer({
 						<Image className="size-5" aria-hidden="true" />
 					</Button>*/}
 					<ImageButton setImages={setImages} />
-					<Button
+					{/*<Button
 						variant="ghost"
 						size="sm"
 						type="button"
@@ -198,7 +198,7 @@ export function Composer({
 						title="Add emoji"
 					>
 						<Smile className="size-5" aria-hidden="true" />
-					</Button>
+					</Button>*/}
 					<LocationButton setLocation={setLocation} />
 				</fieldset>
 				<div className="flex items-center gap-2">

@@ -160,7 +160,7 @@ export function CommentDialog({
 									{post.content}
 								</p>
 								{post.images && post.images?.length > 0 && (
-									<div className="max-h-76 overflow-hidden h-fit">
+									<div className="max-h-76 overflow-hidden">
 										<Image
 											src={
 												`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.images[0].path}` ||
