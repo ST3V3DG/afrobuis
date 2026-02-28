@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Header } from "@/components/header";
 import { MobileNav } from "@/components/mobile-nav";
 import { NotificationsList } from "@/components/notifications-list";

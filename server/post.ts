@@ -5,79 +5,82 @@ import { apiClient } from "@/lib/axios";
 import type { AddPostType, Post, PostType } from "@/lib/types";
 
 export async function getPosts(post_type?: PostType): Promise<Post[] | null> {
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
+	try {
+		const cookieStore = await cookies();
+		const token = cookieStore.get("token")?.value;
 
-    if (!token) {
-      throw new Error("Authentication token not found");
-    }
+		if (!token) {
+			throw new Error("Authentication token not found");
+		}
 
-    const response = await apiClient.get(
-      `/api/v1/annonces?post_type=${post_type}`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
-    );
+		const response = await apiClient.get(
+			`/api/v1/annonces?post_type=${post_type}`,
+			{
+				headers: {
+					Authorization: `Bearer ${token}`,
+				},
+			},
+		);
 
-    return response.data.data.data.data;
-  } catch (error: any) {
-    console.error(error.message);
-    throw new Error(error.message);
-  }
+		return response.data.data.data.data;
+	} catch (error: any) {
+		console.error(error.message);
+		throw new Error(error.message);
+	}
 }
 
 export async function addPost(data: AddPostType) {
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
+	try {
+		const cookieStore = await cookies();
+		const token = cookieStore.get("token")?.value;
 
-    if (!token) {
-      throw new Error("Authentication token not found");
-    }
+		if (!token) {
+			throw new Error("Authentication token not found");
+		}
 
-    const formData = new FormData();
-    formData.append("user_id", String(data.user_id));
-    formData.append("title", data.title);
-    formData.append("content", data.content);
-    formData.append("location", String(data.location));
-    formData.append("post_type", String(data.post_type));
-    // formData.append("tags", String(data.tag[0]));
+		const formData = new FormData();
+		formData.append("user_id", String(data.user_id));
+		formData.append("title", data.title);
+		formData.append("content", data.content);
+		formData.append("location", String(data.location));
+		formData.append("post_type", String(data.post_type));
+		// formData.append("tags", String(data.tag[0]));
 
-    console.log("FormData: ", formData);
+		console.log("FormData: ", formData);
 
-    const response = await apiClient
-      .post("/api/v1/annonces", formData, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      })
-      .then(async (response) => {
-        const imagesData = new FormData();
+		const response = await apiClient
+			.post("/api/v1/annonces", formData, {
+				headers: {
+					Authorization: `Bearer ${token}`,
+				},
+			})
+			.then(async (response) => {
+				const imagesData = new FormData();
 
-        if (data.images) {
-          for (let i = 0; i < data.images.length; i++) {
-            imagesData.append("images[]", data.images[i]);
-          }
-          
-          console.log("ImagesData: ", imagesData);
-          
-          await apiClient.post(`/api/v1/posts/${response.data.data.data.id}/images`, imagesData, {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          });
+				if (data.images) {
+					for (let i = 0; i < data.images.length; i++) {
+						imagesData.append("images[]", data.images[i]);
+					}
 
-        }
+					console.log("ImagesData: ", imagesData);
 
-        return response;
-      });
+					await apiClient.post(
+						`/api/v1/posts/${response.data.data.data.id}/images`,
+						imagesData,
+						{
+							headers: {
+								Authorization: `Bearer ${token}`,
+							},
+						},
+					);
+				}
 
-    return response.data;
-  } catch (error: any) {
-    console.log(error.message);
-    throw new Error(error.message);
-  }
+				return response;
+			});
+
+		return response.data;
+	} catch (error: any) {
+		console.log(error.message);
+		throw new Error(error.message);
+	}
 }

@@ -1,9 +1,7 @@
 import { Hash, Search, TrendingUp, Users } from "lucide-react";
-import Image from "next/image";
 import { Header } from "@/components/header";
 import { MobileNav } from "@/components/mobile-nav";
 import { Sidebar } from "@/components/sidebar";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,24 +17,28 @@ const trendingTopics = [
 
 const suggestedUsers = [
 	{
+		id: 1,
 		name: "Sarah Johnson",
 		username: "@sarahj",
 		followers: "2.1K",
 		avatar: "/placeholder.svg?height=40&width=40",
 	},
 	{
+		id: 2,
 		name: "Michael Chen",
 		username: "@mchen",
 		followers: "1.8K",
 		avatar: "/placeholder.svg?height=40&width=40",
 	},
 	{
+		id: 3,
 		name: "Amara Okafor",
 		username: "@amarao",
 		followers: "3.2K",
 		avatar: "/placeholder.svg?height=40&width=40",
 	},
 	{
+		id: 4,
 		name: "David Kim",
 		username: "@dkim",
 		followers: "1.5K",
@@ -77,9 +79,9 @@ export default function ExplorePage() {
 								</CardTitle>
 							</CardHeader>
 							<CardContent className="space-y-3">
-								{trendingTopics.map((topic, index) => (
+								{trendingTopics.map((topic, _index) => (
 									<div
-										key={index}
+										key={topic.tag}
 										className="flex items-center justify-between p-3 rounded-xs hover:bg-muted cursor-pointer"
 									>
 										<div className="flex items-center space-x-3">
@@ -107,9 +109,9 @@ export default function ExplorePage() {
 								</CardTitle>
 							</CardHeader>
 							<CardContent className="space-y-4">
-								{suggestedUsers.map((user, index) => (
+								{suggestedUsers.map((user, _index) => (
 									<div
-										key={index}
+										key={user.id}
 										className="flex items-center justify-between"
 									>
 										<div className="flex items-center space-x-3">

@@ -33,7 +33,11 @@ export type Post = {
 	isReposted?: boolean;
 };
 
-export type PostType = "annonce_marketplace" | "annonce_job" | "annonce_import_export" | "annonce_generale"
+export type PostType =
+	| "annonce_marketplace"
+	| "annonce_job"
+	| "annonce_import_export"
+	| "annonce_generale";
 
 export type PostProps = {
 	post: Post;
@@ -55,7 +59,7 @@ export type Reply = {
 export type Image = {
 	post_id: number;
 	path: string;
-}
+};
 
 export type Comment = {
 	id: number;
@@ -111,7 +115,7 @@ export type AddPostType = {
 	title: string;
 	content: string;
 	post_type?: string;
-	location?: string,
+	location?: string;
 	images?: FileList;
 	tags?: number[];
 };

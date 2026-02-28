@@ -70,7 +70,7 @@ const messages = [
 ];
 
 export default function MessagesPage() {
-	const [selectedConversation, setSelectedConversation] = useState(
+	const [selectedConversation, _setSelectedConversation] = useState(
 		conversations[0],
 	);
 	const [newMessage, setNewMessage] = useState<string>("");
