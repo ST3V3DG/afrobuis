@@ -44,9 +44,6 @@ export async function addPost(data: AddPostType) {
 		formData.append("content", data.content);
 		formData.append("location", String(data.location));
 		formData.append("post_type", String(data.post_type));
-		// formData.append("tags", String(data.tag[0]));
-
-		console.log("FormData: ", formData);
 
 		const response = await apiClient
 			.post("/api/v1/annonces", formData, {
