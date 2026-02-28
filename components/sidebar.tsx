@@ -94,9 +94,9 @@ export function Sidebar() {
 					<p className="font-semibold text-foreground group-hover:text-primary-foreground">
 						{user?.name}
 					</p>
-					<p className="text-muted-foreground text-xs group-hover:text-primary-foreground/80">
+					{/*<p className="text-muted-foreground text-xs group-hover:text-primary-foreground/80">
 						@{user?.name}
-					</p>
+					</p>*/}
 				</Link>
 				<div className="flex items-center space-x-2">
 					<ThemeToggle className="group-hover:text-white" />
@@ -111,7 +111,7 @@ export function Sidebar() {
 								</Link>
 							</DropdownMenuLabel>
 							<DropdownMenuSeparator />
-							<DropdownMenuItem>Settings</DropdownMenuItem>
+							{/*<DropdownMenuItem>Settings</DropdownMenuItem>*/}
 							<DropdownMenuItem asChild>
 								<LogoutButton />
 							</DropdownMenuItem>

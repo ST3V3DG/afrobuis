@@ -13,7 +13,8 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { PostProps } from "@/lib/types";
+import type { Post } from "@/lib/types";
+import { useRouter } from "next/navigation";
 
 const CommentDialog = dynamic(() =>
 	import("@/components/comment-dialog").then(
@@ -21,15 +22,27 @@ const CommentDialog = dynamic(() =>
 	),
 );
 
-export function PostItem({ post }: PostProps) {
+export function PostItem({ post, shouldHandlePostClick = true }: {post: Post, shouldHandlePostClick?: boolean}) {
 	const [isExpanded, setIsExpanded] = useState(false);
 	const [showDialog, setShowDialog] = useState(false);
 	const maxLength = 280;
+	const router = useRouter();
 
 	const toggleExpanded = (event: MouseEvent) => {
 		event.stopPropagation();
 		setIsExpanded(!isExpanded);
 	};
+	
+	const handlePostClick = () => {
+		if (shouldHandlePostClick) {
+			setShowDialog(true);
+		}
+	};
+	
+	function handleUserNameClick(event: MouseEvent) {
+		event.stopPropagation();
+		router.push(`/users/${post.user.name}`);
+	}
 
 	const renderContent = () => {
 		if (post.content.length <= maxLength) {
@@ -78,37 +91,35 @@ export function PostItem({ post }: PostProps) {
 	return (
 		<>
 			<div
-				className="p-4 hover:bg-muted/50 cursor-pointer"
-				onClick={() => setShowDialog(true)}
+				className={`p-4  ${shouldHandlePostClick && "cursor-pointer hover:bg-muted/50"}`}
+				onClick={handlePostClick}
 			>
-				<div className="flex space-x-3">
-					<Avatar onClick={(event) => event.stopPropagation()}>
-						<AvatarImage
-							src={post.user.profile_photo_path}
-							alt={post.user.name}
-						/>
-						<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase">
-							{post.user.name
-								.split(" ")
-								.map((chunk) => chunk[0])
-								.join("")}
-						</AvatarFallback>
-					</Avatar>
-
 					<div className="flex-1 min-w-0 gap-6 flex flex-col">
-						<div className="flex items-center space-x-2">
+						<div className="flex items-center gap-1">
+						<Avatar className="mr-1" onClick={(event) => event.stopPropagation()}>
+							<AvatarImage
+								src={post.user.profile_photo_path}
+								alt={post.user.name}
+							/>
+							<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase">
+								{post.user.name
+									.split(" ")
+									.map((chunk) => chunk[0])
+									.join("")}
+							</AvatarFallback>
+						</Avatar>
 							<h3
 								className="font-semibold text-foreground"
-								onClick={(event) => event.stopPropagation()}
+								onClick={(event) =>handleUserNameClick(event)}
 							>
 								{post.user.name}
 							</h3>
-							<span
+							{/*<span
 								className="text-muted-foreground"
 								onClick={(event) => event.stopPropagation()}
 							>
-								{post.user.username}
-							</span>
+								{`@${post.user.name.replace(" ", "")}`}
+							</span>*/}
 							<span className="text-muted-foreground">·</span>
 							<span className="text-muted-foreground">
 								{formatDistanceToNow(post.created_at, {
@@ -156,7 +167,6 @@ export function PostItem({ post }: PostProps) {
 							<ShareButton />
 						</div>*/}
 					</div>
-				</div>
 			</div>
 			<CommentDialog
 				open={showDialog}

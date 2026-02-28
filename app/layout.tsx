@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type React from "react";
 import "./globals.css";
+import Script from "next/script";
 import { Toaster } from "sonner";
 import { NotificationListener } from "@/components/notification-listener";
 import { TanstackProvider } from "@/components/providers/tanstack-provider";
@@ -20,6 +21,13 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en" suppressHydrationWarning>
+		<head>
+		{process.env.NODE_ENV !== "production" && <Script
+          src="//unpkg.com/react-scan/dist/auto.global.js"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />}
+      </head>
 			<body>
 				<ThemeProvider
 					attribute="class"
