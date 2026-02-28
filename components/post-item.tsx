@@ -48,7 +48,7 @@ export function PostItem({ post }: PostProps) {
 								alt={`post ${post.id} image`}
 								width={200}
 								height={200}
-								className="h-full object-contain"
+								className="w-full object-cover"
 							/>
 						</div>
 					)}
