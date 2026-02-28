@@ -7,10 +7,10 @@ import { Composer } from "@/components/composer";
 import { Header } from "@/components/header";
 import { PostsList } from "@/components/posts-list";
 import { useAuth } from "@/hooks/use-auth";
-import type { AddPostType } from "@/lib/types";
+import type { AddPostType, PostType } from "@/lib/types";
 import { addPost, getPosts } from "@/server/post";
 
-export function Feed() {
+export function Feed({ post_type = "annonce_job" }: { post_type?: PostType }) {
 	const { user } = useAuth();
 
 	const addPostMutation = useMutation({
@@ -36,22 +36,23 @@ export function Feed() {
 		},
 	});
 
-	const handlePostSubmit = (content: string, location: string | undefined, post_type?: string) => {
-		if (content.trim()) {
+	const handlePostSubmit = (post: AddPostType) => {
+		if (post.content.trim()) {
 			addPostMutation.mutate({
-				user_id: user?.id as number,
-				title: "announcement",
-				content: content.trim(),
-				post_type: post_type,
-				localisation: location,
-				tag: [1],
+				user_id: Number(user?.id),
+				title: post.title ?? "announcement",
+				content: post.content.trim(),
+				post_type: post.post_type,
+				images: post.images,
+				location: post.location,
+				// tags: [1],
 			});
 		}
 	};
 
 	const postsQuery = useQuery({
 		queryKey: ["posts"],
-		queryFn: async () => getPosts(),
+		queryFn: async () => getPosts(post_type),
 		refetchOnWindowFocus: false,
 	});
 
@@ -66,7 +67,7 @@ export function Feed() {
 					className="[&_textarea]:min-h-[120px]"
 					onSubmit={handlePostSubmit}
 					placeholder="What's happening?"
-					post_type="annonce_job"
+					post_type={post_type}
 				/>
 			</div>
 

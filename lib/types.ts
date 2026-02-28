@@ -26,12 +26,14 @@ export type Post = {
 		profile_photo_path?: string;
 		email?: string;
 	};
+	images?: Image[];
 	created_at: string;
 	comments: Comment[];
 	isLiked?: boolean;
 	isReposted?: boolean;
-	images?: string[];
 };
+
+export type PostType = "annonce_marketplace" | "annonce_job" | "annonce_import_export" | "annonce_generale"
 
 export type PostProps = {
 	post: Post;
@@ -49,6 +51,11 @@ export type Reply = {
 	likes: number;
 	isLiked: boolean;
 };
+
+export type Image = {
+	post_id: number;
+	path: string;
+}
 
 export type Comment = {
 	id: number;
@@ -104,8 +111,9 @@ export type AddPostType = {
 	title: string;
 	content: string;
 	post_type?: string;
-	localisation?: string,
-	tag: number[];
+	location?: string,
+	images?: FileList;
+	tags?: number[];
 };
 
 export type AddCommentType = {
