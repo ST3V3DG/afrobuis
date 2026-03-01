@@ -83,7 +83,7 @@ export function Sidebar() {
 						src={user?.profile_photo_path}
 						alt={user?.name}
 					/>
-					<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase">
+					<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase group-hover:text-primary-foreground">
 						{user?.name
 							?.split(" ")
 							.map((chunk) => chunk[0])
@@ -102,7 +102,7 @@ export function Sidebar() {
 					<ThemeToggle className="group-hover:text-white" />
 					<DropdownMenu>
 						<DropdownMenuTrigger className="cursor-pointer">
-							<MoreHorizontal className="size-5 text-muted-foreground group-hover:text-primary-foreground" />
+							<MoreHorizontal className="size-5 group-hover:text-primary-foreground" />
 						</DropdownMenuTrigger>
 						<DropdownMenuContent className="rounded-xs *:rounded-xs *:cursor-pointer space-y-1 flex flex-col">
 							<DropdownMenuLabel asChild>
