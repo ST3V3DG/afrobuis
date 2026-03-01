@@ -1,8 +1,8 @@
 "use client";
 
-import { Paperclip, Send, Smile, X } from "lucide-react";
+import { Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ImageButton } from "@/components/image-button";
+// import { ImageButton } from "@/components/image-button";
 import { LocationButton } from "@/components/location-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -178,7 +178,7 @@ export function Composer({
 					>
 						<Image className="size-5" aria-hidden="true" />
 					</Button>*/}
-					<ImageButton setImages={setImages} />
+					{/*<ImageButton setImages={setImages} />*/}
 					{/*<Button
 						variant="ghost"
 						size="sm"
