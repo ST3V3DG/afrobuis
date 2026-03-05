@@ -3,8 +3,15 @@
 import { cookies } from "next/headers";
 import { apiClient } from "@/lib/axios";
 import type { AddCommentType } from "@/lib/types";
+import { getAuthUser } from "./user";
 
 export async function getPostComments(post_id: number) {
+	const authUser = await getAuthUser();
+
+	if (!authUser) {
+		throw new Error("Authentication required: No user found");
+	}
+
 	try {
 		const cookieStore = (await cookies()) as any;
 		const token = cookieStore.get("token")?.value;
@@ -22,12 +29,18 @@ export async function getPostComments(post_id: number) {
 
 		return response.data;
 	} catch (error: any) {
-		console.log(error.message);
-		throw new Error(error.message);
+		console.log(error.response.data.message);
+		throw new Error(error.response.data.message);
 	}
 }
 
 export async function addComment(data: AddCommentType) {
+	const authUser = await getAuthUser();
+
+	if (!authUser) {
+		throw new Error("Authentication required: No user found");
+	}
+
 	try {
 		const cookieStore = (await cookies()) as any;
 		const token = cookieStore.get("token")?.value;
@@ -42,7 +55,7 @@ export async function addComment(data: AddCommentType) {
 		);
 		return response.data;
 	} catch (error: any) {
-		console.log(error.message);
-		throw new Error(error.message);
+		console.log(error.response.data.message);
+		throw new Error(error.response.data.message);
 	}
 }

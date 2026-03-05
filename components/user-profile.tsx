@@ -1,25 +1,28 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import {
 	Calendar,
 	// LinkIcon,
 	MapPin,
 } from "lucide-react";
 import { useState } from "react";
+import { DrawerDialog } from "@/components/drawer-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardHeader } from "@/components/ui/card";
 import { UsersForm } from "@/components/users-form";
-import type { Post, User } from "@/lib/types";
-import { DrawerDialog } from "./drawer-dialog";
+import type { User } from "@/lib/types";
+import { getUserPosts } from "@/server/user";
 
-export function UserProfile({
-	posts,
-	user,
-}: {
-	posts: Post[] | null;
-	user: User | null;
-}) {
+export function UserProfile({ user }: { user: User | null }) {
 	const [isOpen, setIsOpen] = useState<boolean>(false);
+
+	const userPostsQuery = useQuery({
+		queryKey: ["user-posts", user?.id],
+		queryFn: () => getUserPosts({ user_id: user?.id }),
+		enabled: !!user,
+	});
+
 	return (
 		<div className="space-y-4">
 			{/* Cover Photo */}
@@ -48,7 +51,10 @@ export function UserProfile({
 							buttonClasses="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
 							title="Edit profile"
 						>
-							<UsersForm operation="update" data={user as User} />
+							<UsersForm
+								operation="update"
+								data={user ? (user as User) : undefined}
+							/>
 						</DrawerDialog>
 					</div>
 
@@ -72,7 +78,7 @@ export function UserProfile({
 							{/*<div className="flex items-center space-x-1">
 								<LinkIcon className="size-4" />
 								<span className="text-primary hover:underline cursor-pointer">
-									{user?.website}
+									{user.website}
 								</span>
 							</div>*/}
 							<div className="flex items-center space-x-1">
@@ -86,7 +92,7 @@ export function UserProfile({
 						<div className="flex space-x-6 text-sm">
 							{/*<div>
 								<span className="font-bold text-foreground">
-									{user?.following}
+									{user.following}
 								</span>
 								<span className="text-muted-foreground ml-1">Following</span>
 							</div>
@@ -98,7 +104,7 @@ export function UserProfile({
 							</div>*/}
 							<div>
 								<span className="font-bold text-foreground">
-									{posts?.length}
+									{userPostsQuery.data?.length}
 								</span>
 								<span className="text-muted-foreground ml-1">
 									Posts

@@ -110,6 +110,16 @@ export type LoginFormData = {
 	password: string;
 };
 
+export type AuthFormState = {
+	status: string;
+	message: string;
+	data?: {
+		user: User | null;
+		access_token: string | null;
+		token_type: string | null;
+	};
+};
+
 export type AddPostType = {
 	user_id: number;
 	title: string;

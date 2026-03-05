@@ -1,18 +1,19 @@
 "use client";
 
 import {
-	Bell,
-	Bookmark,
+	// Bell,
+	// Bookmark,
 	Home,
-	Mail,
+	// Mail,
 	MoreHorizontal,
-	Search,
+	// Search,
 	Send,
 	ShoppingBag,
 	User,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LogoutButton } from "@/components/logout-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -25,20 +26,20 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useAuth } from "@/hooks/use-auth";
+import type { User as UserType } from "@/lib/types";
 
-export function Sidebar() {
-	const { user } = useAuth();
+export function Sidebar({ user }: { user: UserType }) {
+	const pathname = usePathname();
 
 	const menuItems = [
 		{ icon: Home, label: "Home", href: "/" },
 		{ icon: ShoppingBag, label: "Marketplace", href: "/marketplace" },
-		{ icon: Search, label: "Explore", href: "/explore" },
-		{ icon: Bell, label: "Notifications", href: "/notifications" },
-		{ icon: Mail, label: "Messages", href: "/messages" },
-		{ icon: Bookmark, label: "Bookmarks", href: "/bookmarks" },
-		{ icon: User, label: "Profile", href: "/profile" },
-		{ icon: MoreHorizontal, label: "More", href: "/more" },
+		// { icon: Search, label: "Explore", href: "/explore" },
+		// { icon: Bell, label: "Notifications", href: "/notifications" },
+		// { icon: Mail, label: "Messages", href: "/messages" },
+		// { icon: Bookmark, label: "Bookmarks", href: "/bookmarks" },
+		{ icon: User, label: "Profile", href: `/users/${user?.id}` },
+		// { icon: MoreHorizontal, label: "More", href: "/more" },
 	];
 
 	return (
@@ -61,7 +62,10 @@ export function Sidebar() {
 					<Link key={item.label} href={item.href}>
 						<Button
 							variant="ghost"
-							className="w-full justify-start text-xl py-6 px-4 cursor-pointer hover:bg-primary hover:text-primary-foreground rounded-xs text-foreground"
+							className={`w-full justify-start text-xl py-6 px-4 cursor-pointer hover:bg-primary hover:text-primary-foreground rounded-xs text-foreground ${
+								pathname === item.href &&
+								"bg-primary text-primary-foreground"
+							}`}
 						>
 							<item.icon className="size-6 mr-4" />
 							<span>{item.label}</span>
@@ -90,7 +94,7 @@ export function Sidebar() {
 							.join("")}
 					</AvatarFallback>
 				</Avatar>
-				<Link href="/profile" className="flex-1">
+				<Link href={`/users/${user?.id}`} className="flex-1">
 					<p className="font-semibold text-foreground group-hover:text-primary-foreground">
 						{user?.name}
 					</p>

@@ -2,14 +2,14 @@
 
 import { Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-// import { ImageButton } from "@/components/image-button";
+import { ImageButton } from "@/components/image-button";
 import { LocationButton } from "@/components/location-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { useAuth } from "@/hooks/use-auth";
 import type { AddPostType, PostType } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/state/user-store";
 
 export function Composer({
 	placeholder = "What are your thoughts?",
@@ -38,7 +38,7 @@ export function Composer({
 	const [isFocused, setIsFocused] = useState<boolean>(autoFocus);
 	const textareaRef = useRef<HTMLTextAreaElement>(null);
 	const imagePreviewerRef = useRef<HTMLDivElement>(null);
-	const { user } = useAuth();
+	const user = useAuthStore((state) => state.user);
 
 	useEffect(() => {
 		if (autoFocus && textareaRef.current) {
@@ -168,17 +168,7 @@ export function Composer({
 					className="flex items-center gap-1"
 					aria-label="Attachments"
 				>
-					{/*<Button
-						variant="ghost"
-						size="sm"
-						type="button"
-						className="text-muted-foreground hover:text-foreground cursor-pointer rounded-xs"
-						aria-label="Add image"
-						title="Add image"
-					>
-						<Image className="size-5" aria-hidden="true" />
-					</Button>*/}
-					{/*<ImageButton setImages={setImages} />*/}
+					<ImageButton setImages={setImages} />
 					{/*<Button
 						variant="ghost"
 						size="sm"

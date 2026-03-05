@@ -3,8 +3,15 @@
 import { cookies } from "next/headers";
 import { apiClient } from "@/lib/axios";
 import type { AddPostType, Post, PostType } from "@/lib/types";
+import { getAuthUser } from "./user";
 
 export async function getPosts(post_type?: PostType): Promise<Post[] | null> {
+	const authUser = await getAuthUser();
+
+	if (!authUser) {
+		throw new Error("Authentication required: No user found");
+	}
+
 	try {
 		const cookieStore = await cookies();
 		const token = cookieStore.get("token")?.value;
@@ -24,8 +31,8 @@ export async function getPosts(post_type?: PostType): Promise<Post[] | null> {
 
 		return response.data.data.data.data;
 	} catch (error: any) {
-		console.error(error.message);
-		throw new Error(error.message);
+		console.error(error.response.data.message);
+		throw new Error(error.response.data.message);
 	}
 }
 
@@ -77,7 +84,7 @@ export async function addPost(data: AddPostType) {
 
 		return response.data;
 	} catch (error: any) {
-		console.log(error.message);
-		throw new Error(error.message);
+		console.log(error.response.data.message);
+		throw new Error(error.response.data.message);
 	}
 }

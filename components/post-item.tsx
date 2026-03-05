@@ -4,6 +4,7 @@ import { formatDistanceToNow } from "date-fns";
 import { Bookmark, CircleSlashed, MoreHorizontal } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { type MouseEvent, useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,6 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { Post } from "@/lib/types";
-import { useRouter } from "next/navigation";
 
 const CommentDialog = dynamic(() =>
 	import("@/components/comment-dialog").then(
@@ -22,7 +22,13 @@ const CommentDialog = dynamic(() =>
 	),
 );
 
-export function PostItem({ post, shouldHandlePostClick = true }: {post: Post, shouldHandlePostClick?: boolean}) {
+export function PostItem({
+	post,
+	shouldHandlePostClick = true,
+}: {
+	post: Post;
+	shouldHandlePostClick?: boolean;
+}) {
 	const [isExpanded, setIsExpanded] = useState(false);
 	const [showDialog, setShowDialog] = useState(false);
 	const maxLength = 280;
@@ -32,13 +38,13 @@ export function PostItem({ post, shouldHandlePostClick = true }: {post: Post, sh
 		event.stopPropagation();
 		setIsExpanded(!isExpanded);
 	};
-	
+
 	const handlePostClick = () => {
 		if (shouldHandlePostClick) {
 			setShowDialog(true);
 		}
 	};
-	
+
 	function handleUserNameClick(event: MouseEvent) {
 		event.stopPropagation();
 		router.push(`/users/${post.user.name}`);
@@ -94,9 +100,12 @@ export function PostItem({ post, shouldHandlePostClick = true }: {post: Post, sh
 				className={`p-4  ${shouldHandlePostClick && "cursor-pointer hover:bg-muted/50"}`}
 				onClick={handlePostClick}
 			>
-					<div className="flex-1 min-w-0 gap-6 flex flex-col">
-						<div className="flex items-center gap-1">
-						<Avatar className="mr-1" onClick={(event) => event.stopPropagation()}>
+				<div className="flex-1 min-w-0 gap-6 flex flex-col">
+					<div className="flex items-center gap-1">
+						<Avatar
+							className="mr-1"
+							onClick={(event) => event.stopPropagation()}
+						>
 							<AvatarImage
 								src={post.user.profile_photo_path}
 								alt={post.user.name}
@@ -108,65 +117,65 @@ export function PostItem({ post, shouldHandlePostClick = true }: {post: Post, sh
 									.join("")}
 							</AvatarFallback>
 						</Avatar>
-							<h3
-								className="font-semibold text-foreground"
-								onClick={(event) =>handleUserNameClick(event)}
-							>
-								{post.user.name}
-							</h3>
-							{/*<span
+						<h3
+							className="font-semibold text-foreground"
+							onClick={(event) => handleUserNameClick(event)}
+						>
+							{post.user.name}
+						</h3>
+						{/*<span
 								className="text-muted-foreground"
 								onClick={(event) => event.stopPropagation()}
 							>
 								{`@${post.user.name.replace(" ", "")}`}
 							</span>*/}
-							<span className="text-muted-foreground">·</span>
-							<span className="text-muted-foreground">
-								{formatDistanceToNow(post.created_at, {
-									addSuffix: true,
-								})}
-							</span>
-							<div
-								className="ml-auto"
-								onClick={(event) => event.stopPropagation()}
-							>
-								<DropdownMenu>
-									<DropdownMenuTrigger>
-										<MoreHorizontal className="size-4 cursor-pointer" />
-									</DropdownMenuTrigger>
-									<DropdownMenuContent className="rounded-xs">
-										<DropdownMenuItem className="p-0 rounded-xs">
-											<Button
-												variant="link"
-												className="w-full p-0 cursor-pointer justify-start"
-											>
-												<Bookmark className="mr-1" />
-												Register
-											</Button>
-										</DropdownMenuItem>
-										<DropdownMenuItem className="p-0 rounded-xs">
-											<Button
-												variant="link"
-												className="w-full p-0 cursor-pointer justify-start"
-											>
-												<CircleSlashed className="mr-1" />
-												Not interested
-											</Button>
-										</DropdownMenuItem>
-									</DropdownMenuContent>
-								</DropdownMenu>
-							</div>
+						<span className="text-muted-foreground">·</span>
+						<span className="text-muted-foreground">
+							{formatDistanceToNow(post.created_at, {
+								addSuffix: true,
+							})}
+						</span>
+						<div
+							className="ml-auto"
+							onClick={(event) => event.stopPropagation()}
+						>
+							<DropdownMenu>
+								<DropdownMenuTrigger>
+									<MoreHorizontal className="size-4 cursor-pointer" />
+								</DropdownMenuTrigger>
+								<DropdownMenuContent className="rounded-xs">
+									<DropdownMenuItem className="p-0 rounded-xs">
+										<Button
+											variant="link"
+											className="w-full p-0 cursor-pointer justify-start"
+										>
+											<Bookmark className="mr-1" />
+											Register
+										</Button>
+									</DropdownMenuItem>
+									<DropdownMenuItem className="p-0 rounded-xs">
+										<Button
+											variant="link"
+											className="w-full p-0 cursor-pointer justify-start"
+										>
+											<CircleSlashed className="mr-1" />
+											Not interested
+										</Button>
+									</DropdownMenuItem>
+								</DropdownMenuContent>
+							</DropdownMenu>
 						</div>
+					</div>
 
-						<div>{renderContent()}</div>
+					<div>{renderContent()}</div>
 
-						{/*<div className="flex items-center justify-start gap-2 mt-4 max-w-md">
+					{/*<div className="flex items-center justify-start gap-2 mt-4 max-w-md">
 							<CommentButton post={post} count={post.comments?.length} />
 							 <RepostButton post={post} count={post.numberReposts} />
               <LikeButton post={post} />
 							<ShareButton />
 						</div>*/}
-					</div>
+				</div>
 			</div>
 			<CommentDialog
 				open={showDialog}

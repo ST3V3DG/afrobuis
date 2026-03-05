@@ -1,85 +1,108 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
-import {
-	useRouter,
-	// import {
-	//   useRouter,
-	//   useSearchParams
-} from "next/navigation";
-// } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Loader } from "@/components/loader";
-import { UserForm } from "@/components/user-form";
-import type { LoginFormData } from "@/lib/types";
-import { login } from "@/server/user";
-import { useUserStore } from "@/state/user-store";
-import { PasswordField } from "./password-field";
+import { SubmitButton } from "@/components/submit-button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { loginAction } from "@/server/user";
+import { useAuthStore } from "@/state/user-store";
+
+const initialState = {
+	status: "",
+	message: "",
+	errors: null,
+};
 
 export function LoginForm() {
-	// const searchParams = useSearchParams();
-	// const returnTo = searchParams.get("returnTo") || "/";
 	const router = useRouter();
-	const { setUser } = useUserStore();
+	const [state, formAction] = useActionState(
+		loginAction,
+		initialState as any,
+	);
+	const [showPassword, setShowPassword] = useState(false);
+	const setUser = useAuthStore((state) => state.setUser);
+	const setToken = useAuthStore((state) => state.setToken);
 
-	const loginMutation = useMutation({
-		mutationFn: (data: LoginFormData) => login(data),
-		onSuccess: (response) => {
-			if (response.status === "success") {
-				setUser(response.data.user);
-				toast.success("Success!", {
-					description: "User logged in successfully.",
-				});
-				// router.push(String(returnTo));
-				router.push("/");
-			} else {
-				toast.error("Login failed", {
-					description: response.message || "Invalid credentials.",
-				});
-			}
-		},
-		onError: (error: AxiosError<{ message: string }>) => {
-			toast.error("Operation failed!", {
-				description:
-					error.message ||
-					"Oops! Something went wrong. Try again please.",
+	useEffect(() => {
+		if (state.status === "success") {
+			toast.success("Success!", {
+				description: state.message,
 			});
-		},
-	});
+			setUser(state.data.user);
+			setToken(state.data.access_token);
+			router.push("/");
+		} else if (state.status === "error" && state.message && !state.errors) {
+			// Only show toast if it's not a validation error
+			toast.error("Login failed", {
+				description: state.message,
+			});
+		}
+	}, [state, router, setUser, setToken]);
 
 	return (
-		<UserForm
-			variant="login"
-			onSubmit={(data) => loginMutation.mutate(data)}
-		>
-			<UserForm.Input
-				name="email"
-				label="Email:"
-				type="email"
-				placeholder="Enter your email address"
-				validators={{
-					onSubmit: ({ value }: { value: string }) =>
-						!value
-							? "The email field is required"
-							: !/\S+@\S+\.\S+/.test(value)
-								? "Enter a valid email"
-								: undefined,
-				}}
-			/>
-			<PasswordField
-				name="password"
-				label="Password:"
-				placeholder="Enter your password"
-				showForgotPasswordLink={true}
-				validators={{
-					onSubmit: ({ value }: { value: string }) =>
-						!value ? "The password field is required" : undefined,
-				}}
-			/>
-			<UserForm.Submit disabled={loginMutation.isPending}>
-				{loginMutation.isPending ? <Loader size="sm" /> : "Sign In"}
-			</UserForm.Submit>
-		</UserForm>
+		<form action={formAction} className="space-y-4">
+			<div className="space-y-2">
+				<Label htmlFor="email" className="text-foreground">
+					Email:
+				</Label>
+				<Input
+					id="email"
+					name="email"
+					type="email"
+					placeholder="Enter your email address"
+					className="bg-background border-input text-foreground placeholder:text-muted-foreground rounded-xs"
+				/>
+				{state.errors?.email && (
+					<p className="text-sm text-destructive">
+						{state.errors.email[0]}
+					</p>
+				)}
+			</div>
+
+			<div className="space-y-2">
+				<div className="flex items-center justify-between">
+					<Label htmlFor="password" className="text-foreground">
+						Password:
+					</Label>
+					<Link
+						href="/forgot-password"
+						className="text-sm text-primary hover:text-primary/80 hover:underline"
+					>
+						Forgot password?
+					</Link>
+				</div>
+				<div className="relative w-full">
+					<Input
+						id="password"
+						name="password"
+						type={showPassword ? "text" : "password"}
+						placeholder="Enter your password"
+						className="bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-xs"
+					/>
+					<button
+						type="button"
+						className="flex absolute inset-y-0 right-0 items-center px-3 hover:cursor-pointer text-muted-foreground hover:text-foreground"
+						onClick={() => setShowPassword(!showPassword)}
+					>
+						{showPassword ? (
+							<EyeOff className="size-4" />
+						) : (
+							<Eye className="size-4" />
+						)}
+					</button>
+				</div>
+				{state.errors?.password && (
+					<p className="text-sm text-destructive">
+						{state.errors.password[0]}
+					</p>
+				)}
+			</div>
+
+			<SubmitButton>Sign In</SubmitButton>
+		</form>
 	);
 }

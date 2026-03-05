@@ -4,12 +4,13 @@ import { Button } from "@/components/ui/button";
 
 type MobileNavProps = {
 	activeLink?: string;
+	user_id: number;
 };
 
-export function MobileNav({ activeLink = "home" }: MobileNavProps) {
+export function MobileNav({ activeLink = "home", user_id }: MobileNavProps) {
 	const navItems = [
 		{ icon: Home, label: "Home", href: "/", key: "home" },
-		{ icon: Search, label: "Explore", href: "/explore", key: "explore" },
+		// { icon: Search, label: "Explore", href: "/explore", key: "explore" },
 		{
 			icon: Bell,
 			label: "Notifications",
@@ -17,7 +18,12 @@ export function MobileNav({ activeLink = "home" }: MobileNavProps) {
 			key: "notifications",
 		},
 		{ icon: Mail, label: "Messages", href: "/messages", key: "messages" },
-		{ icon: User, label: "Profile", href: "/profile", key: "profile" },
+		{
+			icon: User,
+			label: "Profile",
+			href: "/users/" + user_id,
+			key: "profile",
+		},
 	];
 
 	return (
