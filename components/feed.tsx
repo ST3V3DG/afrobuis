@@ -6,12 +6,19 @@ import { toast } from "sonner";
 import { Composer } from "@/components/composer";
 import { Header } from "@/components/header";
 import { PostsList } from "@/components/posts-list";
-import { useAuth } from "@/hooks/use-auth";
-import type { AddPostType, PostType } from "@/lib/types";
-import { addPost, getPosts } from "@/server/post";
+import { apiClient } from "@/lib/axios";
+import type { AddPostType, Post, PostType, User } from "@/lib/types";
+import { addPost } from "@/server/post";
+import { useAuthStore } from "@/state/user-store";
 
-export function Feed({ post_type = "annonce_job" }: { post_type?: PostType }) {
-	const { user } = useAuth();
+export function Feed({
+	post_type = "annonce_job",
+	user,
+}: {
+	post_type?: PostType;
+	user: User;
+}) {
+	const token = useAuthStore((state) => state.token);
 
 	const addPostMutation = useMutation({
 		mutationFn: (data: AddPostType) => addPost(data),
@@ -39,7 +46,7 @@ export function Feed({ post_type = "annonce_job" }: { post_type?: PostType }) {
 	const handlePostSubmit = (post: AddPostType) => {
 		if (post.content.trim()) {
 			addPostMutation.mutate({
-				user_id: Number(user?.id),
+				user_id: user.id,
 				title: post.title ?? "announcement",
 				content: post.content.trim(),
 				post_type: post.post_type,
@@ -52,7 +59,27 @@ export function Feed({ post_type = "annonce_job" }: { post_type?: PostType }) {
 
 	const postsQuery = useQuery({
 		queryKey: ["posts"],
-		queryFn: async () => getPosts(post_type),
+		queryFn: async (): Promise<Post[] | null> => {
+			try {
+				if (!token) {
+					throw new Error("Authentication token not found");
+				}
+
+				const response = await apiClient.get(
+					`/api/v1/annonces?post_type=${post_type}`,
+					{
+						headers: {
+							Authorization: `Bearer ${token}`,
+						},
+					},
+				);
+
+				return response.data.data.data.data;
+			} catch (error: any) {
+				console.error(error.response.data.message);
+				throw new Error(error.response.data.message);
+			}
+		},
 		refetchOnWindowFocus: false,
 	});
 

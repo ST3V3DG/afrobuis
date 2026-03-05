@@ -1,8 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
-import { Loader } from "@/components/loader";
-import { LoginForm } from "@/components/login-form";
 import {
 	Card,
 	CardContent,
@@ -10,8 +7,9 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { UsersForm } from "@/components/users-form";
 
-export default function LoginPage() {
+export default function RegisterPage() {
 	return (
 		<div className="min-h-screen bg-background flex items-center justify-center p-4">
 			<div className="w-full max-w-md">
@@ -19,33 +17,30 @@ export default function LoginPage() {
 					<CardHeader className="text-center space-y-4">
 						<Image
 							src={"/images/favicon.png"}
-							alt={`${process.env.NEXT_PUBLIC_APP_NAME || "Application"} logo`}
-							width={64}
-							height={64}
-							className="size-16 mx-auto"
-						/>
+							alt={`${process.env.NEXT_PUBLIC_APP_NAME || "App"} logo`}
+							width={500}
+							height={100}
+							className="w-16 h-16 mx-auto object-contain"
+						/>{" "}
 						<div>
 							<CardTitle className="text-2xl text-foreground">
-								Welcome back
+								Join {process.env.NEXT_PUBLIC_APP_NAME}
 							</CardTitle>
 							<CardDescription className="mt-2 text-muted-foreground">
-								Sign in to your{" "}
-								{process.env.NEXT_PUBLIC_APP_NAME} account
+								Create your account to get started
 							</CardDescription>
 						</div>
 					</CardHeader>
 					<CardContent>
-						<Suspense fallback={<Loader />}>
-							<LoginForm />
-						</Suspense>
+						<UsersForm operation="create" />
 						<div className="mt-6 text-center">
 							<p className="text-sm text-muted-foreground">
-								Don't have an account?{" "}
+								Already have an account?{" "}
 								<Link
-									href="/register"
+									href="/auth/login"
 									className="text-primary hover:underline font-medium"
 								>
-									Sign up
+									Sign in
 								</Link>
 							</p>
 						</div>

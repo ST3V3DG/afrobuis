@@ -15,6 +15,8 @@ export async function POST(request: NextRequest) {
 	try {
 		const body = await request.json();
 
+		console.log("WebSocket auth proxy request:", body);
+
 		const response = await apiClient.post(
 			`${apiBaseURL}/broadcasting/auth`,
 			body,

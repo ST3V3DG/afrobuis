@@ -1,196 +1,188 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
+import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Loader } from "@/components/loader";
-import { PasswordField } from "@/components/password-field";
-import { UserForm } from "@/components/user-form";
-import type {
-	CreateUserFormData,
-	UpdateUserFormData,
-	UserFormProps,
-} from "@/lib/types";
-import { registerUser, updateUser } from "@/server/user";
+import { SubmitButton } from "@/components/submit-button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import type { UserFormProps } from "@/lib/types";
+import { registerUserAction, updateUserAction } from "@/server/user";
 
-function FormFields({ operation }: { operation: "create" | "update" }) {
-	return (
-		<>
-			<UserForm.Input
-				name="name"
-				label="Name:"
-				placeholder="Enter your full name"
-				validators={{
-					onSubmit: ({ value }: { value: string }) =>
-						!value
-							? "The name field is required"
-							: value.length < 4
-								? "The name field should have minimum 4 characters"
-								: undefined,
-				}}
-			/>
-			<UserForm.Input
-				name="email"
-				label="Email:"
-				type="email"
-				placeholder="Enter your email address"
-				validators={{
-					onSubmit: ({ value }: { value: string }) =>
-						!value
-							? "The email field is required"
-							: !/\S+@\S+\.\S+/.test(value)
-								? "Enter a valid email"
-								: undefined,
-				}}
-			/>
-			<UserForm.Input
-				name="phone"
-				label="Phone:"
-				placeholder="Enter your phone number"
-			/>
-			<UserForm.Input
-				name="adresse"
-				label="Address:"
-				placeholder="Enter your address"
-			/>
-			<UserForm.Textarea
-				name="bio"
-				label="Bio:"
-				placeholder="Tell us a little bit about yourself"
-			/>
-			<PasswordField
-				name="password"
-				label="Password:"
-				placeholder="Enter a password"
-				validators={{
-					onSubmit: ({ value }: { value: string }) =>
-						!value && operation === "create"
-							? "The password field is required"
-							: value && value.length < 8
-								? "The password must be at least 8 characters"
-								: undefined,
-				}}
-			/>
-			<PasswordField
-				name="password_confirmation"
-				label="Password confirmation:"
-				placeholder="Confirm your password"
-				validators={{
-					onChangeListenTo: ["password"],
-					onChange: ({
-						value,
-						fieldApi,
-					}: {
-						value: string;
-						fieldApi: any;
-					}) => {
-						const password =
-							fieldApi.form.getFieldValue("password");
-						if (value !== password) {
-							return "Passwords do not match";
-						}
-						return undefined;
-					},
-				}}
-			/>
-		</>
-	);
-}
+const initialState = {
+	status: "",
+	message: "",
+	data: null,
+	errors: null,
+};
 
 export function UsersForm({ data, operation }: UserFormProps) {
 	const router = useRouter();
+	const action =
+		operation === "create" ? registerUserAction : updateUserAction;
+	const [state, formAction] = useActionState(action, initialState as any);
+	const [showPassword, setShowPassword] = useState(false);
+	const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-	const createMutation = useMutation({
-		mutationFn: (data: CreateUserFormData) => registerUser(data),
-		onSuccess: (response) => {
-			if (response.status === "success") {
-				toast.success("Success!", {
-					description: "User created successfully.",
-				});
-				document.cookie = `user_id=${response.data.user_id}`;
+	useEffect(() => {
+		if (state.status === "success") {
+			toast.success("Success!", { description: state.message });
+			if (operation === "create" && state.data?.user_id) {
+				document.cookie = `user_id=${state.data.user_id}`;
 				router.push("/email-verification");
 			}
-		},
-		onError: (error: AxiosError<{ message: string }>) => {
-			toast.error("Operation failed!", {
-				description:
-					error.message ||
-					"Oops! Something went wrong. Try again please.",
-			});
-		},
-	});
-
-	const updateMutation = useMutation({
-		mutationFn: (data: UpdateUserFormData) => updateUser(data),
-		onSuccess: () => {
-			toast.success("Success!", {
-				description: "User updated successfully.",
-			});
-		},
-		onError: (error: AxiosError<{ message: string }>) => {
-			toast.error("Operation failed", {
-				description: error.response?.data?.message,
-			});
-		},
-	});
-
-	const handleCreateSubmit = (values: CreateUserFormData) => {
-		createMutation.mutate(values);
-	};
-
-	const handleUpdateSubmit = (values: UpdateUserFormData) => {
-		if (data) {
-			updateMutation.mutate({
-				...values,
-				id: String(data.id),
-			});
+		} else if (state.status === "error" && state.message && !state.errors) {
+			toast.error("Operation failed!", { description: state.message });
 		}
-	};
+	}, [state, router, operation]);
 
-	if (operation === "create") {
-		return (
-			<UserForm variant="register" onSubmit={handleCreateSubmit}>
-				<FormFields operation="create" />
-				<UserForm.Submit disabled={createMutation.isPending}>
-					{createMutation.isPending ? (
-						<Loader size="sm" />
-					) : (
-						"Create Account"
-					)}
-				</UserForm.Submit>
-			</UserForm>
-		);
-	}
+	return (
+		<form action={formAction} className="space-y-4">
+			{operation === "update" && data?.id && (
+				<input type="hidden" name="id" value={data.id} />
+			)}
+			<div className="space-y-2">
+				<Label htmlFor="name">Name:</Label>
+				<Input
+					id="name"
+					name="name"
+					placeholder="Enter your full name"
+					defaultValue={data?.name}
+					required
+				/>
+				{state.errors?.name && (
+					<p className="text-sm text-destructive">
+						{state.errors.name[0]}
+					</p>
+				)}
+			</div>
+			<div className="space-y-2">
+				<Label htmlFor="email">Email:</Label>
+				<Input
+					id="email"
+					name="email"
+					type="email"
+					placeholder="Enter your email address"
+					defaultValue={data?.email}
+					required
+				/>
+				{state.errors?.email && (
+					<p className="text-sm text-destructive">
+						{state.errors.email[0]}
+					</p>
+				)}
+			</div>
+			<div className="space-y-2">
+				<Label htmlFor="phone">Phone:</Label>
+				<Input
+					id="phone"
+					name="phone"
+					placeholder="Enter your phone number"
+					defaultValue={data?.phone}
+				/>
+				{state.errors?.phone && (
+					<p className="text-sm text-destructive">
+						{state.errors.phone[0]}
+					</p>
+				)}
+			</div>
+			<div className="space-y-2">
+				<Label htmlFor="adresse">Address:</Label>
+				<Input
+					id="adresse"
+					name="adresse"
+					placeholder="Enter your address"
+					defaultValue={data?.adresse}
+				/>
+				{state.errors?.adresse && (
+					<p className="text-sm text-destructive">
+						{state.errors.adresse[0]}
+					</p>
+				)}
+			</div>
+			<div className="space-y-2">
+				<Label htmlFor="bio">Bio:</Label>
+				<Textarea
+					id="bio"
+					name="bio"
+					placeholder="Tell us a little bit about yourself"
+					defaultValue={data?.bio}
+				/>
+				{state.errors?.bio && (
+					<p className="text-sm text-destructive">
+						{state.errors.bio[0]}
+					</p>
+				)}
+			</div>
 
-	if (operation === "update") {
-		return (
-			<UserForm
-				variant="update"
-				onSubmit={handleUpdateSubmit}
-				defaultValues={
-					data
-						? {
-								name: data.name,
-								email: data.email,
-								phone: data.phone,
-								adresse: data.adresse,
-								bio: data.bio,
-							}
-						: undefined
-				}
-			>
-				<FormFields operation="update" />
-				<UserForm.Submit disabled={updateMutation.isPending}>
-					{updateMutation.isPending ? (
-						<Loader size="sm" />
-					) : (
-						"Update Account"
-					)}
-				</UserForm.Submit>
-			</UserForm>
-		);
-	}
+			{/* Password Field */}
+			<div className="space-y-2">
+				<Label htmlFor="password">Password:</Label>
+				<div className="relative w-full">
+					<Input
+						id="password"
+						name="password"
+						type={showPassword ? "text" : "password"}
+						placeholder="Enter a password"
+						required={operation === "create"}
+					/>
+					<button
+						type="button"
+						className="flex absolute inset-y-0 right-0 items-center px-3"
+						onClick={() => setShowPassword(!showPassword)}
+					>
+						{showPassword ? (
+							<EyeOff className="size-4" />
+						) : (
+							<Eye className="size-4" />
+						)}
+					</button>
+				</div>
+				{state.errors?.password && (
+					<p className="text-sm text-destructive">
+						{state.errors.password[0]}
+					</p>
+				)}
+			</div>
 
-	return null;
+			{/* Confirm Password Field */}
+			<div className="space-y-2">
+				<Label htmlFor="password_confirmation">
+					Password confirmation:
+				</Label>
+				<div className="relative w-full">
+					<Input
+						id="password_confirmation"
+						name="password_confirmation"
+						type={showConfirmPassword ? "text" : "password"}
+						placeholder="Confirm your password"
+					/>
+					<button
+						type="button"
+						className="flex absolute inset-y-0 right-0 items-center px-3"
+						onClick={() =>
+							setShowConfirmPassword(!showConfirmPassword)
+						}
+					>
+						{showConfirmPassword ? (
+							<EyeOff className="size-4" />
+						) : (
+							<Eye className="size-4" />
+						)}
+					</button>
+				</div>
+				{state.errors?.password_confirmation && (
+					<p className="text-sm text-destructive">
+						{state.errors.password_confirmation[0]}
+					</p>
+				)}
+			</div>
+
+			<SubmitButton>
+				{operation === "create" ? "Create Account" : "Update Account"}
+			</SubmitButton>
+		</form>
+	);
 }

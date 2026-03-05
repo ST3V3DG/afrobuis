@@ -2,15 +2,15 @@
 
 import { useEffect } from "react";
 import { toast } from "sonner";
-import { useAuth } from "@/hooks/use-auth";
 import echo from "@/lib/echo";
 import type { User } from "@/lib/types";
+import { useAuthStore } from "@/state/user-store";
 
 async function handleNotification(notification: any) {
 	const notificationPermission = await Notification.requestPermission();
 	if (notificationPermission === "granted") {
 		// Show notification
-		new Notification(notification.message, {
+		new Notification("There is a new opportunity for you!", {
 			body: notification.message,
 			icon: "/images/favicon.png",
 			badge: "/images/favicon.png",
@@ -31,10 +31,10 @@ function EchoSubscriber({ user }: { user: User }) {
 		console.log(`Subscribing to channel: ${channelName}`);
 
 		channel.notification((notification: any) => {
-			console.log(
-				"BroadcastNotificationCreated event received:",
-				notification,
-			);
+			// console.log(
+			// 	"BroadcastNotificationCreated event received:",
+			// 	notification,
+			// );
 
 			toast.info(notification.message);
 
@@ -60,7 +60,7 @@ function EchoSubscriber({ user }: { user: User }) {
 }
 
 export function NotificationListener() {
-	const { user } = useAuth();
+	const user = useAuthStore((state) => state.user);
 
 	// The Echo instance is now configured and managed in lib/echo.ts
 	// We just need to render the subscriber if the user exists.

@@ -1,48 +1,45 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useActionState, useEffect } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { logout } from "@/server/user";
+import { SubmitButton } from "@/components/submit-button";
+import { logoutAction } from "@/server/user";
+import { useAuthStore } from "@/state/user-store";
+
+const initialState = {
+	status: "",
+	message: "",
+};
 
 export function LogoutButton() {
 	const router = useRouter();
-	const logoutMutation = useMutation({
-		mutationFn: async () => {
-			const response = await logout();
-			return response;
-		},
-		onSuccess: (response) => {
-			if (response.status === "success") {
-				toast.success("Success!", {
-					description: "Logged out successfully.",
-				});
-				router.push("/login");
-			} else {
-				toast.error("Logout failed", {
-					description: response.message || "Logout process failed.",
-				});
-			}
-		},
-		onError: (error) => {
-			toast.error("Operation failed !", {
-				description:
-					error.message ||
-					"Oops ! Something went wrong. Try again please.",
+	const [state, formAction] = useActionState(logoutAction, initialState);
+	const setUser = useAuthStore((state) => state.setUser);
+	const setToken = useAuthStore((state) => state.setToken);
+
+	useEffect(() => {
+		if (state.status === "success") {
+			toast.success("Success!", {
+				description: state.message,
 			});
-		},
-	});
+			setUser(null);
+			setToken(null);
+			router.push("/login");
+		} else if (state.status === "error" && state.message) {
+			toast.error("Logout failed", {
+				description: state.message,
+			});
+		}
+	}, [state, router, setUser, setToken]);
 
 	return (
-		<Button
-			onClick={() => logoutMutation.mutate()}
-			className="bg-red-500 hover:bg-red-500/80 text-white w-full flex justify-start p-0"
-			disabled={logoutMutation.isPending}
-		>
-			<LogOut />
-			<span>Logout</span>
-		</Button>
+		<form action={formAction}>
+			<SubmitButton className="bg-red-500 hover:bg-red-500/80 flex justify-start">
+				<LogOut />
+				<span>Logout</span>
+			</SubmitButton>
+		</form>
 	);
 }
