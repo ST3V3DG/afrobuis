@@ -20,11 +20,6 @@ import type {
 } from "@/lib/types";
 
 export async function registerUser(data: CreateUserFormData) {
-	const authUser = await getAuthUser();
-
-	if (!authUser) {
-		throw new Error("Authentication required: No user found");
-	}
 
 	try {
 		const response = await apiClient.post("/api/v1/auth/register", data);
