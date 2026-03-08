@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { Header } from "@/components/header";
+import { Loader } from "@/components/loader";
 import { MobileNav } from "@/components/mobile-nav";
 import { Sidebar } from "@/components/sidebar";
 import { UserPostsList } from "@/components/user-posts-list";
@@ -40,12 +42,16 @@ export default async function ProfilePage({
 
 					{/* Profile */}
 					<div className="p-4">
-						<UserProfile user={user} />
+						<Suspense fallback={<Loader size="md" />}>
+							<UserProfile user={user} />
+						</Suspense>
 					</div>
 
 					{/* Posts */}
 
-					<UserPostsList user={user} />
+					<Suspense fallback={<Loader size="md" />}>
+						<UserPostsList user={user} />
+					</Suspense>
 				</div>
 
 				{/* Right Panel - Hidden on mobile and tablet */}

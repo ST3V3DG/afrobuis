@@ -27,7 +27,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { Comment } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { addComment } from "@/server/comment";
 
 export function CommentItem({
 	comment,
@@ -36,107 +35,10 @@ export function CommentItem({
 	comment: Comment;
 	isReply?: boolean;
 }) {
-	const [isLiked, setIsLiked] = useState(comment.isLiked);
-	const [likesCount, setLikesCount] = useState(comment.likes);
 	const [isExpanded, setIsExpanded] = useState(false);
 	const [activeReplyId, setActiveReplyId] = useState<number | null>(null);
 
 	const replyInputRef = useRef<HTMLDivElement>(null);
-	const queryClient = useQueryClient();
-
-	const commentMutation = useMutation({
-		mutationFn: addComment,
-		onSuccess: (response) => {
-			if (response.status === "success") {
-				toast.success("Success !", {
-					description: "Reply added successfully !",
-				});
-			}
-
-			const newReply = response?.data.data;
-
-			queryClient.setQueryData(
-				["post-comments", comment.post_id],
-				(old: any) => {
-					if (!old) return old;
-
-					const addReplyToTree = (
-						comments: Comment[],
-						parentId: number,
-						newReply: Comment,
-					): Comment[] => {
-						return comments.map((comment) => {
-							if (comment.id === parentId) {
-								return {
-									...comment,
-									replies: [
-										...(comment.replies || []),
-										newReply,
-									],
-								};
-							} else if (
-								comment.replies &&
-								comment.replies.length > 0
-							) {
-								return {
-									...comment,
-									replies: addReplyToTree(
-										comment.replies,
-										parentId,
-										newReply,
-									),
-								};
-							}
-							return comment;
-						});
-					};
-
-					const newComments = addReplyToTree(
-						old.data.data.data,
-						comment.id,
-						newReply,
-					);
-
-					return {
-						...old,
-						data: {
-							...old.data,
-							data: {
-								...old.data.data,
-								data: newComments,
-							},
-						},
-					};
-				},
-			);
-
-			setActiveReplyId(null);
-		},
-		onError: (error: AxiosError<{ message: string }>) => {
-			toast.error("Operation failed !", {
-				description:
-					error.message ||
-					"Oops ! Something went wrong. Try again please.",
-			});
-		},
-	});
-
-	const handleLike = () => {
-		if (isLiked) {
-			setLikesCount((prev) => prev - 1);
-		} else {
-			setLikesCount((prev) => prev + 1);
-		}
-		setIsLiked(!isLiked);
-	};
-
-	const handleAddReply = (content: string) => {
-		commentMutation.mutate({
-			post_id: Number(comment.post_id),
-			parent_id: Number(comment.id),
-			content: content.trim(),
-		});
-	};
 
 	const isReplying = activeReplyId === comment.id;
 
@@ -253,34 +155,10 @@ export function CommentItem({
 						className="flex items-center gap-4 pt-1"
 						aria-label="Comment actions"
 					>
-						{/*<LikeButton
-              post={post}
-              className={cn(
-                "flex items-center gap-1.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded",
-                isLiked
-                  ? "text-red-500"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-              aria-label={
-                isLiked
-                  ? `Unlike comment (${likesCount} likes)`
-                  : `Like comment (${likesCount} likes)`
-              }
-              aria-pressed={isLiked}
-            >
-              <Heart
-                className={cn("size-3.5", isLiked && "fill-current")}
-                aria-hidden="true"
-              />
-              <span aria-live="polite" aria-atomic="true">
-                {likesCount}
-              </span>
-            </LikeButton>*/}
-						<button
+						<Button
 							onClick={() =>
 								setActiveReplyId(isReplying ? null : comment.id)
 							}
-							type="button"
 							className={cn(
 								"flex items-center gap-1.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded",
 								isReplying
@@ -298,21 +176,15 @@ export function CommentItem({
 									? `reply-input-${comment.id}`
 									: undefined
 							}
+							variant="ghost"
+							size="sm"
 						>
 							<MessageCircle
 								className="size-4"
 								aria-hidden="true"
 							/>
 							Reply
-						</button>
-						{/*<button
-							type="button"
-							className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded"
-							aria-label={`Share ${comment.user.name}'s comment`}
-						>
-							<Share2 className="size-3.5" aria-hidden="true" />
-							Share
-						</button>*/}
+						</Button>
 					</nav>
 
 					{/* Inline Reply Input */}
@@ -332,9 +204,11 @@ export function CommentItem({
 									autoFocus
 									className="[&_textarea]:text-sm border"
 									placeholder={`Reply to ${comment.user.name}...`}
-									onSubmit={handleAddReply}
+									action="add_reply"
 									onCancel={() => setActiveReplyId(null)}
 									isReply={true}
+									post_id={comment.post_id}
+									comment={comment}
 								/>
 							</motion.div>
 						)}

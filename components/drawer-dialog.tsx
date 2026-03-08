@@ -52,6 +52,7 @@ export function DrawerDialog({
 						className={buttonClasses}
 						variant={buttonVariant}
 						size={buttonSize}
+						suppressHydrationWarning
 					>
 						{buttonText}
 					</Button>

@@ -1,11 +1,14 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { apiClient } from "@/lib/axios";
 import type { AddPostType, Post, PostType } from "@/lib/types";
-import { getAuthUser } from "./user";
+import { getAuthUser } from "@/server/user";
 
-export async function getPosts(post_type?: PostType): Promise<Post[] | null> {
+export async function getPosts(
+	post_type: PostType = "annonce_job",
+): Promise<Post[]> {
 	const authUser = await getAuthUser();
 
 	if (!authUser) {
@@ -29,7 +32,7 @@ export async function getPosts(post_type?: PostType): Promise<Post[] | null> {
 			},
 		);
 
-		return response.data.data.data.data;
+		return response.data.data.data.data as Post[];
 	} catch (error: any) {
 		console.error(error.response.data.message);
 		throw new Error(error.response.data.message);
@@ -78,6 +81,9 @@ export async function addPost(data: AddPostType) {
 						},
 					);
 				}
+
+				revalidatePath("/");
+				revalidatePath("/marketplace");
 
 				return response;
 			});

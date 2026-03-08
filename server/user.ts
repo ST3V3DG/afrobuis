@@ -20,7 +20,6 @@ import type {
 } from "@/lib/types";
 
 export async function registerUser(data: CreateUserFormData) {
-
 	try {
 		const response = await apiClient.post("/api/v1/auth/register", data);
 		return response.data;
@@ -40,7 +39,7 @@ export async function updateUser(
 	}
 
 	try {
-		const cookieStore = (await cookies()) as any;
+		const cookieStore = await cookies();
 		const token = cookieStore.get("token")?.value;
 
 		const updateData = { ...data };
@@ -65,7 +64,7 @@ export async function login(data: LoginFormData) {
 		const response = await apiClient.post("/api/v1/auth/login", data);
 
 		if (response.data.status === "success") {
-			((await cookies()) as any).set({
+			(await cookies()).set({
 				name: "token",
 				value: response.data.data.access_token,
 				path: "/",

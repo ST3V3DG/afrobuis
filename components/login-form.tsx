@@ -44,7 +44,7 @@ export function LoginForm() {
 	}, [state, router, setUser, setToken]);
 
 	return (
-		<form action={formAction} className="space-y-4">
+		<form action={formAction} className="space-y-4 **:rounded-xs">
 			<div className="space-y-2">
 				<Label htmlFor="email" className="text-foreground">
 					Email:
@@ -54,7 +54,6 @@ export function LoginForm() {
 					name="email"
 					type="email"
 					placeholder="Enter your email address"
-					className="bg-background border-input text-foreground placeholder:text-muted-foreground rounded-xs"
 				/>
 				{state.errors?.email && (
 					<p className="text-sm text-destructive">
@@ -81,7 +80,6 @@ export function LoginForm() {
 						name="password"
 						type={showPassword ? "text" : "password"}
 						placeholder="Enter your password"
-						className="bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-xs"
 					/>
 					<button
 						type="button"

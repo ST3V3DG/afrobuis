@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { UserFormProps } from "@/lib/types";
+import { setCookie } from "@/lib/utils";
 import { registerUserAction, updateUserAction } from "@/server/user";
 
 const initialState = {
@@ -30,7 +31,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 		if (state.status === "success") {
 			toast.success("Success!", { description: state.message });
 			if (operation === "create" && state.data?.user_id) {
-				document.cookie = `user_id=${state.data.user_id}`;
+				setCookie("user_id", state.data.user_id);
 				router.push("/email-verification");
 			}
 		} else if (state.status === "error" && state.message && !state.errors) {
@@ -39,7 +40,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 	}, [state, router, operation]);
 
 	return (
-		<form action={formAction} className="space-y-4">
+		<form action={formAction} className="space-y-4 **:rounded-xs">
 			{operation === "update" && data?.id && (
 				<input type="hidden" name="id" value={data.id} />
 			)}
