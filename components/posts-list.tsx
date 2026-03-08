@@ -1,11 +1,10 @@
 import { AlertTriangle } from "lucide-react";
 import { PostItem } from "@/components/post-item";
-import type { Post } from "@/lib/types";
+import type { Post, PostType } from "@/lib/types";
 import { getPosts } from "@/server/post";
-import { CommentDialog } from "./comment-dialog";
 
-export async function PostsList() {
-	const posts: Post[] = await getPosts();
+export async function PostsList({ post_type = "annonce_job" }: { post_type?: PostType }) {
+	const posts: Post[] = await getPosts(post_type);
 
 	if (posts.length === 0) {
 		return (

@@ -23,7 +23,7 @@ export function Feed({ post_type = "annonce_job" }: { post_type?: PostType }) {
 
 			{/* Posts */}
 			<Suspense fallback={<Loader size="md" />}>
-				<PostsList />
+				<PostsList post_type={post_type} />
 			</Suspense>
 		</div>
 	);
