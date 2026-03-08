@@ -1,19 +1,24 @@
 "use client";
 
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
 import { Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { ImageButton } from "@/components/image-button";
 import { LocationButton } from "@/components/location-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import type { AddPostType, PostType } from "@/lib/types";
+import type { AddPostType, Comment, PostType } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { addComment } from "@/server/comment";
+import { addPost } from "@/server/post";
 import { useAuthStore } from "@/state/user-store";
 
 export function Composer({
-	placeholder = "What are your thoughts?",
-	onSubmit,
+	placeholder = "What do you want to share?",
+	action,
 	onCancel,
 	autoFocus = false,
 	className,
@@ -21,9 +26,11 @@ export function Composer({
 	labelId,
 	isReply = false,
 	post_type,
+	post_id,
+	comment,
 }: {
 	placeholder?: string;
-	onSubmit: ({ content, location, post_type, images }: AddPostType) => void;
+	action: "add_post" | "add_comment" | "add_reply";
 	onCancel?: () => void;
 	autoFocus?: boolean;
 	className?: string;
@@ -31,6 +38,8 @@ export function Composer({
 	labelId?: string;
 	isReply?: boolean;
 	post_type?: PostType;
+	post_id?: number;
+	comment?: Comment;
 }) {
 	const [content, setContent] = useState<string>("");
 	const [location, setLocation] = useState<string>("");
@@ -40,20 +49,142 @@ export function Composer({
 	const imagePreviewerRef = useRef<HTMLDivElement>(null);
 	const user = useAuthStore((state) => state.user);
 
+	const queryClient = useQueryClient();
+
+	const addPostMutation = useMutation({
+		mutationFn: (data: AddPostType) => addPost(data),
+		onSuccess: (response) => {
+			if (response.status === "success") {
+				toast.success("Success", {
+					description: response.message || "Post added.",
+				});
+			} else {
+				toast.error("Post add failed !", {
+					description:
+						response.message || "Failed to send your post.",
+				});
+			}
+		},
+		onError: (error: AxiosError<{ message: string }>) => {
+			toast.error("Operation failed !", {
+				description:
+					error.message ||
+					"Oops ! Something went wrong. Try again please.",
+			});
+		},
+	});
+
 	useEffect(() => {
 		if (autoFocus && textareaRef.current) {
 			textareaRef.current.focus();
 		}
 	}, [autoFocus]);
 
+	const commentMutation = useMutation({
+		mutationFn: addComment,
+		onSuccess: (response) => {
+			if (response.status === "success") {
+				toast.success("Success !", {
+					description: "Reply added successfully !",
+				});
+			}
+
+			const newReply = response?.data.data;
+
+			queryClient.setQueryData(
+				["post-comments", comment?.post_id],
+				(old: any) => {
+					if (!old) return old;
+
+					const addReplyToTree = (
+						comments: Comment[],
+						parentId: number,
+						newReply: Comment,
+					): Comment[] => {
+						return comments.map((comment) => {
+							if (comment?.id === parentId) {
+								return {
+									...comment,
+									replies: [
+										...(comment?.replies || []),
+										newReply,
+									],
+								};
+							} else if (
+								comment?.replies &&
+								comment?.replies.length > 0
+							) {
+								return {
+									...comment,
+									replies: addReplyToTree(
+										comment?.replies,
+										parentId,
+										newReply,
+									),
+								};
+							}
+							return comment;
+						});
+					};
+
+					const newComments = addReplyToTree(
+						old.data.data.data,
+						Number(comment?.id),
+						newReply,
+					);
+
+					return {
+						...old,
+						data: {
+							...old.data,
+							data: {
+								...old.data.data,
+								data: newComments,
+							},
+						},
+					};
+				},
+			);
+			// setActiveReplyId(null);
+		},
+		onError: (error: AxiosError<{ message: string }>) => {
+			toast.error("Operation failed !", {
+				description:
+					error.message ||
+					"Oops ! Something went wrong. Try again please.",
+			});
+		},
+	});
+
 	const handleSubmit = () => {
 		if (!content.trim()) return;
-		onSubmit({
-			content,
-			location,
-			post_type,
-			images: images,
-		} as AddPostType);
+
+		switch (action) {
+			case "add_post":
+				addPostMutation.mutate({
+					user_id: user?.id,
+					content,
+					location,
+					post_type,
+					images: images,
+				} as AddPostType);
+				break;
+			case "add_comment":
+				commentMutation.mutate({
+					post_id: Number(post_id),
+					content: content.trim(),
+				});
+				break;
+			case "add_reply":
+				commentMutation.mutate({
+					post_id: Number(comment?.post_id),
+					parent_id: comment?.id,
+					content: content.trim(),
+				});
+				break;
+			default:
+				throw Error("Unknown composer action.");
+		}
 		setContent("");
 		setImages(null);
 		setIsFocused(false);
@@ -126,6 +257,7 @@ export function Composer({
 							htmlFor={uniqueId}
 							id={uniqueLabelId}
 							className="sr-only"
+							suppressHydrationWarning
 						>
 							{placeholder}
 						</label>
@@ -141,6 +273,7 @@ export function Composer({
 							aria-label={placeholder}
 							aria-describedby={uniqueLabelId}
 							className="min-h-[60px] border-none bg-transparent p-1 resize-none focus-visible:ring-0 placeholder:text-muted-foreground/70 text-md"
+							suppressHydrationWarning
 						/>
 					</div>
 				</div>

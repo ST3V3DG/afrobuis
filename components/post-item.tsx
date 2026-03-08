@@ -2,7 +2,6 @@
 
 import { formatDistanceToNow } from "date-fns";
 import { Bookmark, CircleSlashed, MoreHorizontal } from "lucide-react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, useState } from "react";
@@ -15,12 +14,8 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { Post } from "@/lib/types";
-
-const CommentDialog = dynamic(() =>
-	import("@/components/comment-dialog").then(
-		(module) => module.CommentDialog,
-	),
-);
+import { CommentDialog } from "./comment-dialog";
+import { CommentsList } from "./comments-list";
 
 export function PostItem({
 	post,
@@ -29,8 +24,8 @@ export function PostItem({
 	post: Post;
 	shouldHandlePostClick?: boolean;
 }) {
-	const [isExpanded, setIsExpanded] = useState(false);
-	const [showDialog, setShowDialog] = useState(false);
+	const [isExpanded, setIsExpanded] = useState<boolean>(false);
+	const [showDialog, setShowDialog] = useState<boolean>(false);
 	const maxLength = 280;
 	const router = useRouter();
 
@@ -58,7 +53,7 @@ export function PostItem({
 						{post.content}
 					</p>
 					{post.images && post.images?.length > 0 && (
-						<div className="max-h-76 overflow-hidden">
+						<div className="max-h-150 overflow-hidden">
 							<Image
 								src={
 									`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.images[0].path}` ||
@@ -178,9 +173,9 @@ export function PostItem({
 				</div>
 			</div>
 			<CommentDialog
-				open={showDialog}
-				onOpenChange={setShowDialog}
 				post={post}
+				open={showDialog}
+				onOpenChange={() => setShowDialog(!showDialog)}
 			/>
 		</>
 	);

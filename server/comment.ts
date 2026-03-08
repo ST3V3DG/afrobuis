@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { apiClient } from "@/lib/axios";
-import type { AddCommentType } from "@/lib/types";
+import type { AddCommentType, Comment } from "@/lib/types";
 import { getAuthUser } from "./user";
 
 export async function getPostComments(post_id: number) {
@@ -26,8 +26,7 @@ export async function getPostComments(post_id: number) {
 				},
 			},
 		);
-
-		return response.data;
+		return response.data.data.data.data;
 	} catch (error: any) {
 		console.log(error.response.data.message);
 		throw new Error(error.response.data.message);

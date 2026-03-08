@@ -11,13 +11,13 @@ export function MobileNav({ activeLink = "home", user_id }: MobileNavProps) {
 	const navItems = [
 		{ icon: Home, label: "Home", href: "/", key: "home" },
 		// { icon: Search, label: "Explore", href: "/explore", key: "explore" },
-		{
-			icon: Bell,
-			label: "Notifications",
-			href: "/notifications",
-			key: "notifications",
-		},
-		{ icon: Mail, label: "Messages", href: "/messages", key: "messages" },
+		// {
+		// 	icon: Bell,
+		// 	label: "Notifications",
+		// 	href: "/notifications",
+		// 	key: "notifications",
+		// },
+		// { icon: Mail, label: "Messages", href: "/messages", key: "messages" },
 		{
 			icon: User,
 			label: "Profile",

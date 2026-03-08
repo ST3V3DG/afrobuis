@@ -21,7 +21,7 @@ export default async function HomePage() {
 				</div>
 
 				{/* Main Feed */}
-				<Feed user={authUser} />
+				<Feed />
 
 				{/* Right Panel - Hidden on mobile and tablet */}
 				<div className="hidden lg:block shrink-0 h-screen sticky top-0 overflow-y-scroll">

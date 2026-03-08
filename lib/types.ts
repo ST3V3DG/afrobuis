@@ -84,12 +84,6 @@ export type CommentButtonProps = {
 	onClick?: () => void;
 };
 
-export type CommentDialogProps = {
-	open: boolean;
-	onOpenChange: (open: boolean) => void;
-	post: Post;
-};
-
 export type EmailVerificationFormData = {
 	code: string;
 	user_id: number;

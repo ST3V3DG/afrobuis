@@ -1,27 +1,16 @@
-"use client";
-
-import { useQuery } from "@tanstack/react-query";
 import {
 	Calendar,
 	// LinkIcon,
 	MapPin,
 } from "lucide-react";
-import { useState } from "react";
-import { DrawerDialog } from "@/components/drawer-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardHeader } from "@/components/ui/card";
-import { UsersForm } from "@/components/users-form";
 import type { User } from "@/lib/types";
 import { getUserPosts } from "@/server/user";
+import { ProfileEditButton } from "./profile-edit-button";
 
-export function UserProfile({ user }: { user: User | null }) {
-	const [isOpen, setIsOpen] = useState<boolean>(false);
-
-	const userPostsQuery = useQuery({
-		queryKey: ["user-posts", user?.id],
-		queryFn: () => getUserPosts({ user_id: user?.id }),
-		enabled: !!user,
-	});
+export async function UserProfile({ user }: { user: User }) {
+	const userPosts = await getUserPosts({ user_id: user.id });
 
 	return (
 		<div className="space-y-4">
@@ -34,46 +23,33 @@ export function UserProfile({ user }: { user: User | null }) {
 					<div className="flex justify-between items-start">
 						<Avatar className="size-24 border-4 border-background">
 							<AvatarImage
-								src={user?.profile_photo_path}
-								alt={user?.name}
+								src={user.profile_photo_path}
+								alt={user.name}
 							/>
 							<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase text-xl">
-								{user?.name
+								{user.name
 									?.split(" ")
 									.map((chunk) => chunk[0])
 									.join("")}
 							</AvatarFallback>
 						</Avatar>
-						<DrawerDialog
-							isOpen={isOpen}
-							onOpenChange={() => setIsOpen(!isOpen)}
-							buttonText="Edit Profile"
-							buttonClasses="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
-							title="Edit profile"
-						>
-							<UsersForm
-								operation="update"
-								data={user ? (user as User) : undefined}
-							/>
-						</DrawerDialog>
+						<ProfileEditButton user={user} />
 					</div>
 
 					<div className="space-y-2">
 						<div>
 							<h1 className="text-2xl font-bold text-foreground">
-								{user?.name}
+								{user.name}
 							</h1>
-							<p className="text-muted-foreground">
-								{user?.name}
-							</p>
+							<p className="text-muted-foreground">{user.name}</p>
 						</div>
 
-						<p className="text-foreground">{user?.bio}</p>
+						<p className="text-foreground">{user.bio}</p>
 
 						<div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
 							<div className="flex items-center space-x-1">
 								<MapPin className="size-4" />
-								<span>{user?.adresse}</span>
+								<span>{user.adresse}</span>
 							</div>
 							{/*<div className="flex items-center space-x-1">
 								<LinkIcon className="size-4" />
@@ -84,7 +60,7 @@ export function UserProfile({ user }: { user: User | null }) {
 							<div className="flex items-center space-x-1">
 								<Calendar className="size-4" />
 								<span>
-									Joined {user?.created_at.slice(0, 10)}
+									Joined {user.created_at.slice(0, 10)}
 								</span>
 							</div>
 						</div>
@@ -104,7 +80,7 @@ export function UserProfile({ user }: { user: User | null }) {
 							</div>*/}
 							<div>
 								<span className="font-bold text-foreground">
-									{userPostsQuery.data?.length}
+									{userPosts ? userPosts.length : 0}
 								</span>
 								<span className="text-muted-foreground ml-1">
 									Posts

@@ -11,16 +11,16 @@ const trendingTopics = [
 ];
 
 const suggestedUsers = [
-	{ name: "Sarah Johnson", username: "@sarahj", followers: "2.1K" },
-	{ name: "Michael Chen", username: "@mchen", followers: "1.8K" },
-	{ name: "Amara Okafor", username: "@amarao", followers: "3.2K" },
+	{ id: 1, name: "Sarah Johnson", username: "@sarahj", followers: "2.1K" },
+	{ id: 2, name: "Michael Chen", username: "@mchen", followers: "1.8K" },
+	{ id: 3, name: "Amara Okafor", username: "@amarao", followers: "3.2K" },
 ];
 
 export function RightPanel() {
 	return (
 		<div className="w-80 p-4 space-y-4">
 			{/* Trending Topics */}
-			<Card className="rounded-xs">
+			{/*<Card className="rounded-xs">
 				<CardHeader>
 					<CardTitle className="flex items-center space-x-2">
 						<TrendingUp className="size-5 text-primary" />
@@ -28,9 +28,9 @@ export function RightPanel() {
 					</CardTitle>
 				</CardHeader>
 				<CardContent className="space-y-3">
-					{trendingTopics.map((topic, index) => (
+					{trendingTopics.map((topic, _index) => (
 						<div
-							key={index}
+							key={topic.tag}
 							className="hover:bg-muted p-2 rounded-xs cursor-pointer"
 						>
 							<p className="font-semibold text-foreground">
@@ -42,10 +42,10 @@ export function RightPanel() {
 						</div>
 					))}
 				</CardContent>
-			</Card>
+			</Card>*/}
 
 			{/* Who to Follow */}
-			<Card className="rounded-xs">
+			{/*<Card className="rounded-xs">
 				<CardHeader>
 					<CardTitle className="flex items-center space-x-2">
 						<Users className="size-5 text-primary" />
@@ -53,9 +53,9 @@ export function RightPanel() {
 					</CardTitle>
 				</CardHeader>
 				<CardContent className="space-y-4">
-					{suggestedUsers.map((user, index) => (
+					{suggestedUsers.map((user, _index) => (
 						<div
-							key={index}
+							key={user.id}
 							className="flex items-center justify-between"
 						>
 							<div className="flex items-center space-x-3">
@@ -90,7 +90,7 @@ export function RightPanel() {
 						</div>
 					))}
 				</CardContent>
-			</Card>
+			</Card>*/}
 		</div>
 	);
 }

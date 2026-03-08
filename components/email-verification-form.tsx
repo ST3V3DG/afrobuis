@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { InputOTPOutlined } from "@/components/input-otp-outline";
 import { Loader } from "@/components/loader";
 import { Button } from "@/components/ui/button";
-import { getCookie } from "@/lib/helpers";
+import { getCookie } from "@/lib/utils";
 import type { EmailVerificationFormData } from "@/lib/types";
 import { verifyEmail } from "@/server/user";
 
