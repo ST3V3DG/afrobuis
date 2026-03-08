@@ -110,7 +110,7 @@ export function Sidebar({ user }: { user: UserType }) {
 						</DropdownMenuTrigger>
 						<DropdownMenuContent className="rounded-xs *:rounded-xs *:cursor-pointer space-y-1 flex flex-col">
 							<DropdownMenuLabel asChild>
-								<Link href="/profile" className="w-full mb-0">
+								<Link href={`/users/${user?.id}`} className="w-full mb-0">
 									My Profile
 								</Link>
 							</DropdownMenuLabel>
