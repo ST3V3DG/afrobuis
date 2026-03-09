@@ -44,8 +44,8 @@ export function LoginForm() {
 	}, [state, router, setUser, setToken]);
 
 	return (
-		<form action={formAction} className="space-y-4 **:rounded-xs">
-			<div className="space-y-2">
+		<form action={formAction} className="space-y-4">
+			<div className="space-y-2 **:rounded-xs">
 				<Label htmlFor="email" className="text-foreground">
 					Email:
 				</Label>
@@ -62,7 +62,7 @@ export function LoginForm() {
 				)}
 			</div>
 
-			<div className="space-y-2">
+			<div className="space-y-2 **:rounded-xs">
 				<div className="flex items-center justify-between">
 					<Label htmlFor="password" className="text-foreground">
 						Password:

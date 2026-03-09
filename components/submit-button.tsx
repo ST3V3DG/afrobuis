@@ -3,6 +3,7 @@
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Loader } from "./loader";
 
 export function SubmitButton({
 	children,
@@ -19,7 +20,7 @@ export function SubmitButton({
 			)}
 			disabled={pending}
 		>
-			{children}
+			{ pending ? <Loader size="sm" /> : children}
 		</Button>
 	);
 }
