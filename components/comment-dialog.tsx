@@ -9,11 +9,12 @@ import {
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import type { Post } from "@/lib/types";
+import type { Post, User } from "@/lib/types";
 import { PostItem } from "./post-item";
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { Loader } from "./loader";
+import { useAuthStore } from "@/state/user-store";
 
 const CommentsList = dynamic(
 	() =>
@@ -34,6 +35,7 @@ export function CommentDialog({
 	open: boolean;
 	onOpenChange: () => void;
 }) {
+  const user = useAuthStore((state) => state.user);
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent
@@ -58,6 +60,7 @@ export function CommentDialog({
 							placeholder="Post your reply"
 							isReply={true}
 							post_id={post.id}
+							user={user as User}
 						/>
 					</div>
 
