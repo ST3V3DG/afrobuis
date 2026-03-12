@@ -1,7 +1,5 @@
 "use client";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { AxiosError } from "axios";
 import { formatDistanceToNow } from "date-fns";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -14,7 +12,6 @@ import {
 	// Share2,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 import { Composer } from "@/components/composer";
 // import Li{keButton from "@/components/like-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -25,8 +22,9 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { Comment } from "@/lib/types";
+import type { Comment, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/state/user-store";
 
 export function CommentItem({
 	comment,
@@ -37,6 +35,7 @@ export function CommentItem({
 }) {
 	const [isExpanded, setIsExpanded] = useState(false);
 	const [activeReplyId, setActiveReplyId] = useState<number | null>(null);
+	const user = useAuthStore((state) => state.user);
 
 	const replyInputRef = useRef<HTMLDivElement>(null);
 
@@ -209,6 +208,7 @@ export function CommentItem({
 									isReply={true}
 									post_id={comment.post_id}
 									comment={comment}
+									user={user as User}
 								/>
 							</motion.div>
 						)}
