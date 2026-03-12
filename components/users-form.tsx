@@ -32,7 +32,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 			toast.success("Success!", { description: state.message });
 			if (operation === "create" && state.data?.user_id) {
 				setCookie("user_id", state.data.user_id);
-				router.push("/email-verification");
+				router.push("/auth/email-verification");
 			}
 		} else if (state.status === "error" && state.message && !state.errors) {
 			toast.error("Operation failed!", { description: state.message });
