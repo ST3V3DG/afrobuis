@@ -20,6 +20,7 @@ export type User = {
 export type Post = {
 	id: number;
 	content: string;
+	post_type: PostType;
 	user: {
 		name: string;
 		username: string;
@@ -37,7 +38,7 @@ export type PostType =
 	| "annonce_marketplace"
 	| "annonce_job"
 	| "annonce_import_export"
-	| "annonce_generale";
+	| "annonce_globale";
 
 export type PostProps = {
 	post: Post;
@@ -118,7 +119,7 @@ export type AddPostType = {
 	user_id: number;
 	title: string;
 	content: string;
-	post_type?: string;
+	post_type?: PostType;
 	location?: string;
 	images?: FileList;
 	tags?: number[];

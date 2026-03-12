@@ -10,11 +10,10 @@ import { LocationButton } from "@/components/location-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import type { AddPostType, Comment, PostType } from "@/lib/types";
+import type { AddPostType, Comment, PostType, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { addComment } from "@/server/comment";
 import { addPost } from "@/server/post";
-import { useAuthStore } from "@/state/user-store";
 
 export function Composer({
 	placeholder = "What do you want to share?",
@@ -28,6 +27,7 @@ export function Composer({
 	post_type,
 	post_id,
 	comment,
+	user,
 }: {
 	placeholder?: string;
 	action: "add_post" | "add_comment" | "add_reply";
@@ -40,6 +40,7 @@ export function Composer({
 	post_type?: PostType;
 	post_id?: number;
 	comment?: Comment;
+    user: User;
 }) {
 	const [content, setContent] = useState<string>("");
 	const [location, setLocation] = useState<string>("");
@@ -47,7 +48,6 @@ export function Composer({
 	const [isFocused, setIsFocused] = useState<boolean>(autoFocus);
 	const textareaRef = useRef<HTMLTextAreaElement>(null);
 	const imagePreviewerRef = useRef<HTMLDivElement>(null);
-	const user = useAuthStore((state) => state.user);
 
 	const queryClient = useQueryClient();
 
@@ -145,7 +145,10 @@ export function Composer({
 					};
 				},
 			);
-			// setActiveReplyId(null);
+			
+			queryClient.invalidateQueries({
+			queryKey: ["post-comments", post_id]
+			});
 		},
 		onError: (error: AxiosError<{ message: string }>) => {
 			toast.error("Operation failed !", {
@@ -162,7 +165,7 @@ export function Composer({
 		switch (action) {
 			case "add_post":
 				addPostMutation.mutate({
-					user_id: user?.id,
+					user_id: user.id,
 					content,
 					location,
 					post_type,
@@ -183,7 +186,13 @@ export function Composer({
 				});
 				break;
 			default:
-				throw Error("Unknown composer action.");
+				addPostMutation.mutate({
+					user_id: user.id,
+					content,
+					location,
+					images: images,
+				} as AddPostType);
+				break;
 		}
 		setContent("");
 		setImages(null);
@@ -242,11 +251,11 @@ export function Composer({
 						aria-hidden="true"
 					>
 						<AvatarImage
-							src={user?.profile_photo_path}
-							alt={user?.name}
+							src={user.profile_photo_path}
+							alt={user.name}
 						/>
 						<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase">
-							{user?.name
+							{user.name
 								?.split(" ")
 								.map((chunk) => chunk[0])
 								.join("")}
@@ -280,7 +289,7 @@ export function Composer({
 			</div>
 
 			{images && images.length > 0 && (
-				<div className="w-full aspect-video overflow-hidden relative">
+				<div className="w-full max-h-150 overflow-hidden relative">
 					<div className="size-full" ref={imagePreviewerRef}></div>
 					<X
 						size={20}
@@ -302,26 +311,6 @@ export function Composer({
 					aria-label="Attachments"
 				>
 					<ImageButton setImages={setImages} />
-					{/*<Button
-						variant="ghost"
-						size="sm"
-						type="button"
-						className="text-muted-foreground hover:text-foreground cursor-pointer rounded-xs"
-						aria-label="Attach file"
-						title="Attach file"
-					>
-						<Paperclip className="size-5" aria-hidden="true" />
-					</Button>
-					<Button
-						variant="ghost"
-						size="sm"
-						type="button"
-						className="text-muted-foreground hover:text-foreground cursor-pointer rounded-xs"
-						aria-label="Add emoji"
-						title="Add emoji"
-					>
-						<Smile className="size-5" aria-hidden="true" />
-					</Button>*/}
 					<LocationButton setLocation={setLocation} />
 				</fieldset>
 				<div className="flex items-center gap-2">

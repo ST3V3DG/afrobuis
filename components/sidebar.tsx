@@ -3,9 +3,9 @@
 import {
 	// Bell,
 	// Bookmark,
-	Home,
+	Briefcase,
 	// Mail,
-	MoreHorizontal,
+	Megaphone,
 	// Search,
 	Send,
 	ShoppingBag,
@@ -14,25 +14,17 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogoutButton } from "@/components/logout-button";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { ProfilePreview } from "@/components/profile-preview";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuLabel,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import type { User as UserType } from "@/lib/types";
 
 export function Sidebar({ user }: { user: UserType }) {
 	const pathname = usePathname();
 
 	const menuItems = [
-		{ icon: Home, label: "Home", href: "/" },
+		{ icon: Megaphone, label: "Annonces", href: "/" },
+		{ icon: Briefcase, label: "Jobs", href: "/jobs" },
 		{ icon: ShoppingBag, label: "Marketplace", href: "/marketplace" },
 		// { icon: Search, label: "Explore", href: "/explore" },
 		// { icon: Bell, label: "Notifications", href: "/notifications" },
@@ -67,7 +59,7 @@ export function Sidebar({ user }: { user: UserType }) {
 								"bg-primary text-primary-foreground"
 							}`}
 						>
-							<item.icon className="size-6 mr-4" />
+							<item.icon className="size-5 mr-2" />
 							<span>{item.label}</span>
 						</Button>
 					</Link>
@@ -102,26 +94,7 @@ export function Sidebar({ user }: { user: UserType }) {
 						@{user?.name}
 					</p>*/}
 				</Link>
-				<div className="flex items-center space-x-2">
-					<ThemeToggle className="group-hover:text-white" />
-					<DropdownMenu>
-						<DropdownMenuTrigger className="cursor-pointer">
-							<MoreHorizontal className="size-5 group-hover:text-primary-foreground" />
-						</DropdownMenuTrigger>
-						<DropdownMenuContent className="rounded-xs *:rounded-xs *:cursor-pointer space-y-1 flex flex-col">
-							<DropdownMenuLabel asChild>
-								<Link href={`/users/${user?.id}`} className="w-full mb-0">
-									My Profile
-								</Link>
-							</DropdownMenuLabel>
-							<DropdownMenuSeparator />
-							{/*<DropdownMenuItem>Settings</DropdownMenuItem>*/}
-							<DropdownMenuItem asChild>
-								<LogoutButton />
-							</DropdownMenuItem>
-						</DropdownMenuContent>
-					</DropdownMenu>
-				</div>
+				<ProfilePreview user={user} />
 			</div>
 		</div>
 	);

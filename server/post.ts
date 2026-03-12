@@ -69,8 +69,6 @@ export async function addPost(data: AddPostType) {
 						imagesData.append("images[]", data.images[i]);
 					}
 
-					console.log("ImagesData: ", imagesData);
-
 					await apiClient.post(
 						`/api/v1/posts/${response.data.data.data.id}/images`,
 						imagesData,
