@@ -40,7 +40,7 @@ export function Composer({
 	post_type?: PostType;
 	post_id?: number;
 	comment?: Comment;
-    user: User;
+	user: User;
 }) {
 	const [content, setContent] = useState<string>("");
 	const [location, setLocation] = useState<string>("");
@@ -85,69 +85,68 @@ export function Composer({
 		onSuccess: (response) => {
 			if (response.status === "success") {
 				toast.success("Success !", {
-					description: "Reply added successfully !",
+					description:
+						action === "add_reply"
+							? "Reply added successfully !"
+							: "Comment added successfully !",
 				});
 			}
 
-			const newReply = response?.data.data;
+			const newComment = response?.data.data;
+			const queryKey =
+				action === "add_reply"
+					? ["post-comments", comment?.post_id]
+					: ["post-comments", post_id];
 
-			queryClient.setQueryData(
-				["post-comments", comment?.post_id],
-				(old: any) => {
-					if (!old) return old;
+			queryClient.setQueryData(queryKey, (old: Comment[] | undefined) => {
+				if (!old) return old;
 
-					const addReplyToTree = (
-						comments: Comment[],
-						parentId: number,
-						newReply: Comment,
-					): Comment[] => {
-						return comments.map((comment) => {
-							if (comment?.id === parentId) {
-								return {
-									...comment,
-									replies: [
-										...(comment?.replies || []),
-										newReply,
-									],
-								};
-							} else if (
-								comment?.replies &&
-								comment?.replies.length > 0
-							) {
-								return {
-									...comment,
-									replies: addReplyToTree(
-										comment?.replies,
-										parentId,
-										newReply,
-									),
-								};
-							}
-							return comment;
-						});
-					};
+				if (action === "add_comment") {
+					return [newComment, ...old];
+				}
 
-					const newComments = addReplyToTree(
-						old.data.data.data,
-						Number(comment?.id),
-						newReply,
-					);
+				const addReplyToTree = (
+					comments: Comment[],
+					parentId: number,
+					newReply: Comment,
+				): Comment[] => {
+					return comments.map((comment) => {
+						if (comment?.id === parentId) {
+							return {
+								...comment,
+								replies: [
+									...(comment?.replies || []),
+									newReply,
+								],
+							};
+						} else if (
+							comment?.replies &&
+							comment?.replies.length > 0
+						) {
+							return {
+								...comment,
+								replies: addReplyToTree(
+									comment?.replies,
+									parentId,
+									newReply,
+								),
+							};
+						}
+						return comment;
+					});
+				};
 
-					return {
-						...old,
-						data: {
-							...old.data,
-							data: {
-								...old.data.data,
-								data: newComments,
-							},
-						},
-					};
-				},
-			);
-			
+				const newComments = addReplyToTree(
+					old,
+					Number(comment?.id),
+					newComment,
+				);
+
+				return newComments;
+			});
+
 			queryClient.invalidateQueries({
-			queryKey: ["post-comments", post_id]
+				queryKey: ["post-comments", post_id],
 			});
 		},
 		onError: (error: AxiosError<{ message: string }>) => {
