@@ -5,7 +5,7 @@ import { RightPanel } from "@/components/right-panel";
 import { Sidebar } from "@/components/sidebar";
 import { getAuthUser } from "@/server/user";
 
-export default async function HomePage() {
+export default async function AnnouncementsPage() {
 	const authUser = await getAuthUser();
 
 	if (!authUser) {
@@ -31,7 +31,7 @@ export default async function HomePage() {
 
 			{/* Mobile Navigation */}
 			<div className="lg:hidden">
-				<MobileNav activeLink="home" user_id={authUser.id} />
+				<MobileNav activeLink="announcements" user_id={authUser.id} />
 			</div>
 		</div>
 	);

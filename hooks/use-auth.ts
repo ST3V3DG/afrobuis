@@ -1,12 +1,13 @@
 "use client";
 
-import { useContext } from "react";
-import { AuthContext } from "@/context/auth-context";
+import { useQuery } from "@tanstack/react-query";
+import { getAuthUser } from "@/server/user";
 
 export const useAuth = () => {
-	const context = useContext(AuthContext);
-	if (!context) {
-		throw new Error("useAuth must be used within an AuthProvider");
-	}
-	return context;
+  const authUserQuery = useQuery({
+    queryKey: ["auth-user"],
+    queryFn: getAuthUser,
+  });
+
+  return { user: authUserQuery.data };
 };

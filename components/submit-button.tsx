@@ -1,9 +1,9 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
+import { Loader } from "@/components/loader";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Loader } from "./loader";
 
 export function SubmitButton({
 	children,

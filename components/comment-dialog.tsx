@@ -15,6 +15,7 @@ import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { Loader } from "./loader";
 import { useAuthStore } from "@/state/user-store";
+import { useAuth } from "@/hooks/use-auth";
 
 const CommentsList = dynamic(
 	() =>
@@ -35,7 +36,7 @@ export function CommentDialog({
 	open: boolean;
 	onOpenChange: () => void;
 }) {
-  const user = useAuthStore((state) => state.user);
+  const user = useAuth();
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent

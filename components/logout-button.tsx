@@ -6,36 +6,31 @@ import { useActionState, useEffect } from "react";
 import { toast } from "sonner";
 import { SubmitButton } from "@/components/submit-button";
 import { logoutAction } from "@/server/user";
-import { useAuthStore } from "@/state/user-store";
 
 const initialState = {
 	status: "",
 	message: "",
 };
 
-export function LogoutButton() {
+export function LogoutButton({ className }: { className?: string }) {
 	const router = useRouter();
 	const [state, formAction] = useActionState(logoutAction, initialState);
-	const setUser = useAuthStore((state) => state.setUser);
-	const setToken = useAuthStore((state) => state.setToken);
 
 	useEffect(() => {
 		if (state.status === "success") {
 			toast.success("Success!", {
 				description: state.message,
 			});
-			setUser(null);
-			setToken(null);
 			router.push("/login");
 		} else if (state.status === "error" && state.message) {
 			toast.error("Logout failed", {
 				description: state.message,
 			});
 		}
-	}, [state, router, setUser, setToken]);
+	}, [state, router]);
 
 	return (
-		<form action={formAction}>
+		<form action={formAction} className={className}>
 			<SubmitButton className="bg-red-500 hover:bg-red-500/80 flex justify-start">
 				<LogOut />
 				<span>Logout</span>

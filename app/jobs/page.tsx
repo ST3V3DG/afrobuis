@@ -31,7 +31,7 @@ export default async function JobsPage() {
 
 			{/* Mobile Navigation */}
 			<div className="lg:hidden">
-				<MobileNav activeLink="home" user_id={authUser.id} />
+				<MobileNav activeLink="jobs" user_id={authUser.id} />
 			</div>
 		</div>
 	);

@@ -25,6 +25,7 @@ import {
 import type { Comment, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/state/user-store";
+import { useAuth } from "@/hooks/use-auth";
 
 export function CommentItem({
 	comment,
@@ -35,7 +36,7 @@ export function CommentItem({
 }) {
 	const [isExpanded, setIsExpanded] = useState(false);
 	const [activeReplyId, setActiveReplyId] = useState<number | null>(null);
-	const user = useAuthStore((state) => state.user);
+	const user = useAuth();
 
 	const replyInputRef = useRef<HTMLDivElement>(null);
 

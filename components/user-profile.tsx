@@ -7,7 +7,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardHeader } from "@/components/ui/card";
 import type { User } from "@/lib/types";
 import { getUserPosts } from "@/server/user";
-import { ProfileEditButton } from "./profile-edit-button";
+import { ProfileEditButton } from "@/components/profile-edit-button";
+import { LogoutButton } from "@/components/logout-button";
 
 export async function UserProfile({ user }: { user: User }) {
 	const userPosts = await getUserPosts({ user_id: user.id });
@@ -36,7 +37,8 @@ export async function UserProfile({ user }: { user: User }) {
 						<ProfileEditButton user={user} />
 					</div>
 
-					<div className="space-y-2">
+					<div className="flex items-end justify-between">
+			  <div className="space-y-2">
 						<div>
 							<h1 className="text-2xl font-bold text-foreground">
 								{user.name}
@@ -87,6 +89,8 @@ export async function UserProfile({ user }: { user: User }) {
 								</span>
 							</div>
 						</div>
+					</div>
+					<LogoutButton className="lg:hidden" />
 					</div>
 				</CardHeader>
 			</Card>

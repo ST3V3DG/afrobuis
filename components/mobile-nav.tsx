@@ -1,4 +1,4 @@
-import { Bell, ShoppingBag, Home, Mail, Search, User } from "lucide-react";
+import { ShoppingBag, User, Megaphone, Briefcase } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -7,9 +7,10 @@ type MobileNavProps = {
 	user_id: number;
 };
 
-export function MobileNav({ activeLink = "home", user_id }: MobileNavProps) {
+export function MobileNav({ activeLink = "announcements", user_id }: MobileNavProps) {
 	const navItems = [
-		{ icon: Home, label: "Home", href: "/", key: "home" },
+		{ icon: Megaphone, label: "Annonces", href: "/", key: "announcements" },
+		{ icon: Briefcase, label: "Jobs", href: "/jobs", key: "jobs" },
 		{ icon: ShoppingBag, label: "Marketplace", href: "/marketplace", key: "marketplace" },
 		// { icon: Search, label: "Explore", href: "/explore", key: "explore" },
 		// {

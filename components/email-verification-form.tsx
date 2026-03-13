@@ -57,9 +57,9 @@ export function EmailVerificationForm() {
 
 	return (
 		<form
-			onSubmit={(e) => {
-				e.preventDefault();
-				e.stopPropagation();
+			onSubmit={(event) => {
+				event.preventDefault();
+				event.stopPropagation();
 				form.handleSubmit();
 			}}
 			className="space-y-4"
@@ -111,7 +111,7 @@ export function EmailVerificationForm() {
 					variant="link"
 					className="text-sm text-muted-foreground hover:text-foreground"
 				>
-					<Link href="/login">Back to login</Link>
+					<Link href="/auth/login">Back to login</Link>
 				</Button>
 			</div>
 		</form>

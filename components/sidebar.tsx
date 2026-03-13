@@ -56,7 +56,7 @@ export function Sidebar({ user }: { user: UserType }) {
 							variant="ghost"
 							className={`w-full justify-start text-xl py-6 px-4 cursor-pointer hover:bg-primary hover:text-primary-foreground rounded-xs text-foreground ${
 								pathname === item.href &&
-								"bg-primary text-primary-foreground"
+								"bg-primary text-primary-foreground hover:bg-primary/70 dark:hover:bg-primary/70"
 							}`}
 						>
 							<item.icon className="size-5 mr-2" />
