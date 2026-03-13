@@ -32,7 +32,7 @@ export function LogoutButton({ className }: { className?: string }) {
 	return (
 		<form action={formAction} className={className}>
 			<SubmitButton className="bg-red-500 hover:bg-red-500/80 flex justify-start">
-				<LogOut />
+				<LogOut className="text-white" />
 				<span>Logout</span>
 			</SubmitButton>
 		</form>
