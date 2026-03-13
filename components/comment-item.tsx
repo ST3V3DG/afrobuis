@@ -22,10 +22,10 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/hooks/use-auth";
 import type { Comment, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/state/user-store";
-import { useAuth } from "@/hooks/use-auth";
 
 export function CommentItem({
 	comment,

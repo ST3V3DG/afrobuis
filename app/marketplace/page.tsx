@@ -11,7 +11,7 @@ export default async function MarketplacePage() {
 	if (!authUser) {
 		redirect("/auth/login");
 	}
-	
+
 	return (
 		<div className="min-h-screen bg-background">
 			<div className="flex max-w-7xl mx-auto">

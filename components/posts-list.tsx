@@ -3,7 +3,6 @@ import { PostItem } from "@/components/post-item";
 import type { Post } from "@/lib/types";
 
 export async function PostsList({ posts }: { posts: Post[] }) {
-
 	if (posts.length === 0) {
 		return (
 			<div className="text-foreground/50 flex items-center justify-center h-1/2 gap-2">

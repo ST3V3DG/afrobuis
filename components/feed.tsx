@@ -5,9 +5,13 @@ import type { Post, PostType, User } from "@/lib/types";
 import { getPosts } from "@/server/post";
 import { getAuthUser } from "@/server/user";
 
-export async function Feed({ post_type = "annonce_job" }: { post_type?: PostType }) {
-  const posts: Post[] = await getPosts(post_type);
-  const user = await getAuthUser();
+export async function Feed({
+	post_type = "annonce_job",
+}: {
+	post_type?: PostType;
+}) {
+	const posts: Post[] = await getPosts(post_type);
+	const user = await getAuthUser();
 	return (
 		<div className="flex-1 border-x overflow-hidden">
 			{/* Header */}
@@ -25,7 +29,7 @@ export async function Feed({ post_type = "annonce_job" }: { post_type?: PostType
 			</div>
 
 			{/* Posts */}
-				<PostsList posts={posts} />
+			<PostsList posts={posts} />
 		</div>
 	);
 }

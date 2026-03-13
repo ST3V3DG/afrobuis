@@ -3,8 +3,8 @@ import { ForgotPasswordForm } from "@/components/forgot-password-form";
 import { getAuthUser } from "@/server/user";
 
 export default async function ForgotPasswordPage() {
-  const authUser = await getAuthUser();
- 
+	const authUser = await getAuthUser();
+
 	if (!authUser) {
 		redirect("/auth/login");
 	}

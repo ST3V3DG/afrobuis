@@ -3,12 +3,12 @@ import {
 	// LinkIcon,
 	MapPin,
 } from "lucide-react";
+import { LogoutButton } from "@/components/logout-button";
+import { ProfileEditButton } from "@/components/profile-edit-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardHeader } from "@/components/ui/card";
 import type { User } from "@/lib/types";
 import { getUserPosts } from "@/server/user";
-import { ProfileEditButton } from "@/components/profile-edit-button";
-import { LogoutButton } from "@/components/logout-button";
 
 export async function UserProfile({ user }: { user: User }) {
 	const userPosts = await getUserPosts({ user_id: user.id });
@@ -38,37 +38,39 @@ export async function UserProfile({ user }: { user: User }) {
 					</div>
 
 					<div className="flex items-end justify-between">
-			  <div className="space-y-2">
-						<div>
-							<h1 className="text-2xl font-bold text-foreground">
-								{user.name}
-							</h1>
-							<p className="text-muted-foreground">{user.name}</p>
-						</div>
-
-						<p className="text-foreground">{user.bio}</p>
-
-						<div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-							<div className="flex items-center space-x-1">
-								<MapPin className="size-4" />
-								<span>{user.adresse}</span>
+						<div className="space-y-2">
+							<div>
+								<h1 className="text-2xl font-bold text-foreground">
+									{user.name}
+								</h1>
+								<p className="text-muted-foreground">
+									{user.name}
+								</p>
 							</div>
-							{/*<div className="flex items-center space-x-1">
+
+							<p className="text-foreground">{user.bio}</p>
+
+							<div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+								<div className="flex items-center space-x-1">
+									<MapPin className="size-4" />
+									<span>{user.adresse}</span>
+								</div>
+								{/*<div className="flex items-center space-x-1">
 								<LinkIcon className="size-4" />
 								<span className="text-primary hover:underline cursor-pointer">
 									{user.website}
 								</span>
 							</div>*/}
-							<div className="flex items-center space-x-1">
-								<Calendar className="size-4" />
-								<span>
-									Joined {user.created_at.slice(0, 10)}
-								</span>
+								<div className="flex items-center space-x-1">
+									<Calendar className="size-4" />
+									<span>
+										Joined {user.created_at.slice(0, 10)}
+									</span>
+								</div>
 							</div>
-						</div>
 
-						<div className="flex space-x-6 text-sm">
-							{/*<div>
+							<div className="flex space-x-6 text-sm">
+								{/*<div>
 								<span className="font-bold text-foreground">
 									{user.following}
 								</span>
@@ -80,17 +82,17 @@ export async function UserProfile({ user }: { user: User }) {
 								</span>
 								<span className="text-muted-foreground ml-1">Followers</span>
 							</div>*/}
-							<div>
-								<span className="font-bold text-foreground">
-									{userPosts ? userPosts.length : 0}
-								</span>
-								<span className="text-muted-foreground ml-1">
-									Posts
-								</span>
+								<div>
+									<span className="font-bold text-foreground">
+										{userPosts ? userPosts.length : 0}
+									</span>
+									<span className="text-muted-foreground ml-1">
+										Posts
+									</span>
+								</div>
 							</div>
 						</div>
-					</div>
-					<LogoutButton className="lg:hidden" />
+						<LogoutButton className="lg:hidden" />
 					</div>
 				</CardHeader>
 			</Card>

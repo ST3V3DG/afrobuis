@@ -5,8 +5,8 @@ import { ResetPasswordForm } from "@/components/reset-password-form";
 import { getAuthUser } from "@/server/user";
 
 export default async function ResetPasswordPage() {
-  const authUser = await getAuthUser();
- 
+	const authUser = await getAuthUser();
+
 	if (!authUser) {
 		redirect("/auth/login");
 	}

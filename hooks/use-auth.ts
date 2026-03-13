@@ -4,10 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 import { getAuthUser } from "@/server/user";
 
 export const useAuth = () => {
-  const authUserQuery = useQuery({
-    queryKey: ["auth-user"],
-    queryFn: getAuthUser,
-  });
+	const authUserQuery = useQuery({
+		queryKey: ["auth-user"],
+		queryFn: getAuthUser,
+	});
 
-  return { user: authUserQuery.data };
+	return { user: authUserQuery.data };
 };

@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { Suspense } from "react";
 import { Composer } from "@/components/composer";
 import {
 	Dialog,
@@ -9,13 +11,11 @@ import {
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import type { Post, User } from "@/lib/types";
-import { PostItem } from "./post-item";
-import dynamic from "next/dynamic";
-import { Suspense } from "react";
-import { Loader } from "./loader";
-import { useAuthStore } from "@/state/user-store";
 import { useAuth } from "@/hooks/use-auth";
+import type { Post, User } from "@/lib/types";
+import { useAuthStore } from "@/state/user-store";
+import { Loader } from "./loader";
+import { PostItem } from "./post-item";
 
 const CommentsList = dynamic(
 	() =>
@@ -36,7 +36,7 @@ export function CommentDialog({
 	open: boolean;
 	onOpenChange: () => void;
 }) {
-  const user = useAuth();
+	const user = useAuth();
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent
