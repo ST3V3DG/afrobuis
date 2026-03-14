@@ -25,7 +25,7 @@ export function CommentsList({ post_id }: { post_id: number }) {
 			</div>
 		);
 	}
-	
+
 	if (commentsQuery.data?.length === 0) {
 		return (
 			<div className="text-foreground/50 flex items-center justify-center h-1/2 gap-2">
