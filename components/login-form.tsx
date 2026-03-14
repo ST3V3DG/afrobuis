@@ -9,7 +9,6 @@ import { SubmitButton } from "@/components/submit-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginAction } from "@/server/user";
-import { useAuthStore } from "@/state/user-store";
 
 const initialState = {
 	status: "",
@@ -24,16 +23,12 @@ export function LoginForm() {
 		initialState as any,
 	);
 	const [showPassword, setShowPassword] = useState(false);
-	const setUser = useAuthStore((state) => state.setUser);
-	const setToken = useAuthStore((state) => state.setToken);
 
 	useEffect(() => {
 		if (state.status === "success") {
 			toast.success("Success!", {
 				description: state.message,
 			});
-			setUser(state.data.user);
-			setToken(state.data.access_token);
 			router.push("/");
 		} else if (state.status === "error" && state.message && !state.errors) {
 			// Only show toast if it's not a validation error
@@ -41,7 +36,7 @@ export function LoginForm() {
 				description: state.message,
 			});
 		}
-	}, [state, router, setUser, setToken]);
+	}, [state, router]);
 
 	return (
 		<form action={formAction} className="space-y-4">

@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { Composer } from "@/components/composer";
+import { Loader } from "@/components/loader";
+import { PostItem } from "@/components/post-item";
 import {
 	Dialog,
 	DialogContent,
@@ -13,9 +15,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { useAuth } from "@/hooks/use-auth";
 import type { Post, User } from "@/lib/types";
-import { useAuthStore } from "@/state/user-store";
-import { Loader } from "./loader";
-import { PostItem } from "./post-item";
 
 const CommentsList = dynamic(
 	() =>
@@ -36,7 +35,7 @@ export function CommentDialog({
 	open: boolean;
 	onOpenChange: () => void;
 }) {
-	const user = useAuth();
+	const auth = useAuth();
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent
@@ -61,7 +60,7 @@ export function CommentDialog({
 							placeholder="Post your reply"
 							isReply={true}
 							post_id={post.id}
-							user={user as User}
+							user={auth.user as User}
 						/>
 					</div>
 
@@ -71,7 +70,7 @@ export function CommentDialog({
 					<ScrollArea className="flex-1">
 						<div className="divide-y divide-border py-2">
 							<Suspense fallback={<Loader size="md" />}>
-								<CommentsList post_id={post?.id} />
+								<CommentsList post_id={post.id} />
 							</Suspense>
 						</div>
 					</ScrollArea>

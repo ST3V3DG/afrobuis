@@ -40,7 +40,7 @@ export function Composer({
 	post_type?: PostType;
 	post_id?: number;
 	comment?: Comment;
-	user: User;
+	user: User | null;
 }) {
 	const [content, setContent] = useState<string>("");
 	const [location, setLocation] = useState<string>("");
@@ -164,7 +164,7 @@ export function Composer({
 		switch (action) {
 			case "add_post":
 				addPostMutation.mutate({
-					user_id: user.id,
+					user_id: user?.id,
 					content,
 					location,
 					post_type,
@@ -186,7 +186,7 @@ export function Composer({
 				break;
 			default:
 				addPostMutation.mutate({
-					user_id: user.id,
+					user_id: user?.id,
 					content,
 					location,
 					images: images,
@@ -250,11 +250,11 @@ export function Composer({
 						aria-hidden="true"
 					>
 						<AvatarImage
-							src={user.profile_photo_path}
-							alt={user.name}
+							src={user?.profile_photo_path}
+							alt={user?.name}
 						/>
 						<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase">
-							{user.name
+							{user?.name
 								?.split(" ")
 								.map((chunk) => chunk[0])
 								.join("")}

@@ -21,7 +21,16 @@ export function CommentsList({ post_id }: { post_id: number }) {
 		return (
 			<div className="text-foreground/50 flex items-center justify-center h-1/2 gap-2">
 				<AlertTriangle />
-				<p>No posts available.</p>
+				<p>Unable to load comments.</p>
+			</div>
+		);
+	}
+	
+	if (commentsQuery.data?.length === 0) {
+		return (
+			<div className="text-foreground/50 flex items-center justify-center h-1/2 gap-2">
+				<AlertTriangle />
+				<p>No comments available.</p>
 			</div>
 		);
 	}

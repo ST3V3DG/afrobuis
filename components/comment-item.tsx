@@ -6,14 +6,11 @@ import {
 	CircleSlashed,
 	CornerDownRight,
 	Link,
-	// Heart,
 	MessageCircle,
 	MoreHorizontal,
-	// Share2,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Composer } from "@/components/composer";
-// import Li{keButton from "@/components/like-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,7 +22,6 @@ import {
 import { useAuth } from "@/hooks/use-auth";
 import type { Comment, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { useAuthStore } from "@/state/user-store";
 
 export function CommentItem({
 	comment,
@@ -36,7 +32,7 @@ export function CommentItem({
 }) {
 	const [isExpanded, setIsExpanded] = useState(false);
 	const [activeReplyId, setActiveReplyId] = useState<number | null>(null);
-	const user = useAuth();
+	const auth = useAuth();
 
 	const replyInputRef = useRef<HTMLDivElement>(null);
 
@@ -92,9 +88,9 @@ export function CommentItem({
 							<span className="text-sm font-semibold text-foreground">
 								{comment.user.name}
 							</span>
-							<span className="text-xs text-muted-foreground">
+							{/*<span className="text-xs text-muted-foreground">
 								@{comment.user.username}
-							</span>
+							</span>*/}
 							<time
 								className="text-xs text-muted-foreground"
 								dateTime={comment.created_at}
@@ -209,7 +205,7 @@ export function CommentItem({
 									isReply={true}
 									post_id={comment.post_id}
 									comment={comment}
-									user={user as User}
+									user={auth.user as User}
 								/>
 							</motion.div>
 						)}
