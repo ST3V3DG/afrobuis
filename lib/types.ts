@@ -121,6 +121,8 @@ export type AddPostType = {
 	location?: string;
 	images?: FileList;
 	tags?: number[];
+	unit_price?: number;
+	currency?: string;
 };
 
 export type AddCommentType = {
