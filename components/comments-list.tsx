@@ -1,11 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { CommentItem } from "@/components/comment-item";
-import { getPostComments } from "@/server/comment";
-import type { Comment } from "@/lib/types";
-import { Loader } from "./loader";
 import { AlertTriangle } from "lucide-react";
+import { CommentItem } from "@/components/comment-item";
+import type { Comment } from "@/lib/types";
+import { getPostComments } from "@/server/comment";
+import { Loader } from "./loader";
 
 export function CommentsList({ post_id }: { post_id: number }) {
 	const commentsQuery = useQuery({

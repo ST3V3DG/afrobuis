@@ -1,11 +1,8 @@
 import { AlertTriangle } from "lucide-react";
 import { PostItem } from "@/components/post-item";
-import type { Post, PostType } from "@/lib/types";
-import { getPosts } from "@/server/post";
+import type { Post } from "@/lib/types";
 
-export async function PostsList({ post_type = "annonce_job" }: { post_type?: PostType }) {
-	const posts: Post[] = await getPosts(post_type);
-
+export async function PostsList({ posts }: { posts: Post[] }) {
 	if (posts.length === 0) {
 		return (
 			<div className="text-foreground/50 flex items-center justify-center h-1/2 gap-2">

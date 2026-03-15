@@ -1,30 +1,37 @@
-import { Suspense } from "react";
 import { Composer } from "@/components/composer";
 import { Header } from "@/components/header";
-import { Loader } from "@/components/loader";
 import { PostsList } from "@/components/posts-list";
-import type { PostType } from "@/lib/types";
+import type { Post, PostType, User } from "@/lib/types";
+import { getPosts } from "@/server/post";
+import { getAuthUser } from "@/server/user";
 
-export function Feed({ post_type = "annonce_job" }: { post_type?: PostType }) {
+export async function Feed({
+	post_type = "annonce_globale",
+	title = "Announcements",
+}: {
+	post_type?: PostType;
+	title?: string;
+}) {
+	const posts: Post[] = await getPosts(post_type);
+	const user = await getAuthUser();
 	return (
-		<div className="flex-1 border-x overflow-hidden">
+		<div className="flex-1 border-x overflow-x-hidden">
 			{/* Header */}
-			<Header title="Home" />
+			<Header title={title} />
 
 			{/* Post Composer */}
 			<div className="border-b bg-card">
 				<Composer
 					className="[&_textarea]:min-h-[120px]"
 					action="add_post"
-					placeholder="What's happening?"
+					placeholder="Want to post something?"
 					post_type={post_type}
+					user={user as User}
 				/>
 			</div>
 
 			{/* Posts */}
-			<Suspense fallback={<Loader size="md" />}>
-				<PostsList post_type={post_type} />
-			</Suspense>
+			<PostsList posts={posts} />
 		</div>
 	);
 }

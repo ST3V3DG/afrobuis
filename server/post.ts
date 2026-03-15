@@ -40,6 +40,12 @@ export async function getPosts(
 }
 
 export async function addPost(data: AddPostType) {
+	const authUser = await getAuthUser();
+
+	if (!authUser) {
+		throw new Error("Authentication required: No user found");
+	}
+
 	try {
 		const cookieStore = await cookies();
 		const token = cookieStore.get("token")?.value;
@@ -50,7 +56,7 @@ export async function addPost(data: AddPostType) {
 
 		const formData = new FormData();
 		formData.append("user_id", String(data.user_id));
-		formData.append("title", data.title);
+		formData.append("title", data.title || "Post");
 		formData.append("content", data.content);
 		formData.append("location", String(data.location));
 		formData.append("post_type", String(data.post_type));
@@ -69,8 +75,6 @@ export async function addPost(data: AddPostType) {
 						imagesData.append("images[]", data.images[i]);
 					}
 
-					console.log("ImagesData: ", imagesData);
-
 					await apiClient.post(
 						`/api/v1/posts/${response.data.data.data.id}/images`,
 						imagesData,
@@ -83,6 +87,7 @@ export async function addPost(data: AddPostType) {
 				}
 
 				revalidatePath("/");
+				revalidatePath("/jobs");
 				revalidatePath("/marketplace");
 
 				return response;
@@ -91,6 +96,34 @@ export async function addPost(data: AddPostType) {
 		return response.data;
 	} catch (error: any) {
 		console.log(error.response.data.message);
+		throw new Error(error.response.data.message);
+	}
+}
+
+export async function getPost(post_id: number) {
+	const authUser = await getAuthUser();
+
+	if (!authUser) {
+		throw new Error("Authentication required: No user found");
+	}
+
+	try {
+		const cookieStore = await cookies();
+		const token = cookieStore.get("token")?.value;
+
+		if (!token) {
+			throw new Error("Authentication token not found");
+		}
+
+		const response = await apiClient.get(`/api/v1/annonces/${post_id}`, {
+			headers: {
+				Authorization: `Bearer ${token}`,
+			},
+		});
+
+		return response.data.data.data as Post;
+	} catch (error: any) {
+		console.error(error.response.data.message);
 		throw new Error(error.response.data.message);
 	}
 }

@@ -62,7 +62,7 @@ export function PostItem({
 								alt={`post ${post.id} image`}
 								width={200}
 								height={200}
-								className="w-full object-cover"
+								className="size-full object-cover"
 							/>
 						</div>
 					)}

@@ -10,7 +10,7 @@ export function Header({
 	title: string;
 }) {
 	return (
-		<div className="sticky w-full flex flex-wrap justify-between items-center z-10 top-0 bg-background/80 backdrop-blur-md border-b p-4 gap-4">
+		<div className="sticky w-full flex flex-nowrap justify-between items-center z-10 top-0 bg-background/80 backdrop-blur-md border-b p-4 gap-4">
 			<h1 className="text-xl font-bold text-foreground hidden lg:block">
 				{title}
 			</h1>

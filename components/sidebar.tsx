@@ -1,9 +1,10 @@
 "use client";
 
 import {
+	Briefcase,
 	// Bell,
 	// Bookmark,
-	Home,
+	Megaphone,
 	// Mail,
 	MoreHorizontal,
 	// Search,
@@ -32,8 +33,9 @@ export function Sidebar({ user }: { user: UserType }) {
 	const pathname = usePathname();
 
 	const menuItems = [
-		{ icon: Home, label: "Home", href: "/" },
+		{ icon: Megaphone, label: "Announcements", href: "/" },
 		{ icon: ShoppingBag, label: "Marketplace", href: "/marketplace" },
+		{ icon: Briefcase, label: "Jobs", href: "/jobs" },
 		// { icon: Search, label: "Explore", href: "/explore" },
 		// { icon: Bell, label: "Notifications", href: "/notifications" },
 		// { icon: Mail, label: "Messages", href: "/messages" },
@@ -110,7 +112,10 @@ export function Sidebar({ user }: { user: UserType }) {
 						</DropdownMenuTrigger>
 						<DropdownMenuContent className="rounded-xs *:rounded-xs *:cursor-pointer space-y-1 flex flex-col">
 							<DropdownMenuLabel asChild>
-								<Link href={`/users/${user?.id}`} className="w-full mb-0">
+								<Link
+									href={`/users/${user?.id}`}
+									className="w-full mb-0"
+								>
 									My Profile
 								</Link>
 							</DropdownMenuLabel>

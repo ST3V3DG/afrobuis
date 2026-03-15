@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { Suspense } from "react";
 import { Composer } from "@/components/composer";
 import {
 	Dialog,
@@ -10,10 +12,8 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import type { Post } from "@/lib/types";
-import { PostItem } from "./post-item";
-import dynamic from "next/dynamic";
-import { Suspense } from "react";
 import { Loader } from "./loader";
+import { PostItem } from "./post-item";
 
 const CommentsList = dynamic(
 	() =>

@@ -9,8 +9,8 @@ import { toast } from "sonner";
 import { InputOTPOutlined } from "@/components/input-otp-outline";
 import { Loader } from "@/components/loader";
 import { Button } from "@/components/ui/button";
-import { getCookie } from "@/lib/utils";
 import type { EmailVerificationFormData } from "@/lib/types";
+import { getCookie } from "@/lib/utils";
 import { verifyEmail } from "@/server/user";
 
 export function EmailVerificationForm() {

@@ -31,7 +31,7 @@ export default async function HomePage() {
 
 			{/* Mobile Navigation */}
 			<div className="lg:hidden">
-				<MobileNav activeLink="home" user_id={authUser.id} />
+				<MobileNav activeLink="announcements" user_id={authUser.id} />
 			</div>
 		</div>
 	);

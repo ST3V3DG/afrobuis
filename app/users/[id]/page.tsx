@@ -21,7 +21,7 @@ export default async function ProfilePage({
 
 	const { id } = await params;
 
-	const user = await getUser({ user_id: Number(id) });
+	const user = await getUser(Number(id));
 
 	if (!user) {
 		redirect("/404");

@@ -20,7 +20,7 @@ export function SubmitButton({
 			)}
 			disabled={pending}
 		>
-			{ pending ? <Loader size="sm" /> : children}
+			{pending ? <Loader size="sm" /> : children}
 		</Button>
 	);
 }
