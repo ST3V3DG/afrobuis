@@ -117,7 +117,7 @@ export async function createMarketplacePostAction(
 	const unit_price = formData.get("unit_price") as string;
 	const currency = formData.get("currency") as string;
 	const images = formData.getAll("images") as unknown as FileList;
-	
+
 	console.log(title, content, location, unit_price, currency, images);
 
 	if (!title?.trim()) {

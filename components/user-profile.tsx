@@ -135,7 +135,7 @@ export function UserProfileSkeleton() {
 						</div>
 
 						<div className="flex space-x-6 text-sm">
-						<Skeleton className="h-4 w-20 mt-2 rounded-xs" />
+							<Skeleton className="h-4 w-20 mt-2 rounded-xs" />
 						</div>
 					</div>
 				</CardHeader>

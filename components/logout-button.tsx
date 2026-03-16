@@ -13,13 +13,7 @@ const initialState = {
 	message: "",
 };
 
-export function LogoutButton(
-  {
-    className,
-  }: {
-    className?: string;
-  }
-) {
+export function LogoutButton({ className }: { className?: string }) {
 	const router = useRouter();
 	const [state, formAction] = useActionState(logoutAction, initialState);
 	const setUser = useAuthStore((state) => state.setUser);

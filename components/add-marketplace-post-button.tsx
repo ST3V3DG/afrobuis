@@ -18,7 +18,7 @@ export function AddMarketplacePostButton({
 	if (pathname !== "/marketplace") {
 		return null;
 	}
-	
+
 	return (
 		<DrawerDialog
 			isOpen={isOpen}

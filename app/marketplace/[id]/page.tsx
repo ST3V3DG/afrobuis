@@ -5,28 +5,28 @@ import { getPost } from "@/server/post";
 import { getAuthUser } from "@/server/user";
 
 export default async function MarketplacePostDetailsPage({
-  params,
+	params,
 }: {
-  params: Promise<{ id: string }>;
+	params: Promise<{ id: string }>;
 }) {
-  const authUser = await getAuthUser();
+	const authUser = await getAuthUser();
 
-  if (!authUser) {
-    notFound();
-  }
+	if (!authUser) {
+		notFound();
+	}
 
-  const { id } = await params;
+	const { id } = await params;
 
-  const post = await getPost(Number(id));
+	const post = await getPost(Number(id));
 
-  if (!post) {
-    notFound();
-  }
+	if (!post) {
+		notFound();
+	}
 
-  return (
-    <MainStructure activeLink="marketplace" user={authUser}>
-      {/* Marketplace Feed */}
-      <PostDetails post={post} />
-    </MainStructure>
-  );
+	return (
+		<MainStructure activeLink="marketplace" user={authUser}>
+			{/* Marketplace Feed */}
+			<PostDetails post={post} />
+		</MainStructure>
+	);
 }

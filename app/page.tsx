@@ -4,15 +4,15 @@ import { MainStructure } from "@/components/main-structure";
 import { getAuthUser } from "@/server/user";
 
 export default async function HomePage() {
-  const authUser = await getAuthUser();
+	const authUser = await getAuthUser();
 
-  if (!authUser) {
-    notFound();
-  }
+	if (!authUser) {
+		notFound();
+	}
 
-  return (
-    <MainStructure activeLink="announcements" user={authUser}>
-      <Feed />
-    </MainStructure>
-  );
+	return (
+		<MainStructure activeLink="announcements" user={authUser}>
+			<Feed />
+		</MainStructure>
+	);
 }

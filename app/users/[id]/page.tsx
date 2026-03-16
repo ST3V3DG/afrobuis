@@ -8,42 +8,42 @@ import { UserProfile, UserProfileSkeleton } from "@/components/user-profile";
 import { getAuthUser, getUser } from "@/server/user";
 
 export default async function ProfilePage({
-  params,
+	params,
 }: {
-  params: Promise<{ id: string }>;
+	params: Promise<{ id: string }>;
 }) {
-  const authUser = await getAuthUser();
+	const authUser = await getAuthUser();
 
-  if (!authUser) {
-    notFound();
-  }
+	if (!authUser) {
+		notFound();
+	}
 
-  const { id } = await params;
+	const { id } = await params;
 
-  const user = await getUser(Number(id));
+	const user = await getUser(Number(id));
 
-  if (!user) {
-    notFound();
-  }
+	if (!user) {
+		notFound();
+	}
 
-  return (
-    <MainStructure activeLink="profile" user={authUser}>
-      <div className="col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-hidden row-start-1">
-        {/* Header */}
-        <Header title="Profile" />
+	return (
+		<MainStructure activeLink="profile" user={authUser}>
+			<div className="col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-hidden row-start-1">
+				{/* Header */}
+				<Header title="Profile" />
 
-        {/* Profile */}
-        <div className="p-4">
-          <Suspense fallback={<UserProfileSkeleton />}>
-            <UserProfile user={user} />
-          </Suspense>
-        </div>
+				{/* Profile */}
+				<div className="p-4">
+					<Suspense fallback={<UserProfileSkeleton />}>
+						<UserProfile user={user} />
+					</Suspense>
+				</div>
 
-        {/* Posts */}
-        <Suspense fallback={<Loader size="md" />}>
-          <UserPostsList user={user} />
-        </Suspense>
-      </div>
-    </MainStructure>
-  );
+				{/* Posts */}
+				<Suspense fallback={<Loader size="md" />}>
+					<UserPostsList user={user} />
+				</Suspense>
+			</div>
+		</MainStructure>
+	);
 }
