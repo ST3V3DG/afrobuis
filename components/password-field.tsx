@@ -37,7 +37,7 @@ export function PasswordField({
 						</Label>
 						{showForgotPasswordLink && (
 							<Link
-								href="/forgot-password"
+								href="/auth/forgot-password"
 								className="text-sm text-primary hover:text-primary/80 hover:underline"
 							>
 								Forgot password?

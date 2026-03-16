@@ -99,7 +99,7 @@ export function ResetPasswordForm() {
 						asChild
 						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
 					>
-						<Link href="/forgot-password">
+						<Link href="/auth/forgot-password">
 							Request new reset link
 						</Link>
 					</Button>
