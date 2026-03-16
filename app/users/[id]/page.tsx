@@ -2,12 +2,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Header } from "@/components/header";
 import { Loader } from "@/components/loader";
-import { MobileNav } from "@/components/mobile-nav";
-import { Sidebar } from "@/components/sidebar";
+import { MainStructure } from "@/components/main-structure";
 import { UserPostsList } from "@/components/user-posts-list";
 import { UserProfile, UserProfileSkeleton } from "@/components/user-profile";
 import { getAuthUser, getUser } from "@/server/user";
-import { MainStructure } from "@/components/main-structure";
 
 export default async function ProfilePage({
   params,

@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { MainStructure } from "@/components/main-structure";
 import { MarketplaceFeed } from "@/components/marketplace-feed";
-import { MobileNav } from "@/components/mobile-nav";
 import { getPosts } from "@/server/post";
 import { getAuthUser } from "@/server/user";
 
