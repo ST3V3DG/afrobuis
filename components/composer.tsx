@@ -213,7 +213,7 @@ export function Composer({
 		reader.onload = (event) => {
 			const imagePreview = document.createElement("img");
 			imagePreview.src = String(event.target?.result);
-			imagePreview.className = "w-full object-cover";
+			imagePreview.className = "size-full object-cover";
 			while (imagePreviewerRef.current?.firstChild) {
 				imagePreviewerRef.current?.removeChild(
 					imagePreviewerRef.current?.firstChild,

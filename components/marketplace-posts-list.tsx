@@ -5,7 +5,7 @@ import type { Post } from "@/lib/types";
 export async function MarketplacePostsList({ posts }: { posts: Post[] }) {
 	if (posts.length === 0) {
 		return (
-			<div className="text-foreground/50 flex items-center justify-center h-1/2 gap-2">
+			<div className="text-foreground/50 flex items-center justify-evenly h-1/2 gap-2">
 				<AlertTriangle />
 				<p>No posts available.</p>
 			</div>
@@ -13,7 +13,7 @@ export async function MarketplacePostsList({ posts }: { posts: Post[] }) {
 	}
 
 	return (
-		<div className="grid grid-cols-2 justify-evenly py-4">
+		<div className="grid grid-cols-2 justify-evenly py-4 px-2 gap-2">
 			{posts.map((post, index) => (
 				<div
 					key={post.id}

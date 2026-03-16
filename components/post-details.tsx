@@ -4,7 +4,7 @@ import type { Post } from "@/lib/types";
 
 export function PostDetails({ post }: { post: Post }) {
 	return (
-		<div className="flex-1 border-x overflow-x-hidden">
+		<div className="col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-hidden row-start-1">
 			{/* Header */}
 			<Header title={post.title ?? "Post details"} />
 

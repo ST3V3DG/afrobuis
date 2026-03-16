@@ -13,7 +13,13 @@ const initialState = {
 	message: "",
 };
 
-export function LogoutButton() {
+export function LogoutButton(
+  {
+    className,
+  }: {
+    className?: string;
+  }
+) {
 	const router = useRouter();
 	const [state, formAction] = useActionState(logoutAction, initialState);
 	const setUser = useAuthStore((state) => state.setUser);
@@ -35,7 +41,7 @@ export function LogoutButton() {
 	}, [state, router, setUser, setToken]);
 
 	return (
-		<form action={formAction}>
+		<form action={formAction} className={className}>
 			<SubmitButton className="bg-red-500 hover:bg-red-500/80 flex justify-start">
 				<LogOut />
 				<span>Logout</span>

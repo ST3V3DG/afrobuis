@@ -1,71 +1,51 @@
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Header } from "@/components/header";
 import { Loader } from "@/components/loader";
 import { MobileNav } from "@/components/mobile-nav";
 import { Sidebar } from "@/components/sidebar";
 import { UserPostsList } from "@/components/user-posts-list";
-import { UserProfile } from "@/components/user-profile";
+import { UserProfile, UserProfileSkeleton } from "@/components/user-profile";
 import { getAuthUser, getUser } from "@/server/user";
+import { MainStructure } from "@/components/main-structure";
 
 export default async function ProfilePage({
-	params,
+  params,
 }: {
-	params: Promise<{ id: string }>;
+  params: Promise<{ id: string }>;
 }) {
-	const authUser = await getAuthUser();
+  const authUser = await getAuthUser();
 
-	if (!authUser) {
-		redirect("/auth/login");
-	}
+  if (!authUser) {
+    notFound();
+  }
 
-	const { id } = await params;
+  const { id } = await params;
 
-	const user = await getUser(Number(id));
+  const user = await getUser(Number(id));
 
-	if (!user) {
-		redirect("/404");
-	}
+  if (!user) {
+    notFound();
+  }
 
-	return (
-		<div className="min-h-screen bg-background">
-			<div className="flex max-w-7xl mx-auto">
-				{/* Sidebar - Hidden on mobile */}
-				<div className="hidden lg:block w-64 shrink-0 h-screen sticky top-0">
-					<Sidebar user={authUser} />
-				</div>
+  return (
+    <MainStructure activeLink="profile" user={authUser}>
+      <div className="col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-hidden row-start-1">
+        {/* Header */}
+        <Header title="Profile" />
 
-				{/* Main Content */}
-				<div className="flex-1 border-x overflow-hidden">
-					{/* Header */}
-					<Header title="Profile" />
+        {/* Profile */}
+        <div className="p-4">
+          <Suspense fallback={<UserProfileSkeleton />}>
+            <UserProfile user={user} />
+          </Suspense>
+        </div>
 
-					{/* Profile */}
-					<div className="p-4">
-						<Suspense fallback={<Loader size="md" />}>
-							<UserProfile user={user} />
-						</Suspense>
-					</div>
-
-					{/* Posts */}
-
-					<Suspense fallback={<Loader size="md" />}>
-						<UserPostsList user={user} />
-					</Suspense>
-				</div>
-
-				{/* Right Panel - Hidden on mobile and tablet */}
-				<div className="hidden xl:block w-80 p-4 h-screen sticky top-0 overflow-y-scroll">
-					<div className="space-y-4">
-						{/* Additional profile info or suggestions could go here */}
-					</div>
-				</div>
-			</div>
-
-			{/* Mobile Navigation */}
-			<div className="lg:hidden">
-				<MobileNav activeLink="profile" user_id={authUser.id} />
-			</div>
-		</div>
-	);
+        {/* Posts */}
+        <Suspense fallback={<Loader size="md" />}>
+          <UserPostsList user={user} />
+        </Suspense>
+      </div>
+    </MainStructure>
+  );
 }

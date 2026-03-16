@@ -40,11 +40,11 @@ export function UsersForm({ data, operation }: UserFormProps) {
 	}, [state, router, operation]);
 
 	return (
-		<form action={formAction} className="space-y-4">
+		<form action={formAction} className="space-y-4 px-6 lg:px-0">
 			{operation === "update" && data?.id && (
 				<input type="hidden" name="id" value={data.id} />
 			)}
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-xs ">
 				<Label htmlFor="name">Name:</Label>
 				<Input
 					id="name"
@@ -59,7 +59,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-xs ">
 				<Label htmlFor="email">Email:</Label>
 				<Input
 					id="email"
@@ -75,7 +75,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-xs ">
 				<Label htmlFor="phone">Phone:</Label>
 				<Input
 					id="phone"
@@ -89,7 +89,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-xs ">
 				<Label htmlFor="adresse">Address:</Label>
 				<Input
 					id="adresse"
@@ -103,7 +103,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-xs ">
 				<Label htmlFor="bio">Bio:</Label>
 				<Textarea
 					id="bio"
@@ -119,7 +119,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 			</div>
 
 			{/* Password Field */}
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-xs ">
 				<Label htmlFor="password">Password:</Label>
 				<div className="relative w-full">
 					<Input
@@ -181,7 +181,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 				)}
 			</div>
 
-			<SubmitButton>
+			<SubmitButton className="mb-4">
 				{operation === "create" ? "Create Account" : "Update Account"}
 			</SubmitButton>
 		</form>

@@ -61,6 +61,13 @@ export async function addPost(data: AddPostType) {
 		formData.append("location", String(data.location));
 		formData.append("post_type", String(data.post_type));
 
+		if (data.unit_price) {
+			formData.append("unit_price", String(data.unit_price));
+		}
+		if (data.currency) {
+			formData.append("currency", data.currency);
+		}
+
 		const response = await apiClient
 			.post("/api/v1/annonces", formData, {
 				headers: {
@@ -97,6 +104,61 @@ export async function addPost(data: AddPostType) {
 	} catch (error: any) {
 		console.log(error.response.data.message);
 		throw new Error(error.response.data.message);
+	}
+}
+
+export async function createMarketplacePostAction(
+	_prevState: any,
+	formData: FormData,
+): Promise<{ status: string; message: string; errors?: any }> {
+	const title = formData.get("title") as string;
+	const content = formData.get("content") as string;
+	const location = formData.get("location") as string;
+	const unit_price = formData.get("unit_price") as string;
+	const currency = formData.get("currency") as string;
+	const images = formData.getAll("images") as unknown as FileList;
+	
+	console.log(title, content, location, unit_price, currency, images);
+
+	if (!title?.trim()) {
+		return {
+			status: "error",
+			message: "Title is required",
+			errors: { title: ["Title is required"] },
+		};
+	}
+
+	if (!content?.trim()) {
+		return {
+			status: "error",
+			message: "Content is required",
+			errors: { content: ["Content is required"] },
+		};
+	}
+
+	const authUser = await getAuthUser();
+	if (!authUser) {
+		return { status: "error", message: "Authentication required" };
+	}
+
+	try {
+		await addPost({
+			user_id: authUser.id,
+			title: title.trim(),
+			content: content.trim(),
+			location: location?.trim() || "",
+			post_type: "annonce_marketplace",
+			unit_price: unit_price ? parseFloat(unit_price) : undefined,
+			currency: currency || "XOF",
+			images: images?.length > 0 ? images : undefined,
+		});
+		return { status: "success", message: "Post created successfully!" };
+	} catch (error: any) {
+		return {
+			status: "error",
+			message:
+				error.message || "Failed to create post. Please try again.",
+		};
 	}
 }
 
