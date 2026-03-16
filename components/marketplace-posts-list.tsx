@@ -5,7 +5,7 @@ import type { Post } from "@/lib/types";
 export async function MarketplacePostsList({ posts }: { posts: Post[] }) {
 	if (posts.length === 0) {
 		return (
-			<div className="text-foreground/50 flex items-center justify-evenly h-1/2 gap-2">
+			<div className="text-foreground/50 flex items-center justify-center h-[calc(100%-5rem)] gap-2">
 				<AlertTriangle />
 				<p>No posts available.</p>
 			</div>

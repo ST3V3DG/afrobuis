@@ -26,7 +26,7 @@ export function PostDetails({ post }: { post: Post }) {
 							/>
 						</div>
 					}
-					<p className="text-end text-lg font-bold px-4">
+					<p className="text-lg font-bold px-4">
 						{`${post.unit_price ?? 0} ${post.currency ?? "XAF"}`}
 					</p>
 					<p className="px-4">{post.content}</p>
