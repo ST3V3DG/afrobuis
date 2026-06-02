@@ -16,15 +16,15 @@ export function MarketplacePostsList({
 }) {
 	if (isPending) {
 		return (
-			<div className="flex items-center justify-center h-[calc(100%-5rem)]">
-				<Loader size="md" />
+			<div className="flex place-content-center h-[calc(100%-4rem)]">
+				<Loader />
 			</div>
 		);
 	}
 
 	if (error) {
 		return (
-			<div className="text-foreground/50 flex items-center justify-center h-[calc(100%-5rem)] gap-2">
+			<div className="text-foreground/50 flex place-content-center h-[calc(100%-4rem)] gap-2">
 				<AlertTriangle />
 				<p>Failed to load posts.</p>
 			</div>
@@ -33,7 +33,7 @@ export function MarketplacePostsList({
 
 	if (!posts || posts.length === 0) {
 		return (
-			<div className="text-foreground/50 flex items-center justify-center h-[calc(100%-5rem)] gap-2">
+			<div className="text-foreground/50 flex place-content-center h-[calc(100%-4rem)] gap-2">
 				<AlertTriangle />
 				<p>No posts available.</p>
 			</div>

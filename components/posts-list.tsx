@@ -14,17 +14,17 @@ export function PostsList({
 	isFetching: boolean;
 	error: Error | null;
 }) {
-	if (isPending) {
+  if (isPending) {
 		return (
-			<div className="flex items-center justify-center h-1/2">
-				<Loader size="md" />
+			<div className="flex place-content-center h-[calc(100%-4rem)]">
+				<Loader />
 			</div>
 		);
 	}
-
+ 
 	if (error) {
 		return (
-			<div className="text-foreground/50 flex items-center justify-center h-1/2 gap-2">
+			<div className="text-foreground/50 flex place-content-center h-[calc(100%-4rem)] gap-2">
 				<AlertTriangle />
 				<p>Failed to load posts.</p>
 			</div>
@@ -42,22 +42,23 @@ export function PostsList({
 
 	return (
 		<div className="relative">
-			{isFetching && (
-				<div className="absolute top-2 right-2 z-10">
-					<Loader size="sm" />
-				</div>
-			)}
-			<div className="divide-y divide-border">
-				{posts.map((post, index) => (
-					<div
-						key={post.id}
-						className="animate-in slide-in-from-top-2 duration-300"
-						style={{ animationDelay: `${index * 100}ms` }}
-					>
-						<PostItem post={post} />
-					</div>
-				))}
-			</div>
-		</div>
+      {isFetching ? (
+        <div className="h-[calc(100vh-4rem)] flex place-content-center">
+          <Loader />
+        </div>
+      ) :
+        <div className="divide-y divide-border">
+          {posts.map((post, index) => (
+            <div
+              key={post.id}
+              className="animate-in slide-in-from-top-2 duration-300"
+              style={{ animationDelay: `${index * 100}ms` }}
+            >
+              <PostItem post={post} />
+            </div>
+          ))}
+        </div>
+      }
+    </div>
 	);
 }
