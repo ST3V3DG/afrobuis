@@ -1,16 +1,11 @@
-import { TrendingUp, Users } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-const trendingTopics = [
+const _trendingTopics = [
 	{ tag: "#AfroBuiss", posts: "12.5K posts" },
 	{ tag: "#TechAfrica", posts: "8.2K posts" },
 	{ tag: "#Innovation", posts: "15.7K posts" },
 	{ tag: "#Startup", posts: "9.1K posts" },
 ];
 
-const suggestedUsers = [
+const _suggestedUsers = [
 	{ id: 1, name: "Sarah Johnson", username: "@sarahj", followers: "2.1K" },
 	{ id: 2, name: "Michael Chen", username: "@mchen", followers: "1.8K" },
 	{ id: 3, name: "Amara Okafor", username: "@amarao", followers: "3.2K" },

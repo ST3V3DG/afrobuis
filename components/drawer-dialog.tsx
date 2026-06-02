@@ -57,7 +57,7 @@ export function DrawerDialog({
 						{buttonText}
 					</Button>
 				</DialogTrigger>
-				<DialogContent className="sm:max-w-[425px] bg-background rounded-xs">
+				<DialogContent className="sm:max-w-105 bg-background rounded-xs">
 					<DialogHeader>
 						<DialogTitle>{title}</DialogTitle>
 						{description && (
@@ -80,7 +80,7 @@ export function DrawerDialog({
 					{buttonText}
 				</Button>
 			</DrawerTrigger>
-			<DrawerContent className="bg-background rounded-xs">
+			<DrawerContent className="bg-background rounded-xs mx-auto px-6">
 				<DrawerHeader className="text-left">
 					<DrawerTitle>{title}</DrawerTitle>
 					{description && (
@@ -88,7 +88,7 @@ export function DrawerDialog({
 					)}
 				</DrawerHeader>
 				{children}
-				<DrawerFooter className="pt-0 px-6">
+				<DrawerFooter className="pt-4 px-1">
 					<DrawerClose asChild>
 						<Button className="rounded-xs" variant="secondary">
 							Cancel

@@ -64,7 +64,7 @@ export class ThemeSyncManager {
 						localStorage.removeItem("theme-sync");
 					}
 				}
-			} catch (error) {
+			} catch (_error) {
 				// Ignore cleanup errors
 			}
 		}, 5000);

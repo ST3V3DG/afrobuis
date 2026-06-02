@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { Post } from "@/lib/types";
 import { CommentDialog } from "./comment-dialog";
-import { CommentsList } from "./comments-list";
 
 export function PostItem({
 	post,

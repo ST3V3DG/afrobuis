@@ -14,8 +14,8 @@ export default async function MarketplacePage() {
 	const posts = await getPosts("annonce_marketplace");
 
 	return (
-		<MainStructure activeLink="marketplace" user={authUser}>
-			<MarketplaceFeed initialPosts={posts} />
+		<MainStructure user={authUser}>
+			<MarketplaceFeed initialPosts={posts} user={authUser} />
 		</MainStructure>
 	);
 }

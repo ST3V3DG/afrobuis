@@ -5,10 +5,17 @@ import { useState } from "react";
 import { Header } from "@/components/header";
 import { MarketplacePostsList } from "@/components/marketplace-posts-list";
 import { SearchBar } from "@/components/search-bar";
-import type { Post } from "@/lib/types";
+import type { Post, User } from "@/lib/types";
 import { getPosts } from "@/server/post";
+import { MobileNav } from "./mobile-nav";
 
-export function MarketplaceFeed({ initialPosts }: { initialPosts: Post[] }) {
+export function MarketplaceFeed({
+	initialPosts,
+	user,
+}: {
+	initialPosts: Post[];
+	user: User;
+}) {
 	const [debouncedSearch, setDebouncedSearch] = useState("");
 
 	const {
@@ -24,7 +31,7 @@ export function MarketplaceFeed({ initialPosts }: { initialPosts: Post[] }) {
 	});
 
 	return (
-		<div className="col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-hidden row-start-1">
+		<div className="col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-hidden row-start-1 max-lg:grid max-lg:grid-rows-[auto_1fr_auto]">
 			{/* Header */}
 			<Header title="Marketplace">
 				<div className="w-full">
@@ -42,6 +49,11 @@ export function MarketplaceFeed({ initialPosts }: { initialPosts: Post[] }) {
 				isFetching={isFetching}
 				error={error}
 			/>
+
+			{/* Mobile Navigation */}
+			<div className="lg:hidden">
+				<MobileNav activeLink="/marketplace" user_id={user.id} />
+			</div>
 		</div>
 	);
 }

@@ -14,8 +14,9 @@ export default async function HomePage() {
 	const posts = await getPosts("annonce_globale");
 
 	return (
-		<MainStructure activeLink="announcements" user={authUser}>
+		<MainStructure user={authUser}>
 			<Feed
+				activeLink="announcements"
 				post_type="annonce_globale"
 				title="Announcements"
 				initialPosts={posts}

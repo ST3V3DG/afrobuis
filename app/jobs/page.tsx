@@ -14,8 +14,9 @@ export default async function JobsPage() {
 	const posts = await getPosts("annonce_job");
 
 	return (
-		<MainStructure activeLink="jobs" user={authUser}>
+		<MainStructure user={authUser}>
 			<Feed
+				activeLink="jobs"
 				post_type="annonce_job"
 				title="Jobs"
 				initialPosts={posts}

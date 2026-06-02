@@ -44,34 +44,31 @@ export function MobileNav({
 		{
 			icon: User,
 			label: "Profile",
-			href: "/users/" + user_id,
+			href: `/users/${user_id}`,
 			key: "profile",
 		},
 	];
 
 	return (
-		<>
-			<div className="h-18"></div>
-			<div className="fixed bottom-0 left-0 right-0 bg-background border-t">
-				<div className="flex justify-around py-2">
-					{navItems.map((item) => (
-						<Link key={item.key} href={item.href}>
-							<Button
-								variant="ghost"
-								size="sm"
-								className={`flex flex-col items-center space-y-1 cursor-pointer rounded-xs h-auto py-2 px-3 ${
-									activeLink === item.key
-										? "text-primary"
-										: "text-muted-foreground"
-								}`}
-							>
-								<item.icon className="size-5" />
-								<span className="text-xs">{item.label}</span>
-							</Button>
-						</Link>
-					))}
-				</div>
+		<div className="bg-background border-t">
+			<div className="grid grid-cols-4 p-2">
+				{navItems.map((item) => (
+					<Link key={item.key} href={item.href}>
+						<Button
+							variant="ghost"
+							size="sm"
+							className={`flex flex-col items-center space-y-1 cursor-pointer rounded-xs w-full h-auto py-2 px-3 ${
+								activeLink === item.key
+									? "text-primary"
+									: "text-muted-foreground"
+							}`}
+						>
+							<item.icon className="size-5" />
+							<span className="text-xs">{item.label}</span>
+						</Button>
+					</Link>
+				))}
 			</div>
-		</>
+		</div>
 	);
 }

@@ -11,7 +11,7 @@ type SearchBarProps = {
 	placeholder?: string;
 	className?: string;
 	delay?: number;
-}
+};
 
 export function SearchBar({
 	onSearch,
