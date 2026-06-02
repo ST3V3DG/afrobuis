@@ -80,8 +80,8 @@ export function MarketplacePostForm() {
 					<Input
 						id="currency"
 						name="currency"
-						placeholder="XAF"
-						defaultValue="XAF"
+						placeholder="RUB"
+						defaultValue="RUB"
 					/>
 				</div>
 			</div>
