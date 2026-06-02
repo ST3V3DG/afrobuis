@@ -23,8 +23,8 @@ export function Header({
 					height={100}
 				/>
 			</div>
-			<ThemeToggle className="lg:hidden" />
 			{children}
+			<ThemeToggle className="lg:hidden" />
 		</div>
 	);
 }

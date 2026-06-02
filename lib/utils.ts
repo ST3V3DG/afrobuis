@@ -61,3 +61,24 @@ export function deleteCookie(name: string) {
 	}
 	document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
 }
+
+/**
+ * Crée une version debounced d'une fonction fire-and-forget.
+ * Chaque nouvel appel annule le précédent timer en cours.
+ * @param fn - La fonction à debouncer
+ * @param delay - Délai en millisecondes
+ * @returns Une nouvelle fonction qui appelle `fn` après le délai d'inactivité
+ * @example
+ * const log = debounce(console.log, 300);
+ * log("a"); log("b"); // seul "b" est affiché après 300ms
+ */
+export function debounce<T extends (...args: any[]) => any>(
+	fn: T,
+	delay: number,
+): (...args: Parameters<T>) => void {
+	let timeoutId: ReturnType<typeof setTimeout> | null = null;
+	return (...args: Parameters<T>) => {
+		if (timeoutId) clearTimeout(timeoutId);
+		timeoutId = setTimeout(() => fn(...args), delay);
+	};
+}

@@ -125,7 +125,7 @@ export function MarketplacePostItem({
 							<span className="line-clamp-1 shrink">
 								{post.title}
 							</span>
-							<span className="font-bold text-end grow">{`${post.unit_price ?? 0} ${post.currency ?? "XAF"}`}</span>
+							<span className="font-bold text-end grow">{`${post.unit_price ?? 0} ${post.currency ?? "RUB"}`}</span>
 						</p>
 					</div>
 				</div>

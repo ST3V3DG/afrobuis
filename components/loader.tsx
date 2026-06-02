@@ -19,10 +19,10 @@ export function Loader({
 	className,
 }: LoaderProps) {
 	return (
-		<div className="flex h-full w-full items-center justify-center min-w-4">
+		<div className="flex size-full items-center justify-center min-w-4">
 			<div
 				className={cn(
-					"animate-spin rounded-full border-4 border-white border-t-transparent",
+					"animate-spin rounded-full border-4 border-primary dark:border-white border-t-transparent dark:border-t-transparent",
 					sizeMap[size],
 					className,
 				)}
