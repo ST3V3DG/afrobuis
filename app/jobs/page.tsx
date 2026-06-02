@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Feed } from "@/components/feed";
 import { MainStructure } from "@/components/main-structure";
+import { getPosts } from "@/server/post";
 import { getAuthUser } from "@/server/user";
 
 export default async function JobsPage() {
@@ -10,10 +11,16 @@ export default async function JobsPage() {
 		notFound();
 	}
 
+	const posts = await getPosts("annonce_job");
+
 	return (
 		<MainStructure activeLink="jobs" user={authUser}>
-			{/* Main Feed */}
-			<Feed post_type="annonce_job" title="Jobs" />
+			<Feed
+				post_type="annonce_job"
+				title="Jobs"
+				initialPosts={posts}
+				user={authUser}
+			/>
 		</MainStructure>
 	);
 }

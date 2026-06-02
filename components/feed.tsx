@@ -1,23 +1,50 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Composer } from "@/components/composer";
 import { Header } from "@/components/header";
 import { PostsList } from "@/components/posts-list";
+import { SearchBar } from "@/components/search-bar";
 import type { Post, PostType, User } from "@/lib/types";
 import { getPosts } from "@/server/post";
-import { getAuthUser } from "@/server/user";
 
-export async function Feed({
+export function Feed({
 	post_type = "annonce_globale",
 	title = "Announcements",
+	initialPosts,
+	user,
 }: {
 	post_type?: PostType;
 	title?: string;
+	initialPosts: Post[];
+	user: User;
 }) {
-	const posts: Post[] = await getPosts(post_type);
-	const user = await getAuthUser();
+	const [debouncedSearch, setDebouncedSearch] = useState("");
+
+	const {
+		data: posts,
+		isPending,
+		isFetching,
+		error,
+	} = useQuery({
+		queryKey: ["posts", post_type, debouncedSearch],
+		queryFn: () => getPosts(post_type, debouncedSearch),
+		initialData: debouncedSearch === "" ? initialPosts : undefined,
+		placeholderData: (prev) => prev,
+	});
+
 	return (
 		<div className="col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-hidden row-start-1">
 			{/* Header */}
-			<Header title={title} />
+			<Header title={title}>
+				<div className="w-full">
+					<SearchBar
+						onSearch={setDebouncedSearch}
+						placeholder={`Search ${title.toLowerCase()}...`}
+					/>
+				</div>
+			</Header>
 
 			{/* Post Composer */}
 			<div className="border-b bg-card">
@@ -26,12 +53,17 @@ export async function Feed({
 					action="add_post"
 					placeholder="Want to post something?"
 					post_type={post_type}
-					user={user as User}
+					user={user}
 				/>
 			</div>
 
 			{/* Posts */}
-			<PostsList posts={posts} />
+			<PostsList
+				posts={posts}
+				isPending={isPending}
+				isFetching={isFetching}
+				error={error}
+			/>
 		</div>
 	);
 }

@@ -15,7 +15,7 @@ export default async function MarketplacePage() {
 
 	return (
 		<MainStructure activeLink="marketplace" user={authUser}>
-			<MarketplaceFeed posts={posts} />
+			<MarketplaceFeed initialPosts={posts} />
 		</MainStructure>
 	);
 }

@@ -8,6 +8,7 @@ import { getAuthUser } from "@/server/user";
 
 export async function getPosts(
 	post_type: PostType = "annonce_job",
+	search?: string,
 ): Promise<Post[]> {
 	const authUser = await getAuthUser();
 
@@ -23,8 +24,13 @@ export async function getPosts(
 			throw new Error("Authentication token not found");
 		}
 
+		const params = new URLSearchParams({ post_type });
+		if (search?.trim()) {
+			params.append("search", search.trim());
+		}
+
 		const response = await apiClient.get(
-			`/api/v1/annonces?post_type=${post_type}`,
+			`/api/v1/annonces?${params.toString()}`,
 			{
 				headers: {
 					Authorization: `Bearer ${token}`,
