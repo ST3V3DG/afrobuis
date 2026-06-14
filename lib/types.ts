@@ -76,6 +76,12 @@ export type Comment = {
 	isLiked: boolean;
 };
 
+export type Category = {
+  id: number;
+  name: string;
+  slug: string;
+};
+
 export type CommentButtonProps = {
 	post?: Post;
 	count?: number;

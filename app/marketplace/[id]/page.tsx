@@ -24,7 +24,7 @@ export default async function MarketplacePostDetailsPage({
 	}
 
 	return (
-		<MainStructure activeLink="marketplace" user={authUser}>
+		<MainStructure user={authUser}>
 			{/* Marketplace Feed */}
 			<PostDetails post={post} />
 		</MainStructure>

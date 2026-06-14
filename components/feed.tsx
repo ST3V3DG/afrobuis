@@ -27,8 +27,7 @@ export function Feed({
 
 	const {
 		data: posts,
-		isPending,
-		isFetching,
+		isLoading,
 		error,
 	} = useQuery({
 		queryKey: ["posts", post_type, debouncedSearch],
@@ -38,7 +37,7 @@ export function Feed({
 	});
 
 	return (
-		<div className="grid grid-rows-[auto_1fr_auto] col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-x-hidden overflow-y-scroll row-start-1">
+		<div className="grid lg:grid-rows-[auto_1fr_auto] grid-rows-[auto_1fr_auto] grid-cols-1 col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-x-hidden overflow-y-scroll row-start-1">
 			<div>
 				{/* Header */}
 				<Header title={title}>
@@ -65,8 +64,7 @@ export function Feed({
 			{/* Posts */}
 			<PostsList
 				posts={posts}
-				isPending={isPending}
-				isFetching={isFetching}
+				isLoading={isLoading}
 				error={error}
 			/>
 

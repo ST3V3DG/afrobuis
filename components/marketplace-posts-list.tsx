@@ -5,16 +5,14 @@ import type { Post } from "@/lib/types";
 
 export function MarketplacePostsList({
 	posts,
-	isPending,
-	isFetching,
+	isLoading,
 	error,
 }: {
 	posts: Post[] | undefined;
-	isPending: boolean;
-	isFetching: boolean;
+	isLoading: boolean;
 	error: Error | null;
 }) {
-	if (isPending) {
+	if (isLoading) {
 		return (
 			<div className="h-full flex place-content-center">
 				<Loader />
@@ -41,24 +39,16 @@ export function MarketplacePostsList({
 	}
 
 	return (
-		<div className="relative">
-			{isFetching ? (
-				<div className="h-full flex place-content-center">
-					<Loader />
-				</div>
-			) : (
-				<div className="grid grid-cols-2 justify-evenly py-4 px-2 gap-2">
-					{posts.map((post, index) => (
-						<div
-							key={post.id}
-							className="animate-in slide-in-from-top-2 duration-300"
-							style={{ animationDelay: `${index * 100}ms` }}
-						>
-							<MarketplacePostItem post={post} />
-						</div>
-					))}
-				</div>
-			)}
-		</div>
+			<div className="grid grid-cols-2 justify-evenly overflow-x-hidden overflow-y-scroll py-4 px-2 gap-2 lg:px-8 lg:gap-8">
+				{posts.map((post, index) => (
+					<div
+						key={post.id}
+						className="animate-in slide-in-from-top-2 duration-300"
+						style={{ animationDelay: `${index * 100}ms` }}
+					>
+						<MarketplacePostItem post={post} />
+					</div>
+				))}
+			</div>
 	);
 }

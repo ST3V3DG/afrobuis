@@ -12,9 +12,9 @@ export async function MainStructure({
 }) {
 	return (
 		<div className="bg-background">
-			<div className="grid grid-cols-4 grid-rows-1 max-w-7xl mx-auto h-screen">
+			<div className="grid grid-cols-4 grid-rows-1 max-w-7xl mx-auto min-h-screen">
 				{/* Sidebar - Hidden on mobile */}
-				<div className="hidden lg:block w-64 h-screen sticky top-0 row-start-1 col-span-1">
+				<div className="hidden lg:block h-screen sticky top-0 row-start-1 col-span-1">
 					<Sidebar user={user} />
 				</div>
 
