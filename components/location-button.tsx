@@ -9,14 +9,27 @@ import {
 	CommandInput,
 	CommandItem,
 	CommandList,
-	CommandSeparator,
 } from "@/components/ui/command";
 
-const cameroonLocations = [
-	{
-		key: "douala",
-		label: "Douala",
-	},
+const russianLocations = [
+	{ key: "moscow, russia", label: "Moscow" },
+	{ key: "saint petersburg, russia", label: "Saint Petersburg" },
+	{ key: "novosibirsk, russia", label: "Novosibirsk" },
+	{ key: "yekaterinburg, russia", label: "Yekaterinburg" },
+	{ key: "kazan, russia", label: "Kazan" },
+	{ key: "nizhny novgorod, russia", label: "Nizhny Novgorod" },
+	{ key: "chelyabinsk, russia", label: "Chelyabinsk" },
+	{ key: "krasnoyarsk, russia", label: "Krasnoyarsk" },
+	{ key: "samara, russia", label: "Samara" },
+	{ key: "ufa, russia", label: "Ufa" },
+	{ key: "rostov on don, russia", label: "Rostov-on-Don" },
+	{ key: "omsk, russia", label: "Omsk" },
+	{ key: "krasnodar, russia", label: "Krasnodar" },
+	{ key: "voronezh, russia", label: "Voronezh" },
+	{ key: "perm, russia", label: "Perm" },
+	{ key: "volgograd, russia", label: "Volgograd" },
+	{ key: "vladivostok, russia", label: "Vladivostok" },
+	{ key: "sochi, russia", label: "Sochi" },
 ];
 
 export function LocationButton({
@@ -40,14 +53,12 @@ export function LocationButton({
 			buttonVariant="ghost"
 			buttonSize="sm"
 		>
-			<Command className="max-w-sm rounded-xs">
+			<Command className="rounded-xs">
 				<CommandInput placeholder="Type a command or search..." />
 				<CommandList>
 					<CommandEmpty>No results found.</CommandEmpty>
-					<CommandGroup heading="Russia"></CommandGroup>
-					<CommandSeparator />
-					<CommandGroup heading="Cameroon">
-						{cameroonLocations.map((location) => {
+					<CommandGroup heading="Russian">
+						{russianLocations.map((location) => {
 							return (
 								<CommandItem
 									key={location.key}

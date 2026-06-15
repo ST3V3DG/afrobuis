@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { apiClient } from "@/lib/axios";
-import type { AddCommentType, Comment } from "@/lib/types";
+import type { AddCommentType } from "@/lib/types";
 import { getAuthUser } from "./user";
 
 export async function getPostComments(post_id: number) {

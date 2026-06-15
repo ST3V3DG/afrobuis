@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useCallback, useState } from "react";
+import { type ReactNode, useCallback } from "react";
 import type { Comment, User } from "@/lib/types";
 
 /**
@@ -18,7 +18,7 @@ interface ReactButtonRenderProps {
  */
 type ReactButtonProps = {
 	/** The async function to execute when the button is clicked. */
-	onClick: () => Promise<User | Comment> | void;
+	onClick: () => Promise<User | Comment> | undefined;
 	/** A render prop function that receives the button's state and handlers. */
 	children: (props: ReactButtonRenderProps) => ReactNode;
 	/** Optional callback for successful execution of onClick. */

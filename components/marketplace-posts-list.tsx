@@ -5,18 +5,16 @@ import type { Post } from "@/lib/types";
 
 export function MarketplacePostsList({
 	posts,
-	isPending,
-	isFetching,
+	isLoading,
 	error,
 }: {
 	posts: Post[] | undefined;
-	isPending: boolean;
-	isFetching: boolean;
+	isLoading: boolean;
 	error: Error | null;
 }) {
-	if (isPending) {
+	if (isLoading) {
 		return (
-			<div className="flex place-content-center h-[calc(100%-4rem)]">
+			<div className="h-full flex place-content-center">
 				<Loader />
 			</div>
 		);
@@ -24,7 +22,7 @@ export function MarketplacePostsList({
 
 	if (error) {
 		return (
-			<div className="text-foreground/50 flex place-content-center h-[calc(100%-4rem)] gap-2">
+			<div className="h-full text-foreground/50 flex place-content-center gap-2">
 				<AlertTriangle />
 				<p>Failed to load posts.</p>
 			</div>
@@ -33,7 +31,7 @@ export function MarketplacePostsList({
 
 	if (!posts || posts.length === 0) {
 		return (
-			<div className="text-foreground/50 flex place-content-center h-[calc(100%-4rem)] gap-2">
+			<div className="h-full text-foreground/50 flex place-content-center gap-2">
 				<AlertTriangle />
 				<p>No posts available.</p>
 			</div>
@@ -41,24 +39,16 @@ export function MarketplacePostsList({
 	}
 
 	return (
-		<div className="relative">
-      {isFetching ? (
-        <div className="h-[calc(100vh-4rem)] flex place-content-center">
-          <Loader />
-        </div>
-      ) :
-        <div className="grid grid-cols-2 justify-evenly py-4 px-2 gap-2">
-          {posts.map((post, index) => (
-            <div
-              key={post.id}
-              className="animate-in slide-in-from-top-2 duration-300"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <MarketplacePostItem post={post} />
-            </div>
-          ))}
-        </div>
-      }
-		</div>
+			<div className="grid grid-cols-2 justify-evenly overflow-x-hidden overflow-y-scroll py-4 px-2 gap-2 lg:px-8 lg:gap-8">
+				{posts.map((post, index) => (
+					<div
+						key={post.id}
+						className="animate-in slide-in-from-top-2 duration-300"
+						style={{ animationDelay: `${index * 100}ms` }}
+					>
+						<MarketplacePostItem post={post} />
+					</div>
+				))}
+			</div>
 	);
 }

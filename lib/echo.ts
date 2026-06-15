@@ -26,7 +26,7 @@ export function getEchoInstance(): Echo<any> {
 		key: process.env.NEXT_PUBLIC_PUSHER_APP_KEY!,
 		cluster: process.env.NEXT_PUBLIC_PUSHER_APP_CLUSTER!,
 		forceTLS: process.env.NEXT_PUBLIC_PUSHER_SCHEME === "https",
-		authorizer: (channel: any, options: any) => {
+		authorizer: (channel: any, _options: any) => {
 			return {
 				authorize: (
 					socketId: string,

@@ -1,16 +1,20 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { CategoriesFilter } from "@/components/categories-filter";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Header({
 	children,
-	title,
+  title,
+	showCategories = false,
 }: {
 	children?: ReactNode;
 	title: string;
+	showCategories?: boolean;
 }) {
-	return (
-		<div className="sticky w-full flex flex-nowrap justify-between items-center z-10 top-0 bg-background/80 backdrop-blur-md border-b p-4 gap-4">
+  return (
+    <div className="flex flex-col gap-6 border-b w-full p-4">
+      <div className="flex flex-nowrap justify-between items-center gap-4">
 			<h1 className="text-xl font-bold text-foreground hidden lg:block">
 				{title}
 			</h1>
@@ -25,6 +29,8 @@ export function Header({
 			</div>
 			{children}
 			<ThemeToggle className="lg:hidden" />
-		</div>
+      </div>
+      {showCategories && <CategoriesFilter onChange={() => {}} />}
+    </div>
 	);
 }
