@@ -12,7 +12,7 @@ export function ProfileEditButton({ user }: { user: User }) {
 			isOpen={isOpen}
 			onOpenChange={() => setIsOpen(!isOpen)}
 			buttonText="Edit Profile"
-			buttonClasses="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
+			buttonClasses="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full cursor-pointer"
 			title="Edit profile"
 		>
 			<UsersForm operation="update" data={user} />

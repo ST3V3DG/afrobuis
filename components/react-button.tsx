@@ -6,12 +6,12 @@ import type { Comment, User } from "@/lib/types";
 /**
  * Props for the render function provided to ReactButton.
  */
-interface ReactButtonRenderProps {
+type ReactButtonRenderProps = {
 	/** Whether the async action is currently in progress. */
 	isLoading: boolean;
 	/** The function to trigger the action. */
 	handleClick: () => void;
-}
+};
 
 /**
  * Props for the ReactButton component.

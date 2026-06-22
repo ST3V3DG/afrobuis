@@ -32,7 +32,7 @@ export function CommentButton({
 				size="sm"
 				onClick={clickHandler}
 				className={cn(
-					"text-muted-foreground hover:text-primary hover:bg-primary/10 cursor-pointer p-4 rounded-xs",
+					"text-muted-foreground hover:text-primary hover:bg-primary/10 cursor-pointer p-4 rounded-lg",
 					className,
 				)}
 			>

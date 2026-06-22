@@ -2,6 +2,7 @@ export type User = {
 	id: number;
 	nom: string;
 	name: string;
+	username?: string;
 	profile_photo_path: string;
 	phone: string;
 	email?: string;
@@ -45,11 +46,7 @@ export type PostProps = {
 export type Reply = {
 	id: number;
 	content: string;
-	user: {
-		name: string;
-		username: string;
-		profile_photo_path: string;
-	};
+	user: User;
 	created_at: string;
 	likes: number;
 	isLiked: boolean;
@@ -65,11 +62,7 @@ export type Comment = {
 	post_id: number;
 	parent_id?: number;
 	content: string;
-	user: {
-		name: string;
-		username: string;
-		profile_photo_path: string;
-	};
+	user: User;
 	created_at: string;
 	likes: number;
 	replies: Comment[];
@@ -77,9 +70,9 @@ export type Comment = {
 };
 
 export type Category = {
-  id: number;
-  name: string;
-  slug: string;
+	id: number;
+	name: string;
+	slug: string;
 };
 
 export type CommentButtonProps = {

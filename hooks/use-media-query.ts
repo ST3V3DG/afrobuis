@@ -2,10 +2,10 @@
 
 import * as React from "react";
 
-interface UseMediaQueryOptions {
+type UseMediaQueryOptions = {
 	defaultValue?: boolean;
 	initializeWithValue?: boolean;
-}
+};
 
 const IS_SERVER = typeof window === "undefined";
 

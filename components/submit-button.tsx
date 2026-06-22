@@ -15,7 +15,7 @@ export function SubmitButton({
 		<Button
 			type={props.type || "submit"}
 			className={cn(
-				"w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer rounded-xs disabled:cursor-not-allowed",
+				"w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer rounded-full disabled:cursor-not-allowed",
 				props.className,
 			)}
 			disabled={pending}

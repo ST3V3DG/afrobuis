@@ -9,6 +9,7 @@ import { getAuthUser } from "@/server/user";
 export async function getPosts(
 	post_type: PostType = "annonce_job",
 	search?: string,
+	categoryId?: number,
 ): Promise<Post[]> {
 	const authUser = await getAuthUser();
 
@@ -27,6 +28,9 @@ export async function getPosts(
 		const params = new URLSearchParams({ post_type });
 		if (search?.trim()) {
 			params.append("search", search.trim());
+		}
+		if (categoryId) {
+			params.append("category_id", String(categoryId));
 		}
 
 		const response = await apiClient.get(

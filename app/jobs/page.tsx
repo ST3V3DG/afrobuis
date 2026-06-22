@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { Feed } from "@/components/feed";
 import { MainStructure } from "@/components/main-structure";
 import { getPosts } from "@/server/post";
@@ -8,7 +8,7 @@ export default async function JobsPage() {
 	const authUser = await getAuthUser();
 
 	if (!authUser) {
-		notFound();
+		redirect("/");
 	}
 
 	const posts = await getPosts("annonce_job");

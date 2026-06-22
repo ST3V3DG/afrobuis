@@ -44,8 +44,10 @@ export function UsersForm({ data, operation }: UserFormProps) {
 			{operation === "update" && data?.id && (
 				<input type="hidden" name="id" value={data.id} />
 			)}
-			<div className="space-y-2 **:rounded-xs ">
-				<Label htmlFor="name">Name:</Label>
+			<div className="space-y-2 **:rounded-full ">
+				<Label htmlFor="name">
+					Name<span className="text-red-500">*</span>:
+				</Label>
 				<Input
 					id="name"
 					name="name"
@@ -59,8 +61,10 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-xs ">
-				<Label htmlFor="email">Email:</Label>
+			<div className="space-y-2 **:rounded-full ">
+				<Label htmlFor="email">
+					Email<span className="text-red-500">*</span>:
+				</Label>
 				<Input
 					id="email"
 					name="email"
@@ -75,8 +79,10 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-xs ">
-				<Label htmlFor="phone">Phone:</Label>
+			<div className="space-y-2 **:rounded-full ">
+				<Label htmlFor="phone">
+					Phone<span className="text-red-500">*</span>:
+				</Label>
 				<Input
 					id="phone"
 					name="phone"
@@ -89,8 +95,10 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-xs ">
-				<Label htmlFor="adresse">Address:</Label>
+			<div className="space-y-2 **:rounded-full ">
+				<Label htmlFor="adresse">
+					Address<span className="text-red-500">*</span>:
+				</Label>
 				<Input
 					id="adresse"
 					name="adresse"
@@ -103,7 +111,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-xs ">
+			<div className="space-y-2 **:rounded-lg ">
 				<Label htmlFor="bio">Bio:</Label>
 				<Textarea
 					id="bio"
@@ -119,8 +127,10 @@ export function UsersForm({ data, operation }: UserFormProps) {
 			</div>
 
 			{/* Password Field */}
-			<div className="space-y-2 **:rounded-xs ">
-				<Label htmlFor="password">Password:</Label>
+			<div className="space-y-2 **:rounded-full ">
+				<Label htmlFor="password">
+					Password<span className="text-red-500">*</span>:
+				</Label>
 				<div className="relative w-full">
 					<Input
 						id="password"
@@ -149,9 +159,10 @@ export function UsersForm({ data, operation }: UserFormProps) {
 			</div>
 
 			{/* Confirm Password Field */}
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-full">
 				<Label htmlFor="password_confirmation">
-					Password confirmation:
+					Password confirmation<span className="text-red-500">*</span>
+					:
 				</Label>
 				<div className="relative w-full">
 					<Input

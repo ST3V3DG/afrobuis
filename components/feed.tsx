@@ -1,12 +1,15 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { Plus } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
-import { Composer } from "@/components/composer";
 import { Header } from "@/components/header";
 import { MobileNav } from "@/components/mobile-nav";
+import { NewPostBar } from "@/components/new-post-bar";
 import { PostsList } from "@/components/posts-list";
 import { SearchBar } from "@/components/search-bar";
+import { UserAvatar } from "@/components/user-avatar";
 import type { Post, PostType, User } from "@/lib/types";
 import { getPosts } from "@/server/post";
 
@@ -37,40 +40,40 @@ export function Feed({
 	});
 
 	return (
-		<div className="grid lg:grid-rows-[auto_1fr_auto] grid-rows-[auto_1fr_auto] grid-cols-1 col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 border-x overflow-x-hidden overflow-y-scroll row-start-1">
-			<div>
-				{/* Header */}
-				<Header title={title}>
-					<div className="w-full">
-						<SearchBar
-							onSearch={setDebouncedSearch}
-							placeholder={`Search ${title.toLowerCase()}...`}
-						/>
+		<div className="col-span-full lg:col-span-2 lg:col-start-2 lg:col-end-4 lg:py-4 overflow-x-hidden row-start-1">
+			<div className="grid lg:grid-rows-[auto_1fr] grid-rows-[auto_1fr_auto] grid-cols-1 lg:border lg:rounded-lg h-screen">
+				<div>
+					{/* Header */}
+					<Header title={title}>
+						<div className="w-full">
+							<SearchBar
+								className="lg:hidden"
+								onSearch={setDebouncedSearch}
+								placeholder={`Search ${title.toLowerCase()}...`}
+							/>
+						</div>
+					</Header>
+
+					{/* Post Composer */}
+					<div className="border-b bg-background">
+						<div className="p-4">
+							<div className="flex items-center gap-2">
+								<Link href={`/users/${user.id}`}>
+									<UserAvatar user={user} />
+								</Link>
+								<NewPostBar user={user} />
+							</div>
+						</div>
 					</div>
-				</Header>
-
-				{/* Post Composer */}
-				<div className="border-b bg-card">
-					<Composer
-						className="[&_textarea]:min-h-30"
-						action="add_post"
-						placeholder="Want to post something?"
-						post_type={post_type}
-						user={user}
-					/>
 				</div>
-			</div>
 
-			{/* Posts */}
-			<PostsList
-				posts={posts}
-				isLoading={isLoading}
-				error={error}
-			/>
+				{/* Posts */}
+				<PostsList posts={posts} isLoading={isLoading} error={error} />
 
-			{/* Mobile Navigation */}
-			<div className="lg:hidden">
-				<MobileNav activeLink={activeLink} user_id={user.id} />
+				{/* Mobile Navigation */}
+				<div className="lg:hidden">
+					<MobileNav activeLink={activeLink} user_id={user.id} />
+				</div>
 			</div>
 		</div>
 	);

@@ -25,7 +25,7 @@ export function AddMarketplacePostButton({
 			onOpenChange={() => setIsOpen(!isOpen)}
 			buttonText={<Plus size={5} />}
 			buttonClasses={cn(
-				"bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer",
+				"bg-primary hover:bg-primary/90 text-primary-foreground rounded-full size-10 cursor-pointer",
 				className,
 			)}
 			title="Add a product"

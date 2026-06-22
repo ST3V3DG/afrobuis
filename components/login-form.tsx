@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { SubmitButton } from "@/components/submit-button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginAction } from "@/server/user";
@@ -45,11 +46,12 @@ export function LoginForm() {
 
 	return (
 		<form action={formAction} className="space-y-4">
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2">
 				<Label htmlFor="email" className="text-foreground">
 					Email:
 				</Label>
 				<Input
+					className="rounded-full"
 					id="email"
 					name="email"
 					type="email"
@@ -62,7 +64,7 @@ export function LoginForm() {
 				)}
 			</div>
 
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2">
 				<div className="flex items-center justify-between">
 					<Label htmlFor="password" className="text-foreground">
 						Password:
@@ -76,22 +78,25 @@ export function LoginForm() {
 				</div>
 				<div className="relative w-full">
 					<Input
+						className="rounded-full"
 						id="password"
 						name="password"
 						type={showPassword ? "text" : "password"}
 						placeholder="Enter your password"
 					/>
-					<button
+					<Button
 						type="button"
-						className="flex absolute inset-y-0 right-0 items-center px-3 hover:cursor-pointer text-muted-foreground hover:text-foreground"
+						className="flex absolute inset-y-0 right-0 items-center px-3 hover:cursor-pointer text-muted-foreground hover:text-foreground rounded-full"
 						onClick={() => setShowPassword(!showPassword)}
+						variant="ghost"
+						size="icon"
 					>
 						{showPassword ? (
 							<EyeOff className="size-4" />
 						) : (
 							<Eye className="size-4" />
 						)}
-					</button>
+					</Button>
 				</div>
 				{state.errors?.password && (
 					<p className="text-sm text-destructive">

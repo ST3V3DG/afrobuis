@@ -35,7 +35,7 @@ export function InputOTPOutlined({
 			>
 				<InputOTPGroup
 					className={cn(
-						"gap-2 *:data-[slot=input-otp-slot]:rounded-xs *:data-[slot=input-otp-slot]:border mx-auto",
+						"gap-2 *:data-[slot=input-otp-slot]:rounded-lg *:data-[slot=input-otp-slot]:border mx-auto",
 						className,
 					)}
 				>

@@ -7,13 +7,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useUserFormContext } from "@/components/user-form";
 
-interface PasswordFieldProps {
+type PasswordFieldProps = {
 	name: string;
 	label: string;
 	placeholder: string;
 	validators?: any;
 	showForgotPasswordLink?: boolean;
-}
+};
 
 export function PasswordField({
 	name,
@@ -51,9 +51,11 @@ export function PasswordField({
 							type={showPassword ? "text" : "password"}
 							value={field.state.value}
 							onBlur={field.handleBlur}
-							onChange={(e) => field.handleChange(e.target.value)}
+							onChange={(event) =>
+								field.handleChange(event.target.value)
+							}
 							placeholder={placeholder}
-							className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-xs ${
+							className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-lg ${
 								field.state.meta.isTouched &&
 								field.state.meta.errors.length > 0
 									? "border-destructive"

@@ -79,7 +79,7 @@ export function NotificationsList() {
 					}`}
 				>
 					<div className="flex space-x-3 items-center">
-						<div className="flex-shrink-0 mt-1">
+						<div className="shrink-0 mt-1">
 							{getNotificationIcon(notification.type)}
 						</div>
 						<Avatar className="size-10">
@@ -92,7 +92,7 @@ export function NotificationsList() {
 							<AvatarFallback className="bg-muted text-muted-foreground">
 								{notification.user.name
 									.split(" ")
-									.map((n) => n[0])
+									.map((notification) => notification[0])
 									.join("")}
 							</AvatarFallback>
 						</Avatar>
@@ -113,7 +113,7 @@ export function NotificationsList() {
 								<div className="mt-2">
 									<Button
 										size="sm"
-										className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
+										className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full cursor-pointer"
 									>
 										Follow back
 									</Button>

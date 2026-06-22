@@ -3,6 +3,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+	font-family: "Ballega";
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url("../public/fonts/Ballega.otf") format("otf");
+}
+
 :root {
 	--background: oklch(1 0 0);
 	--foreground: oklch(0.145 0 0);
@@ -115,7 +123,8 @@
 
 @layer base {
 	* {
-		@apply border-border outline-ring/50 rounded-xs;
+		@apply border-border outline-ring/50;
+		font-family: "Ballega", sans-serif;
 	}
 	body {
 		@apply bg-background text-foreground;

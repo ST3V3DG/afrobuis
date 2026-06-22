@@ -23,7 +23,7 @@ export function RepostButton({ post, count, className }: RepostButtonProps) {
 			size="sm"
 			onClick={handleRepost}
 			className={cn(
-				"text-muted-foreground hover:text-green-500 hover:bg-green-500/10 cursor-pointer p-4 rounded-xs",
+				"text-muted-foreground hover:text-green-500 hover:bg-green-500/10 cursor-pointer p-4 rounded-lg",
 				className,
 			)}
 		>

@@ -3,11 +3,11 @@ export const THEME_DATA_STORAGE_KEY = "app-theme-data";
 
 export type ThemeOption = "light" | "dark" | "system";
 
-export interface ThemeData {
+export type ThemeData = {
 	theme: ThemeOption;
 	timestamp: number;
 	userAgent?: string;
-}
+};
 
 export function getStoredTheme(): ThemeOption | null {
 	if (typeof window === "undefined") return null;

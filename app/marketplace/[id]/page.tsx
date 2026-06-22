@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { MainStructure } from "@/components/main-structure";
 import { PostDetails } from "@/components/post-details";
 import { getPost } from "@/server/post";
@@ -12,7 +12,7 @@ export default async function MarketplacePostDetailsPage({
 	const authUser = await getAuthUser();
 
 	if (!authUser) {
-		notFound();
+		redirect("/");
 	}
 
 	const { id } = await params;
@@ -26,7 +26,7 @@ export default async function MarketplacePostDetailsPage({
 	return (
 		<MainStructure user={authUser}>
 			{/* Marketplace Feed */}
-			<PostDetails post={post} />
+			<PostDetails post={post} authUser={authUser} />
 		</MainStructure>
 	);
 }

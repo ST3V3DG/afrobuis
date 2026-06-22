@@ -50,14 +50,14 @@ export function MobileNav({
 	];
 
 	return (
-		<div className="bg-background border-t">
+		<div className="bg-background border-t rounded-t-xl">
 			<div className="grid grid-cols-4 p-2">
 				{navItems.map((item) => (
 					<Link key={item.key} href={item.href}>
 						<Button
 							variant="ghost"
 							size="sm"
-							className={`flex flex-col items-center space-y-1 cursor-pointer rounded-xs w-full h-auto py-2 px-3 ${
+							className={`flex flex-col items-center space-y-1 cursor-pointer rounded-lg w-full h-auto py-2 px-3 ${
 								activeLink === item.key
 									? "text-primary"
 									: "text-muted-foreground"

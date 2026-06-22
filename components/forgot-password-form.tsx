@@ -105,7 +105,7 @@ export function ForgotPasswordForm() {
 	}
 
 	return (
-		<Card className="rounded-xs bg-card shadow-lg">
+		<Card className="rounded-lg bg-card shadow-lg">
 			<CardHeader className="text-center space-y-4">
 				<Image
 					src={"/images/favicon.png"}
@@ -126,9 +126,9 @@ export function ForgotPasswordForm() {
 			</CardHeader>
 			<CardContent>
 				<form
-					onSubmit={(e) => {
-						e.preventDefault();
-						e.stopPropagation();
+					onSubmit={(event) => {
+						event.preventDefault();
+						event.stopPropagation();
 						form.handleSubmit();
 					}}
 					className="space-y-4"
@@ -158,12 +158,12 @@ export function ForgotPasswordForm() {
 									name={field.name}
 									value={field.state.value}
 									onBlur={field.handleBlur}
-									onChange={(e) =>
-										field.handleChange(e.target.value)
+									onChange={(event) =>
+										field.handleChange(event.target.value)
 									}
 									type="email"
 									placeholder="Enter your email address"
-									className={`bg-background border-input text-foreground placeholder:text-muted-foreground rounded-xs ${
+									className={`bg-background border-input text-foreground placeholder:text-muted-foreground rounded-lg ${
 										field.state.meta.errors.length > 0
 											? "border-destructive"
 											: ""
@@ -180,7 +180,7 @@ export function ForgotPasswordForm() {
 
 					<Button
 						type="submit"
-						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
+						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg cursor-pointer"
 						disabled={forgotPasswordMutation.isPending}
 					>
 						{forgotPasswordMutation.isPending ? (
