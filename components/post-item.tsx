@@ -52,7 +52,7 @@ export function PostItem({
 						{post.content}
 					</p>
 					{post.images && post.images?.length > 0 && (
-						<div className="max-h-150 overflow-hidden">
+						<div className="max-h-150 overflow-hidden rounded-xl">
 							<Image
 								src={
 									`${process.env.NEXT_PUBLIC_API_BASE_URL}${post.images[0].path}` ||
@@ -78,7 +78,7 @@ export function PostItem({
 				</p>
 				<Button
 					variant="link"
-					className="p-0 text-primary hover:underline cursor-pointer rounded-xs"
+					className="p-0 text-primary hover:underline cursor-pointer rounded-lg"
 					onClick={toggleExpanded}
 					size="sm"
 				>
@@ -137,8 +137,8 @@ export function PostItem({
 								<DropdownMenuTrigger>
 									<MoreHorizontal className="size-4 cursor-pointer" />
 								</DropdownMenuTrigger>
-								<DropdownMenuContent className="rounded-xs">
-									<DropdownMenuItem className="p-0 rounded-xs">
+								<DropdownMenuContent className="rounded-lg">
+									<DropdownMenuItem className="p-0 rounded-lg">
 										<Button
 											variant="link"
 											className="w-full p-0 cursor-pointer justify-start"
@@ -147,7 +147,7 @@ export function PostItem({
 											Register
 										</Button>
 									</DropdownMenuItem>
-									<DropdownMenuItem className="p-0 rounded-xs">
+									<DropdownMenuItem className="p-0 rounded-lg">
 										<Button
 											variant="link"
 											className="w-full p-0 cursor-pointer justify-start"

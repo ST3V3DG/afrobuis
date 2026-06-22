@@ -34,7 +34,7 @@ export function SearchBar({
 				placeholder={placeholder}
 				value={value}
 				onChange={(event) => setValue(event.target.value)}
-				className="peer pl-10 pr-10 w-full bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+				className="peer pl-10 pr-10 w-full bg-muted border-0 focus-visible:ring-2 focus-visible:ring-primary rounded-full"
 			/>
 			<Button
 				type="button"
@@ -42,7 +42,7 @@ export function SearchBar({
 				onClick={() => setValue("")}
 				variant="ghost"
 				size="sm"
-				className="absolute right-0 top-1/2 -translate-y-1/2 p-1 rounded-sm text-muted-foreground hover:text-foreground opacity-0 pointer-events-none peer-focus:opacity-100 peer-focus:pointer-events-auto peer-[:not(:placeholder-shown)]:opacity-100 peer-[:not(:placeholder-shown)]:pointer-events-auto transition-opacity"
+				className="absolute right-0 top-1/2 -translate-y-1/2 p-1 rounded-full text-muted-foreground hover:text-foreground opacity-0 pointer-events-none peer-focus:opacity-100 peer-focus:pointer-events-auto peer-not-placeholder-shown:opacity-100 peer-not-placeholder-shown:pointer-events-auto transition-opacity"
 			>
 				<X className="size-4" />
 			</Button>

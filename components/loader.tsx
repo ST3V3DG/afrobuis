@@ -15,15 +15,16 @@ const sizeMap = {
 
 export function Loader({
 	size = "lg",
-	// variant = "light",
+	variant = "light",
 	className,
 }: LoaderProps) {
 	return (
 		<div className="flex size-full items-center justify-center min-w-4">
 			<div
 				className={cn(
-					"animate-spin rounded-full border-4 border-primary dark:border-white border-t-transparent dark:border-t-transparent",
+					"animate-spin rounded-full border-4 border-white border-t-transparent dark:border-t-transparent",
 					sizeMap[size],
+					variant === "dark" && "border-primary border-t-transparent",
 					className,
 				)}
 			/>

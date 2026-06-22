@@ -21,7 +21,7 @@ export function LikeButton({ post, className }: LikeButtonProps) {
 			size="sm"
 			onClick={handleLike}
 			className={cn(
-				"text-muted-foreground hover:text-red-500 hover:bg-red-500/10 cursor-pointer p-4 rounded-xs",
+				"text-muted-foreground hover:text-red-500 hover:bg-red-500/10 cursor-pointer p-4 rounded-lg",
 				className,
 			)}
 			// aria-label={

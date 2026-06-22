@@ -8,7 +8,7 @@ export function ShareButton({ className }: { className?: string }) {
 			variant="ghost"
 			size="sm"
 			className={cn(
-				"text-muted-foreground hover:text-sky-600 hover:bg-sky-600/10 cursor-pointer p-4 rounded-xs",
+				"text-muted-foreground hover:text-sky-600 hover:bg-sky-600/10 cursor-pointer p-4 rounded-lg",
 				className,
 			)}
 		>

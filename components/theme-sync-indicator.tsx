@@ -60,7 +60,7 @@ export function ThemeSyncIndicator() {
 		<div className="fixed hidden lg:block bottom-4 right-4 z-50">
 			<Badge
 				variant="secondary"
-				className="flex items-center space-x-2 bg-card border shadow-lg rounded-xs"
+				className="flex items-center space-x-2 bg-card border shadow-lg rounded-lg"
 			>
 				{syncStatus.isOnline ? (
 					<Wifi className="size-3 text-primary" />

@@ -5,7 +5,7 @@
 	"scripts": {
 		"build": "next build",
 		"check": "biome check --write",
-		"dev": "next dev",
+		"dev": "next dev --turbo",
 		"format": "biome format --write",
 		"lint": "biome lint --write",
 		"start": "next start"
@@ -55,7 +55,7 @@
 		"geist": "^1.7.2",
 		"input-otp": "latest",
 		"lucide-react": "^0.454.0",
-		"next": "^16.0.10",
+		"next": "^16.2.9",
 		"next-themes": "latest",
 		"radix-ui": "^1.5.0",
 		"react": "^19.2.7",

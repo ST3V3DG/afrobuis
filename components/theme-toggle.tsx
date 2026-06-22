@@ -28,17 +28,17 @@ export function ThemeToggle({ className }: { className?: string }) {
 				<Button
 					variant="ghost"
 					size="sm"
-					className="size-8 px-0 rounded-xs cursor-pointer"
+					className="size-10 px-0 rounded-full cursor-pointer"
 				>
 					<Sun className="size-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
 					<Moon className="absolute size-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
 					<span className="sr-only">Toggle theme</span>
 				</Button>
 			</DropdownMenuTrigger>
-			<DropdownMenuContent align="end" className="w-40 rounded-xs">
+			<DropdownMenuContent align="end" className="w-40 rounded-lg">
 				<DropdownMenuItem
 					onClick={() => handleThemeChange("light")}
-					className="flex items-center justify-between cursor-pointer rounded-xs"
+					className="flex items-center justify-between cursor-pointer rounded-lg"
 				>
 					<div className="flex items-center">
 						<Sun className="mr-2 size-4" />
@@ -50,7 +50,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 				</DropdownMenuItem>
 				<DropdownMenuItem
 					onClick={() => handleThemeChange("dark")}
-					className="flex items-center justify-between cursor-pointer rounded-xs"
+					className="flex items-center justify-between cursor-pointer rounded-lg"
 				>
 					<div className="flex items-center">
 						<Moon className="mr-2 size-4" />
@@ -62,7 +62,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 				</DropdownMenuItem>
 				<DropdownMenuItem
 					onClick={() => handleThemeChange("system")}
-					className="flex items-center justify-between cursor-pointer rounded-xs"
+					className="flex items-center justify-between cursor-pointer rounded-lg"
 				>
 					<div className="flex items-center">
 						<Monitor className="mr-2 size-4" />

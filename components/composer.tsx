@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ImageButton } from "@/components/image-button";
 import { LocationButton } from "@/components/location-button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { UserAvatar } from "@/components/user-avatar";
 import type { AddPostType, Comment, PostType, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { addComment } from "@/server/comment";
@@ -40,7 +40,7 @@ export function Composer({
 	post_type?: PostType;
 	post_id?: number;
 	comment?: Comment;
-	user: User | null;
+	user: User;
 }) {
 	const [content, setContent] = useState<string>("");
 	const [location, setLocation] = useState<string>("");
@@ -236,30 +236,16 @@ export function Composer({
 	return (
 		<fieldset
 			className={cn(
-				"relative rounded-xs bg-background/50 backdrop-blur-sm transition-all duration-200",
+				"relative rounded-lg bg-background/50 backdrop-blur-sm transition-all duration-200",
 				isFocused &&
-					"border-primary/50 ring-2 ring-primary/5 shadow-lg",
+					"border-primary/50 ring-2 ring-primary/5",
 				className,
 			)}
 			aria-label="Comment input"
 		>
 			<div className="p-4">
 				<div className="flex gap-4">
-					<Avatar
-						className="size-8 border border-border/50"
-						aria-hidden="true"
-					>
-						<AvatarImage
-							src={user?.profile_photo_path}
-							alt={user?.name}
-						/>
-						<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase">
-							{user?.name
-								?.split(" ")
-								.map((chunk) => chunk[0])
-								.join("")}
-						</AvatarFallback>
-					</Avatar>
+					<UserAvatar user={user}  />
 					<div className="flex-1">
 						<label
 							htmlFor={uniqueId}
@@ -280,7 +266,7 @@ export function Composer({
 							autoFocus={autoFocus}
 							aria-label={placeholder}
 							aria-describedby={uniqueLabelId}
-							className="min-h-[60px] border-none bg-transparent p-1 resize-none focus-visible:ring-0 placeholder:text-muted-foreground/70 text-md"
+							className="min-h-15 field-sizing-content w-full border-none wrap-anywhere bg-transparent p-1 resize-none focus-visible:ring-0 placeholder:text-muted-foreground/70 text-md"
 							suppressHydrationWarning
 						/>
 					</div>
@@ -288,14 +274,16 @@ export function Composer({
 			</div>
 
 			{images && images.length > 0 && (
-				<div className="w-full max-h-150 overflow-hidden relative">
+				<div className="max-h-150 overflow-hidden relative rounded-xl m-2">
 					<div className="size-full" ref={imagePreviewerRef}></div>
-					<X
-						size={20}
-						className="text-foreground cursor-pointer rounded-xs absolute top-2 right-2 bg-background/80"
+					<Button
+						variant="ghost"
+						className="text-foreground cursor-pointer rounded-full absolute top-2 right-2 size-10 bg-background/80"
 						aria-label="Remove image"
 						onClick={() => setImages(null)}
-					/>
+					>
+						<X size={20} />
+					</Button>
 				</div>
 			)}
 
@@ -319,7 +307,7 @@ export function Composer({
 							size="sm"
 							type="button"
 							onClick={onCancel}
-							className="text-xs h-8 rounded-xs"
+							className="text-xs h-8 rounded-lg"
 							aria-label="Cancel reply"
 						>
 							Cancel
@@ -330,7 +318,7 @@ export function Composer({
 						disabled={!content.trim()}
 						size="sm"
 						type="submit"
-						className="gap-1.5 transition-all h-8 rounded-xs text-xs cursor-pointer"
+						className="gap-1.5 transition-all h-8 rounded-full text-xs cursor-pointer"
 						aria-label={isReply ? "Submit reply" : "Submit comment"}
 					>
 						{isReply ? "Reply" : "Post"}

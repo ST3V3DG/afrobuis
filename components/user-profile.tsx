@@ -5,11 +5,12 @@ import {
 } from "lucide-react";
 import { LogoutButton } from "@/components/logout-button";
 import { ProfileEditButton } from "@/components/profile-edit-button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar } from "@/components/ui/avatar";
 import { Card, CardHeader } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { UserAvatar } from "@/components/user-avatar";
 import type { User } from "@/lib/types";
 import { getUserPosts } from "@/server/user";
-import { Skeleton } from "./ui/skeleton";
 
 export async function UserProfile({ user }: { user: User }) {
 	const userPosts = await getUserPosts({ user_id: user.id });
@@ -17,28 +18,13 @@ export async function UserProfile({ user }: { user: User }) {
 	return (
 		<div className="space-y-4">
 			{/* Cover Photo */}
-			<div className="h-48 bg-gradient-to-r from-primary/20 to-primary/40 rounded-xs"></div>
+			<div className="h-48 bg-linear-to-r from-primary/20 to-primary/40 rounded-lg"></div>
 
 			{/* Profile Info */}
-			<Card className="relative -mt-16 rounded-xs">
-				<CardHeader className="pb-2">
-					<div className="flex justify-between items-start">
-						<Avatar className="size-24 border-4 border-background">
-							<AvatarImage
-								src={user.profile_photo_path}
-								alt={user.name}
-							/>
-							<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase text-xl">
-								{user.name
-									?.split(" ")
-									.map((chunk) => chunk[0])
-									.join("")}
-							</AvatarFallback>
-						</Avatar>
-						<ProfileEditButton user={user} />
-					</div>
-
-					<div className="flex items-end justify-between">
+			<Card className="relative -mt-16 rounded-lg">
+				<CardHeader className="pb-2 flex justify-between items-stretch">
+					<div className="flex flex-col justify-between items-start gap-2">
+						<UserAvatar className="size-24" user={user} />
 						<div className="space-y-2">
 							<div>
 								<h1 className="text-2xl font-bold text-foreground">
@@ -93,7 +79,11 @@ export async function UserProfile({ user }: { user: User }) {
 								</div>
 							</div>
 						</div>
-						<LogoutButton className="lg:hidden" />
+					</div>
+
+					<div className="flex flex-col items-stretch justify-between">
+					<ProfileEditButton user={user} />
+						<LogoutButton className=		"lg:hidden [&_button]:rounded-full"/>
 					</div>
 				</CardHeader>
 			</Card>
@@ -105,37 +95,37 @@ export function UserProfileSkeleton() {
 	return (
 		<div className="space-y-4">
 			{/* Cover Photo */}
-			<div className="h-48 bg-gradient-to-r from-primary/20 to-primary/40 rounded-xs"></div>
+			<div className="h-48 bg-linear-to-r from-primary/20 to-primary/40 rounded-lg"></div>
 
 			{/* Profile Info */}
-			<Card className="relative -mt-16 rounded-xs">
+			<Card className="relative -mt-16 rounded-lg">
 				<CardHeader className="pb-2">
 					<div className="flex justify-between items-start">
 						<Avatar className="size-24 border-4 border-background">
 							<Skeleton className="size-full" />
 						</Avatar>
-						<Skeleton className="h-9 w-23 rounded-xs" />
+						<Skeleton className="h-9 w-23 rounded-full" />
 					</div>
 
 					<div className="space-y-2">
 						<div>
-							<Skeleton className="h-6 w-32 rounded-xs" />
-							<Skeleton className="h-4 w-28 mt-2 rounded-xs" />
+							<Skeleton className="h-6 w-32 rounded-lg" />
+							<Skeleton className="h-4 w-28 mt-2 rounded-lg" />
 						</div>
 
 						<div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
 							<div className="flex items-center space-x-1">
 								<MapPin className="size-4" />
-								<Skeleton className="h-4 w-24 mt-2 rounded-xs" />
+								<Skeleton className="h-4 w-24 mt-2 rounded-lg" />
 							</div>
 							<div className="flex items-center space-x-1">
 								<Calendar className="size-4" />
-								<Skeleton className="h-4 w-24 mt-2 rounded-xs" />
+								<Skeleton className="h-4 w-24 mt-2 rounded-lg" />
 							</div>
 						</div>
 
 						<div className="flex space-x-6 text-sm">
-							<Skeleton className="h-4 w-20 mt-2 rounded-xs" />
+							<Skeleton className="h-4 w-20 mt-2 rounded-lg" />
 						</div>
 					</div>
 				</CardHeader>

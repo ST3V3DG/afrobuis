@@ -1,4 +1,12 @@
-const _trendingTopics = [
+"use client";
+
+import { TrendingUp } from "lucide-react";
+import { useState } from "react";
+import { SearchBar } from "@/components/search-bar";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+// import { UserAvatar } from "@/components/user-avatar";
+
+const trendingTopics = [
 	{ tag: "#AfroBuiss", posts: "12.5K posts" },
 	{ tag: "#TechAfrica", posts: "8.2K posts" },
 	{ tag: "#Innovation", posts: "15.7K posts" },
@@ -12,12 +20,19 @@ const _suggestedUsers = [
 ];
 
 export function RightPanel() {
+	const [_debouncedSearch, setDebouncedSearch] = useState("");
+	const title = "";
+
 	return (
-		<div className="w-80 p-4 space-y-4">
+		<div className="h-full px-4 space-y-4">
+			<SearchBar
+				onSearch={setDebouncedSearch}
+				placeholder={`Search ${title.toLowerCase()}...`}
+			/>
 			{/* Trending Topics */}
-			{/*<Card className="rounded-xs">
+			<Card className="rounded-lg">
 				<CardHeader>
-					<CardTitle className="flex items-center space-x-2">
+					<CardTitle className="flex items-center space-x-4">
 						<TrendingUp className="size-5 text-primary" />
 						<span>What's happening</span>
 					</CardTitle>
@@ -26,7 +41,7 @@ export function RightPanel() {
 					{trendingTopics.map((topic, _index) => (
 						<div
 							key={topic.tag}
-							className="hover:bg-muted p-2 rounded-xs cursor-pointer"
+							className="hover:bg-muted p-2 rounded-lg cursor-pointer"
 						>
 							<p className="font-semibold text-foreground">
 								{topic.tag}
@@ -37,10 +52,10 @@ export function RightPanel() {
 						</div>
 					))}
 				</CardContent>
-			</Card>*/}
+			</Card>
 
 			{/* Who to Follow */}
-			{/*<Card className="rounded-xs">
+			{/*<Card className="rounded-lg">
 				<CardHeader>
 					<CardTitle className="flex items-center space-x-2">
 						<Users className="size-5 text-primary" />
@@ -54,18 +69,7 @@ export function RightPanel() {
 							className="flex items-center justify-between"
 						>
 							<div className="flex items-center space-x-3">
-								<Avatar className="size-10">
-									<AvatarImage
-										src="/placeholder.svg?height=40&width=40"
-										alt={user.name}
-									/>
-									<AvatarFallback className="bg-muted text-muted-foreground">
-										{user.name
-											.split(" ")
-											.map((n) => n[0])
-											.join("")}
-									</AvatarFallback>
-								</Avatar>
+								<UserAvatar user={user} />
 								<div>
 									<p className="font-semibold text-foreground">
 										{user.name}
@@ -78,7 +82,7 @@ export function RightPanel() {
 							</div>
 							<Button
 								size="sm"
-								className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
+								className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg cursor-pointer"
 							>
 								Follow
 							</Button>

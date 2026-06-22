@@ -1,4 +1,5 @@
 "use client";
+
 import { MapPin } from "lucide-react";
 import { type Dispatch, type SetStateAction, useState } from "react";
 import { DrawerDialog } from "@/components/drawer-dialog";
@@ -48,12 +49,12 @@ export function LocationButton({
 			isOpen={isOpen}
 			onOpenChange={() => setIsOpen(!isOpen)}
 			buttonText={<MapPin className="size-5" aria-hidden="true" />}
-			buttonClasses="rounded-xs cursor-pointer opacity-60"
+			buttonClasses="rounded-full size-10 cursor-pointer opacity-60"
 			title="Choose a location"
 			buttonVariant="ghost"
 			buttonSize="sm"
 		>
-			<Command className="rounded-xs">
+			<Command className="rounded-lg">
 				<CommandInput placeholder="Type a command or search..." />
 				<CommandList>
 					<CommandEmpty>No results found.</CommandEmpty>
@@ -63,7 +64,7 @@ export function LocationButton({
 								<CommandItem
 									key={location.key}
 									value={location.key}
-									className="rounded-xs cursor-pointer"
+									className="rounded-lg cursor-pointer"
 									onSelect={handleLocationSelection}
 								>
 									{location.label}

@@ -78,7 +78,7 @@ export function ResetPasswordForm() {
 
 	if (!token || !email) {
 		return (
-			<Card className="bg-card shadow-lg rounded-xs">
+			<Card className="bg-card shadow-lg rounded-lg">
 				<CardHeader className="text-center">
 					<Image
 						src={"images/favicon.png"}
@@ -97,7 +97,7 @@ export function ResetPasswordForm() {
 				<CardContent>
 					<Button
 						asChild
-						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
+						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg cursor-pointer"
 					>
 						<Link href="/auth/forgot-password">
 							Request new reset link
@@ -110,7 +110,7 @@ export function ResetPasswordForm() {
 
 	if (resetSuccess) {
 		return (
-			<Card className="bg-card shadow-lg rounded-xs">
+			<Card className="bg-card shadow-lg rounded-lg">
 				<CardHeader className="text-center space-y-4">
 					<Image
 						src={"images/favicon.png"}
@@ -135,7 +135,7 @@ export function ResetPasswordForm() {
 				<CardContent>
 					<Button
 						asChild
-						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
+						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg cursor-pointer"
 					>
 						<Link href="/login">Continue to login</Link>
 					</Button>
@@ -145,7 +145,7 @@ export function ResetPasswordForm() {
 	}
 
 	return (
-		<Card className="bg-card shadow-lg rounded-xs">
+		<Card className="bg-card shadow-lg rounded-lg">
 			<CardHeader className="text-center space-y-4">
 				<Image
 					src={"images/favicon.png"}
@@ -165,9 +165,9 @@ export function ResetPasswordForm() {
 			</CardHeader>
 			<CardContent>
 				<form
-					onSubmit={(e) => {
-						e.preventDefault();
-						e.stopPropagation();
+					onSubmit={(event) => {
+						event.preventDefault();
+						event.stopPropagation();
 						form.handleSubmit();
 					}}
 					className="space-y-4"
@@ -197,14 +197,16 @@ export function ResetPasswordForm() {
 										name={field.name}
 										value={field.state.value}
 										onBlur={field.handleBlur}
-										onChange={(e) =>
-											field.handleChange(e.target.value)
+										onChange={(event) =>
+											field.handleChange(
+												event.target.value,
+											)
 										}
 										type={
 											showPassword ? "text" : "password"
 										}
 										placeholder="Enter your new password"
-										className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-xs ${
+										className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-lg ${
 											field.state.meta.errors.length > 0
 												? "border-destructive"
 												: ""
@@ -263,8 +265,10 @@ export function ResetPasswordForm() {
 										name={field.name}
 										value={field.state.value}
 										onBlur={field.handleBlur}
-										onChange={(e) =>
-											field.handleChange(e.target.value)
+										onChange={(event) =>
+											field.handleChange(
+												event.target.value,
+											)
 										}
 										type={
 											showConfirmPassword
@@ -272,7 +276,7 @@ export function ResetPasswordForm() {
 												: "password"
 										}
 										placeholder="Confirm your new password"
-										className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-xs ${
+										className={`bg-background border-input text-foreground placeholder:text-muted-foreground pr-10 rounded-lg ${
 											field.state.meta.errors.length > 0
 												? "border-destructive"
 												: ""
@@ -307,7 +311,7 @@ export function ResetPasswordForm() {
 
 					<Button
 						type="submit"
-						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
+						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg cursor-pointer"
 						disabled={resetPasswordMutation.isPending}
 					>
 						{resetPasswordMutation.isPending ? (

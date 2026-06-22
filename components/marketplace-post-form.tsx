@@ -33,7 +33,7 @@ export function MarketplacePostForm() {
 
 	return (
 		<form action={formAction} className="space-y-4 px-6 lg:px-0">
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-lg">
 				<Label htmlFor="title">Title *</Label>
 				<Input
 					id="title"
@@ -48,7 +48,7 @@ export function MarketplacePostForm() {
 				)}
 			</div>
 
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-lg">
 				<Label htmlFor="content">Description *</Label>
 				<Textarea
 					id="content"
@@ -64,7 +64,7 @@ export function MarketplacePostForm() {
 			</div>
 
 			<div className="grid grid-cols-2 gap-4">
-				<div className="space-y-2 **:rounded-xs">
+				<div className="space-y-2 **:rounded-lg">
 					<Label htmlFor="unit_price">Price</Label>
 					<Input
 						id="unit_price"
@@ -75,7 +75,7 @@ export function MarketplacePostForm() {
 						placeholder="0.00"
 					/>
 				</div>
-				<div className="space-y-2 **:rounded-xs">
+				<div className="space-y-2 **:rounded-lg">
 					<Label htmlFor="currency">Currency</Label>
 					<Input
 						id="currency"
@@ -86,7 +86,7 @@ export function MarketplacePostForm() {
 				</div>
 			</div>
 
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-lg">
 				<Label htmlFor="location">Location</Label>
 				<Input
 					id="location"
@@ -95,7 +95,7 @@ export function MarketplacePostForm() {
 				/>
 			</div>
 
-			<div className="space-y-2 **:rounded-xs">
+			<div className="space-y-2 **:rounded-lg">
 				<Label htmlFor="images">Images</Label>
 				<Input
 					id="images"

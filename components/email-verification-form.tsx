@@ -57,9 +57,9 @@ export function EmailVerificationForm() {
 
 	return (
 		<form
-			onSubmit={(e) => {
-				e.preventDefault();
-				e.stopPropagation();
+			onSubmit={(event) => {
+				event.preventDefault();
+				event.stopPropagation();
 				form.handleSubmit();
 			}}
 			className="space-y-4"
@@ -95,7 +95,7 @@ export function EmailVerificationForm() {
 
 			<Button
 				type="submit"
-				className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xs cursor-pointer"
+				className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg cursor-pointer"
 				disabled={verifyEmailMutation.isPending}
 			>
 				{verifyEmailMutation.isPending ? (

@@ -37,14 +37,14 @@ export function CommentDialog({
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent
-				className="max-w-2xl overflow-y-scroll rounded-xs no-scrollbar max-h-[90vh] p-0 gap-0"
+				className="max-w-2xl overflow-y-scroll rounded-lg no-scrollbar max-h-[90vh] p-0 gap-0"
 				aria-describedby="Comments dialog"
 			>
 				<DialogHeader className="p-6 pb-0">
 					<DialogTitle className="sr-only">Post Comments</DialogTitle>
 				</DialogHeader>
 
-				<div className="flex flex-col h-full rounded-xs">
+				<div className="flex flex-col h-full rounded-lg">
 					{/* Original Post */}
 					<PostItem post={post} shouldHandlePostClick={false} />
 

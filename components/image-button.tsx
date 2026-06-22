@@ -30,7 +30,7 @@ export function ImageButton({
 				variant="ghost"
 				size="sm"
 				type="button"
-				className="text-muted-foreground hover:text-foreground cursor-pointer rounded-xs"
+				className="text-muted-foreground hover:text-foreground cursor-pointer rounded-full size-10"
 				aria-label="Add image"
 				title="Add image"
 				onClick={handleImagesSelection}

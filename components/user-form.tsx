@@ -109,7 +109,7 @@ function InputComponent({
 							field.handleChange(event.target.value)
 						}
 						type={type}
-						className={`bg-background border-input text-foreground placeholder:text-muted-foreground rounded-xs ${
+						className={`bg-background border-input text-foreground placeholder:text-muted-foreground rounded-lg ${
 							field.state.meta.isTouched &&
 							field.state.meta.errors.length > 0
 								? "border-destructive"
@@ -163,7 +163,7 @@ function TextareaComponent({
 						onChange={(event) =>
 							field.handleChange(event.target.value)
 						}
-						className={`bg-background border-input text-foreground placeholder:text-muted-foreground rounded-xs ${
+						className={`bg-background border-input text-foreground placeholder:text-muted-foreground rounded-lg ${
 							field.state.meta.isTouched &&
 							field.state.meta.errors.length > 0
 								? "border-destructive"
@@ -194,7 +194,7 @@ function SubmitComponent({ children, ...rest }: SubmitProps) {
 		<Button
 			type="submit"
 			disabled={form.state.isSubmitting}
-			className="w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer rounded-xs"
+			className="w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer rounded-lg"
 			{...rest}
 		>
 			{form.state.isSubmitting ? "Submitting..." : children}

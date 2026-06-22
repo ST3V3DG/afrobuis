@@ -109,7 +109,7 @@ export function CommentItem({
 									variant="ghost"
 									size="icon"
 									type="button"
-									className="size-6 opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 rounded-xs"
+									className="size-6 opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100 rounded-lg"
 									aria-label={`More options for ${comment.user.name}'s comment`}
 									aria-haspopup="true"
 								>
@@ -119,8 +119,8 @@ export function CommentItem({
 									/>
 								</Button>
 							</DropdownMenuTrigger>
-							<DropdownMenuContent className="rounded-xs">
-								<DropdownMenuItem className="p-0 rounded-xs">
+							<DropdownMenuContent className="rounded-lg">
+								<DropdownMenuItem className="p-0 rounded-lg">
 									<Button
 										variant="link"
 										className="w-full p-0 cursor-pointer justify-start"
@@ -129,7 +129,7 @@ export function CommentItem({
 										Share
 									</Button>
 								</DropdownMenuItem>
-								<DropdownMenuItem className="p-0 rounded-xs">
+								<DropdownMenuItem className="p-0 rounded-lg">
 									<Button
 										variant="link"
 										className="w-full p-0 cursor-pointer justify-start"
@@ -199,6 +199,7 @@ export function CommentItem({
 							>
 								<Composer
 									autoFocus
+									user={comment.user}
 									className="[&_textarea]:text-sm border"
 									placeholder={`Reply to ${comment.user.name}...`}
 									action="add_reply"
@@ -237,7 +238,7 @@ export function CommentItem({
 					<Button
 						onClick={() => setIsExpanded(!isExpanded)}
 						variant="link"
-						className="ml-12 text-xs font-medium text-primary hover:underline flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0 p-1 rounded-xs cursor-pointer"
+						className="ml-12 text-xs font-medium text-primary hover:underline flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0 p-1 rounded-lg cursor-pointer"
 						aria-label={
 							isExpanded
 								? "Hide replies"

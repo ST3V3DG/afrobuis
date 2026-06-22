@@ -13,15 +13,24 @@ export function CommentsList({ post_id }: { post_id: number }) {
 		queryFn: () => getPostComments(post_id),
 	});
 
-	if (commentsQuery.isPending) {
-		return <Loader size="md" />;
+	if (commentsQuery.isLoading) {
+		return <Loader variant="dark" size="md" />;
 	}
 
 	if (commentsQuery.error) {
 		return (
 			<div className="text-foreground/50 flex items-center justify-center h-1/2 gap-2">
 				<AlertTriangle />
-				<p>No posts available.</p>
+				<p>Failed to load comments.</p>
+			</div>
+		);
+	}
+
+	if (!commentsQuery?.data || commentsQuery?.data.length === 0) {
+		return (
+			<div className="h-full text-foreground/50 flex justify-center items-center gap-2">
+				<AlertTriangle />
+				<p>No comments available.</p>
 			</div>
 		);
 	}

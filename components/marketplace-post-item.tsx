@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -80,8 +81,8 @@ export function MarketplacePostItem({
 							<DropdownMenuTrigger>
 								<MoreHorizontal className="size-4 cursor-pointer" />
 							</DropdownMenuTrigger>
-							<DropdownMenuContent className="rounded-xs">
-								<DropdownMenuItem className="p-0 rounded-xs">
+							<DropdownMenuContent className="rounded-lg">
+								<DropdownMenuItem className="p-0 rounded-lg">
 									<Button
 										variant="link"
 										className="w-full p-0 cursor-pointer justify-start"
@@ -90,7 +91,7 @@ export function MarketplacePostItem({
 										Register
 									</Button>
 								</DropdownMenuItem>
-								<DropdownMenuItem className="p-0 rounded-xs">
+								<DropdownMenuItem className="p-0 rounded-lg">
 									<Button
 										variant="link"
 										className="w-full p-0 cursor-pointer justify-start"
@@ -107,7 +108,7 @@ export function MarketplacePostItem({
 				<div>
 					<div className="flex flex-col gap-4">
 						{
-							<div className="h-72 overflow-hidden">
+							<div className="h-72 overflow-hidden rounded-xl border relative">
 								<Image
 									src={
 										post.images && post.images?.length > 0
@@ -119,13 +120,16 @@ export function MarketplacePostItem({
 									height={200}
 									className="size-full object-cover"
 								/>
+								{post.unit_price && (
+									<Badge
+										variant="secondary"
+										className="font-bold text-end grow absolute bottom-2 right-2 rounded-full bg-secondary/80"
+									>{`${post.unit_price ?? "Free"} ${post.currency ?? "RUB"}`}</Badge>
+								)}
 							</div>
 						}
-						<p className="flex items-center justify-between">
-							<span className="line-clamp-1 shrink">
-								{post.title}
-							</span>
-							<span className="font-bold text-end grow">{`${post.unit_price ?? 0} ${post.currency ?? "RUB"}`}</span>
+						<p>
+							<span className="line-clamp-1">{post.title}</span>
 						</p>
 					</div>
 				</div>
