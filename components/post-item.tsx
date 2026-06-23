@@ -8,7 +8,6 @@ import { type MouseEvent, useState } from "react";
 import { CommentButton } from "@/components/comment-button";
 import { CommentDialog } from "@/components/comment-dialog";
 import { ContactButton } from "@/components/contact-button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -98,7 +97,7 @@ export function PostItem({
 				onClick={handlePostClick}
 			>
 				<div className="flex-1 min-w-0 gap-4 flex flex-col">
-					<div className="flex items-center gap-1 mb-2">
+					<div className="flex items-center gap-2 mb-2">
 						<UserAvatar
 							user={post.user}
 							onClick={(event) => event.stopPropagation()}
