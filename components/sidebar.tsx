@@ -87,7 +87,7 @@ export function Sidebar({ user }: { user: UserType }) {
 					<UserAvatar user={user} />
 					<Link
 						href={`/users/${user?.id}`}
-						className="line-clamp-1 overflow-hidden text-nowrap text-ellipsis"
+						className="line-clamp-1 overflow-hidden text-ellipsis"
 					>
 						<p className="font-semibold text-foreground group-hover:text-primary-foreground text-sm">
 							{user?.name}

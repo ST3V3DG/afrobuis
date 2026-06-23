@@ -64,6 +64,7 @@ export function PostItem({
 								width={200}
 								height={200}
 								className="size-full object-cover"
+								loading="eager"
 							/>
 						</div>
 					)}
