@@ -82,8 +82,8 @@ export async function UserProfile({ user }: { user: User }) {
 					</div>
 
 					<div className="flex flex-col items-stretch justify-between">
-					<ProfileEditButton user={user} />
-						<LogoutButton className=		"lg:hidden [&_button]:rounded-full"/>
+						<ProfileEditButton user={user} />
+						<LogoutButton className="lg:hidden [&_button]:rounded-full" />
 					</div>
 				</CardHeader>
 			</Card>

@@ -237,15 +237,14 @@ export function Composer({
 		<fieldset
 			className={cn(
 				"relative rounded-lg bg-background/50 backdrop-blur-sm transition-all duration-200",
-				isFocused &&
-					"border-primary/50 ring-2 ring-primary/5",
+				isFocused && "border-primary/50 ring-2 ring-primary/5",
 				className,
 			)}
 			aria-label="Comment input"
 		>
 			<div className="p-4">
 				<div className="flex gap-4">
-					<UserAvatar user={user}  />
+					<UserAvatar user={user} />
 					<div className="flex-1">
 						<label
 							htmlFor={uniqueId}

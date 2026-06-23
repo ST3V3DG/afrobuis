@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { SubmitButton } from "@/components/submit-button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -40,13 +41,13 @@ export function UsersForm({ data, operation }: UserFormProps) {
 	}, [state, router, operation]);
 
 	return (
-		<form action={formAction} className="space-y-4 px-6 lg:px-0">
+		<form action={formAction} className="space-y-4 lg:px-0">
 			{operation === "update" && data?.id && (
-				<input type="hidden" name="id" value={data.id} />
+				<Input type="hidden" name="id" value={data.id} />
 			)}
-			<div className="space-y-2 **:rounded-full ">
-				<Label htmlFor="name">
-					Name<span className="text-red-500">*</span>:
+			<div className="space-y-2 **:rounded-lg ">
+				<Label className="block" htmlFor="name">
+					Name<span className="text-destructive">*</span>
 				</Label>
 				<Input
 					id="name"
@@ -61,9 +62,9 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-full ">
-				<Label htmlFor="email">
-					Email<span className="text-red-500">*</span>:
+			<div className="space-y-2 **:rounded-lg ">
+				<Label className="block" htmlFor="email">
+					Email<span className="text-destructive">*</span>
 				</Label>
 				<Input
 					id="email"
@@ -79,120 +80,132 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					</p>
 				)}
 			</div>
-			<div className="space-y-2 **:rounded-full ">
-				<Label htmlFor="phone">
-					Phone<span className="text-red-500">*</span>:
-				</Label>
-				<Input
-					id="phone"
-					name="phone"
-					placeholder="Enter your phone number"
-					defaultValue={data?.phone}
-				/>
-				{state.errors?.phone && (
-					<p className="text-sm text-destructive">
-						{state.errors.phone[0]}
-					</p>
-				)}
-			</div>
-			<div className="space-y-2 **:rounded-full ">
-				<Label htmlFor="adresse">
-					Address<span className="text-red-500">*</span>:
-				</Label>
-				<Input
-					id="adresse"
-					name="adresse"
-					placeholder="Enter your address"
-					defaultValue={data?.adresse}
-				/>
-				{state.errors?.adresse && (
-					<p className="text-sm text-destructive">
-						{state.errors.adresse[0]}
-					</p>
-				)}
-			</div>
-			<div className="space-y-2 **:rounded-lg ">
-				<Label htmlFor="bio">Bio:</Label>
-				<Textarea
-					id="bio"
-					name="bio"
-					placeholder="Tell us a little bit about yourself"
-					defaultValue={data?.bio}
-				/>
-				{state.errors?.bio && (
-					<p className="text-sm text-destructive">
-						{state.errors.bio[0]}
-					</p>
-				)}
-			</div>
 
-			{/* Password Field */}
-			<div className="space-y-2 **:rounded-full ">
-				<Label htmlFor="password">
-					Password<span className="text-red-500">*</span>:
-				</Label>
-				<div className="relative w-full">
+			<div className="grid lg:grid-cols-2 gap-4">
+				<div className="space-y-2 **:rounded-lg ">
+					<Label className="block" htmlFor="phone">
+						Phone<span className="text-destructive">*</span>
+					</Label>
 					<Input
-						id="password"
-						name="password"
-						type={showPassword ? "text" : "password"}
-						placeholder="Enter a password"
-						required={operation === "create"}
+						id="phone"
+						name="phone"
+						placeholder="Enter your phone number"
+						defaultValue={data?.phone}
 					/>
-					<button
-						type="button"
-						className="flex absolute inset-y-0 right-0 items-center px-3"
-						onClick={() => setShowPassword(!showPassword)}
-					>
-						{showPassword ? (
-							<EyeOff className="size-4" />
-						) : (
-							<Eye className="size-4" />
-						)}
-					</button>
+					{state.errors?.phone && (
+						<p className="text-sm text-destructive">
+							{state.errors.phone[0]}
+						</p>
+					)}
 				</div>
-				{state.errors?.password && (
-					<p className="text-sm text-destructive">
-						{state.errors.password[0]}
-					</p>
-				)}
-			</div>
-
-			{/* Confirm Password Field */}
-			<div className="space-y-2 **:rounded-full">
-				<Label htmlFor="password_confirmation">
-					Password confirmation<span className="text-red-500">*</span>
-					:
-				</Label>
-				<div className="relative w-full">
+				<div className="space-y-2 **:rounded-lg ">
+					<Label className="block" htmlFor="adresse">
+						Address<span className="text-destructive">*</span>
+					</Label>
 					<Input
-						id="password_confirmation"
-						name="password_confirmation"
-						type={showConfirmPassword ? "text" : "password"}
-						placeholder="Confirm your password"
+						id="adresse"
+						name="adresse"
+						placeholder="Ex: Russia, Moscow-Arbat"
+						defaultValue={data?.adresse}
 					/>
-					<button
-						type="button"
-						className="flex absolute inset-y-0 right-0 items-center px-3"
-						onClick={() =>
-							setShowConfirmPassword(!showConfirmPassword)
-						}
-					>
-						{showConfirmPassword ? (
-							<EyeOff className="size-4" />
-						) : (
-							<Eye className="size-4" />
-						)}
-					</button>
+					{state.errors?.adresse && (
+						<p className="text-sm text-destructive">
+							{state.errors.adresse[0]}
+						</p>
+					)}
 				</div>
-				{state.errors?.password_confirmation && (
-					<p className="text-sm text-destructive">
-						{state.errors.password_confirmation[0]}
-					</p>
-				)}
 			</div>
 
-			<SubmitButton className="mb-4">
+			{operation === "update" && (
+				<div className="space-y-2 **:rounded-lg ">
+					<Label className="block" htmlFor="bio">
+						Bio:
+					</Label>
+					<Textarea
+						id="bio"
+						name="bio"
+						placeholder="Tell us a little bit about yourself"
+						defaultValue={data?.bio}
+					/>
+					{state.errors?.bio && (
+						<p className="text-sm text-destructive">
+							{state.errors.bio[0]}
+						</p>
+					)}
+				</div>
+			)}
+
+			<div className="grid lg:grid-cols-2 gap-4">
+				{/* Password Field */}
+				<div className="space-y-2 **:rounded-lg ">
+					<Label className="block" htmlFor="password">
+						Password<span className="text-destructive">*</span>
+					</Label>
+					<div className="relative w-full">
+						<Input
+							id="password"
+							name="password"
+							type={showPassword ? "text" : "password"}
+							placeholder="Enter a password"
+							required={operation === "create"}
+						/>
+						<Button
+							variant="ghost"
+							type="button"
+							className="flex absolute inset-y-0 right-0 items-center px-3 cursor-pointer"
+							onClick={() => setShowPassword(!showPassword)}
+						>
+							{showPassword ? (
+								<EyeOff className="size-4" />
+							) : (
+								<Eye className="size-4" />
+							)}
+						</Button>
+					</div>
+					{state.errors?.password && (
+						<p className="text-sm text-destructive">
+							{state.errors.password[0]}
+						</p>
+					)}
+				</div>
+
+				{/* Confirm Password Field */}
+				<div className="space-y-2 **:rounded-lg">
+					<Label className="block" htmlFor="password_confirmation">
+						Password confirmation
+						<span className="text-destructive">*</span>
+					</Label>
+					<div className="relative w-full">
+						<Input
+							id="password_confirmation"
+							name="password_confirmation"
+							type={showConfirmPassword ? "text" : "password"}
+							placeholder="Confirm your password"
+						/>
+						<Button
+							variant="ghost"
+							type="button"
+							className="flex absolute inset-y-0 right-0 items-center px-3 cursor-pointer"
+							onClick={() =>
+								setShowConfirmPassword(!showConfirmPassword)
+							}
+						>
+							{showConfirmPassword ? (
+								<EyeOff className="size-4" />
+							) : (
+								<Eye className="size-4" />
+							)}
+						</Button>
+					</div>
+					{state.errors?.password_confirmation && (
+						<p className="text-sm text-destructive">
+							{state.errors.password_confirmation[0]}
+						</p>
+					)}
+				</div>
+			</div>
+
+			<SubmitButton>
 				{operation === "create" ? "Create Account" : "Update Account"}
 			</SubmitButton>
 		</form>

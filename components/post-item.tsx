@@ -5,6 +5,9 @@ import { Bookmark, CircleSlashed, MoreHorizontal } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, useState } from "react";
+import { CommentButton } from "@/components/comment-button";
+import { CommentDialog } from "@/components/comment-dialog";
+import { ContactButton } from "@/components/contact-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +17,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { Post } from "@/lib/types";
-import { CommentDialog } from "./comment-dialog";
+import { UserAvatar } from "./user-avatar";
 
 export function PostItem({
 	post,
@@ -94,41 +97,36 @@ export function PostItem({
 				className={`p-4  ${shouldHandlePostClick && "cursor-pointer hover:bg-muted/50"}`}
 				onClick={handlePostClick}
 			>
-				<div className="flex-1 min-w-0 gap-6 flex flex-col">
-					<div className="flex items-center gap-1">
-						<Avatar
-							className="mr-1"
+				<div className="flex-1 min-w-0 gap-4 flex flex-col">
+					<div className="flex items-center gap-1 mb-2">
+						<UserAvatar
+							user={post.user}
 							onClick={(event) => event.stopPropagation()}
-						>
-							<AvatarImage
-								src={post.user.profile_photo_path}
-								alt={post.user.name}
-							/>
-							<AvatarFallback className="bg-primary/10 text-primary font-semibold uppercase">
-								{post.user.name
-									.split(" ")
-									.map((chunk) => chunk[0])
-									.join("")}
-							</AvatarFallback>
-						</Avatar>
-						<h3
-							className="font-semibold text-foreground"
-							onClick={(event) => handleUserNameClick(event)}
-						>
-							{post.user.name}
-						</h3>
-						{/*<span
-								className="text-muted-foreground"
+						/>
+						<div className="flex flex-col gap-px">
+							<div className="flex items-center gap-1">
+								<h3
+									className="font-semibold text-foreground text-nowrap"
+									onClick={(event) =>
+										handleUserNameClick(event)
+									}
+								>
+									{post.user.name}
+								</h3>
+								<span className="text-muted-foreground">·</span>
+								<span className="text-muted-foreground text-nowrap line-clamp-1 overflow-hidden text-ellipsis">
+									{formatDistanceToNow(post.created_at, {
+										addSuffix: true,
+									})}
+								</span>
+							</div>
+							<span
+								className="text-muted-foreground text-sm capitalize"
 								onClick={(event) => event.stopPropagation()}
 							>
-								{`@${post.user.name.replace(" ", "")}`}
-							</span>*/}
-						<span className="text-muted-foreground">·</span>
-						<span className="text-muted-foreground">
-							{formatDistanceToNow(post.created_at, {
-								addSuffix: true,
-							})}
-						</span>
+								{post.location ?? post.user.adresse}
+							</span>
+						</div>
 						<div
 							className="ml-auto"
 							onClick={(event) => event.stopPropagation()}
@@ -163,15 +161,28 @@ export function PostItem({
 
 					<div>{renderContent()}</div>
 
-					{/*<div className="flex items-center justify-start gap-2 mt-4 max-w-md">
-							<CommentButton post={post} count={post.comments?.length} />
-							 <RepostButton post={post} count={post.numberReposts} />
-              <LikeButton post={post} />
-							<ShareButton />
-						</div>*/}
+					<div className="flex justify-between">
+						<div className="flex items-center justify-start gap-2">
+							<CommentButton
+								post={post}
+								count={post.comments?.length ?? 0}
+							/>
+							{/*<RepostButton post={post} count={post.numberReposts} />
+                     <LikeButton post={post} />
+							<ShareButton />*/}
+						</div>
+						<ContactButton
+							onClick={(event) => event.stopPropagation()}
+							address={post.user.adresse}
+							className="bg-primary/20 text-primary dark:text-white outline"
+							email={post.user.email}
+							phone={post.user.phone}
+						/>
+					</div>
 				</div>
 			</div>
 			<CommentDialog
+				user={post.user}
 				post={post}
 				open={showDialog}
 				onOpenChange={() => setShowDialog(!showDialog)}

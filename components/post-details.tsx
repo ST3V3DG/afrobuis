@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactButton } from "@/components/contact-button";
 import { Header } from "@/components/header";
+import { MobileNav } from "@/components/mobile-nav";
+import { UserAvatar } from "@/components/user-avatar";
 import type { Post, User } from "@/lib/types";
-import { MobileNav } from "./mobile-nav";
-import { UserAvatar } from "./user-avatar";
 
 export function PostDetails({
 	post,
@@ -72,8 +72,8 @@ export function PostDetails({
 				</div>
 
 				<ContactButton
-          address={post.user.adresse}
-          className="mb-4"
+					address={post.user.adresse}
+					className="mb-4"
 					email={post.user.email}
 					phone={post.user.phone ?? ""}
 				/>

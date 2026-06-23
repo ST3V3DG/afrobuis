@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { Composer } from "@/components/composer";
+import { Loader } from "@/components/loader";
+import { PostItem } from "@/components/post-item";
 import {
 	Dialog,
 	DialogContent,
@@ -11,9 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import type { Post } from "@/lib/types";
-import { Loader } from "./loader";
-import { PostItem } from "./post-item";
+import type { Post, User } from "@/lib/types";
 
 const CommentsList = dynamic(
 	() =>
@@ -26,10 +26,12 @@ const CommentsList = dynamic(
 );
 
 export function CommentDialog({
+	user,
 	post,
 	open,
 	onOpenChange,
 }: {
+	user: User;
 	post: Post;
 	open: boolean;
 	onOpenChange: () => void;
@@ -53,6 +55,7 @@ export function CommentDialog({
 					{/* Enhanced Comment Input */}
 					<div className="p-4">
 						<Composer
+							user={user}
 							className="[&_textarea]:text-sm border"
 							action="add_comment"
 							placeholder="Post your reply"

@@ -7,7 +7,7 @@
 		"check": "biome check --write",
 		"dev": "next dev --turbo",
 		"format": "biome format --write",
-		"lint": "biome lint --write",
+		"lint": "biome lint --write --unsafe",
 		"start": "next start"
 	},
 	"dependencies": {

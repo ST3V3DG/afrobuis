@@ -13,8 +13,8 @@ export function NewPostBar({ user }: { user: User }) {
 	return (
 		<DrawerDialog
 			buttonTrigger={
-        <Button
-          size="lg"
+				<Button
+					size="lg"
 					variant="ghost"
 					className="grow rounded-full cursor-pointer p-0 hover:bg-transparent dark:hover:bg-transparent"
 				>

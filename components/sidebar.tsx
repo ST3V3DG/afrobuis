@@ -47,7 +47,7 @@ export function Sidebar({ user }: { user: UserType }) {
 		<div className="h-full px-4">
 			<div className="h-full p-4 flex flex-col bg-background rounded-lg">
 				{/* Logo */}
-				<div className="mb-8">
+				<div className="mb-8 w-44">
 					<Image
 						src={"/images/full-logo.png"}
 						priority={true}
@@ -64,7 +64,7 @@ export function Sidebar({ user }: { user: UserType }) {
 						<Link key={item.label} href={item.href}>
 							<Button
 								variant="ghost"
-								className={`w-full justify-start font-bold cursor-pointer hover:bg-primary hover:text-primary-foreground rounded-full text-foreground ${
+								className={`w-full text-base justify-start font-bold cursor-pointer hover:bg-primary hover:text-primary-foreground rounded-full text-foreground ${
 									pathname === item.href &&
 									"bg-primary text-primary-foreground hover:bg-primary/80 dark:hover:bg-primary/80"
 								}`}
@@ -77,7 +77,7 @@ export function Sidebar({ user }: { user: UserType }) {
 				</nav>
 
 				{/* Post Button */}
-				<Button className="bg-primary hover:bg-primary/90 rounded-full py-3 font-bold mb-4 cursor-pointer text-primary-foreground flex items-center justify-center gap-2">
+				<Button className="bg-primary text-base hover:bg-primary/90 rounded-full py-3 font-bold mb-4 cursor-pointer text-primary-foreground flex items-center justify-center gap-2">
 					<span>Post</span>
 					<Send className="size-4" />
 				</Button>
@@ -85,9 +85,12 @@ export function Sidebar({ user }: { user: UserType }) {
 				{/* User Profile */}
 				<div className="flex items-center gap-2 p-2 rounded-full hover:bg-primary cursor-pointer group">
 					<UserAvatar user={user} />
-					<Link href={`/users/${user?.id}`} className="shrink">
-						<p className="font-semibold text-foreground group-hover:text-primary-foreground text-sm line-clamp-1 overflow-hidden">
-							{user?.name}wedsg\rf
+					<Link
+						href={`/users/${user?.id}`}
+						className="line-clamp-1 overflow-hidden text-nowrap text-ellipsis"
+					>
+						<p className="font-semibold text-foreground group-hover:text-primary-foreground text-sm">
+							{user?.name}
 						</p>
 						{/*<p className="text-muted-foreground text-xs group-hover:text-primary-foreground/80">
 						@{user?.name}
@@ -111,7 +114,7 @@ export function Sidebar({ user }: { user: UserType }) {
 								<DropdownMenuSeparator />
 								{/*<DropdownMenuItem>Settings</DropdownMenuItem>*/}
 								<DropdownMenuItem asChild>
-									<LogoutButton className=									"[&_button]:bg-transparent [&_button]:dark:bg-transparent [&_button]:text-destructive [&_button]:hover:text-white [&_svg]:stroke-destructive [&_svg]:hover:stroke-white"/>
+									<LogoutButton className="[&_button]:bg-transparent [&_button]:dark:bg-transparent [&_button]:text-destructive [&_button]:hover:text-white [&_svg]:stroke-destructive [&_svg]:hover:stroke-white" />
 								</DropdownMenuItem>
 							</DropdownMenuContent>
 						</DropdownMenu>

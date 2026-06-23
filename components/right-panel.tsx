@@ -4,6 +4,7 @@ import { TrendingUp } from "lucide-react";
 import { useState } from "react";
 import { SearchBar } from "@/components/search-bar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 // import { UserAvatar } from "@/components/user-avatar";
 
 const trendingTopics = [

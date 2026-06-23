@@ -194,7 +194,7 @@ function SubmitComponent({ children, ...rest }: SubmitProps) {
 		<Button
 			type="submit"
 			disabled={form.state.isSubmitting}
-			className="w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer rounded-lg"
+			className="w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer rounded-full"
 			{...rest}
 		>
 			{form.state.isSubmitting ? "Submitting..." : children}

@@ -48,10 +48,10 @@ export function LoginForm() {
 		<form action={formAction} className="space-y-4">
 			<div className="space-y-2">
 				<Label htmlFor="email" className="text-foreground">
-					Email:
+					Email
 				</Label>
 				<Input
-					className="rounded-full"
+					className="rounded-lg"
 					id="email"
 					name="email"
 					type="email"
@@ -67,7 +67,7 @@ export function LoginForm() {
 			<div className="space-y-2">
 				<div className="flex items-center justify-between">
 					<Label htmlFor="password" className="text-foreground">
-						Password:
+						Password
 					</Label>
 					<Link
 						href="/auth/forgot-password"
@@ -78,7 +78,7 @@ export function LoginForm() {
 				</div>
 				<div className="relative w-full">
 					<Input
-						className="rounded-full"
+						className="rounded-lg"
 						id="password"
 						name="password"
 						type={showPassword ? "text" : "password"}
@@ -86,7 +86,7 @@ export function LoginForm() {
 					/>
 					<Button
 						type="button"
-						className="flex absolute inset-y-0 right-0 items-center px-3 hover:cursor-pointer text-muted-foreground hover:text-foreground rounded-full"
+						className="flex absolute inset-y-0 right-0 items-center px-3 hover:cursor-pointer text-muted-foreground hover:text-foreground rounded-lg"
 						onClick={() => setShowPassword(!showPassword)}
 						variant="ghost"
 						size="icon"
