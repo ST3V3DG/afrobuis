@@ -47,7 +47,7 @@ export function Sidebar({ user }: { user: UserType }) {
 		<div className="h-full px-4">
 			<div className="h-full p-4 flex flex-col bg-background rounded-lg">
 				{/* Logo */}
-				<div className="mb-8">
+				<div className="mb-8 w-44">
 					<Image
 						src={"/images/full-logo.png"}
 						priority={true}
@@ -85,9 +85,9 @@ export function Sidebar({ user }: { user: UserType }) {
 				{/* User Profile */}
 				<div className="flex items-center gap-2 p-2 rounded-full hover:bg-primary cursor-pointer group">
 					<UserAvatar user={user} />
-					<Link href={`/users/${user?.id}`} className="shrink">
-						<p className="font-semibold text-foreground group-hover:text-primary-foreground text-sm line-clamp-1 overflow-hidden">
-							{user?.name}wedsg\rf
+					<Link href={`/users/${user?.id}`} className="line-clamp-1 overflow-hidden text-nowrap text-ellipsis">
+						<p className="font-semibold text-foreground group-hover:text-primary-foreground text-sm">
+							{user?.name}
 						</p>
 						{/*<p className="text-muted-foreground text-xs group-hover:text-primary-foreground/80">
 						@{user?.name}

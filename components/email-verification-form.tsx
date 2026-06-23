@@ -95,7 +95,7 @@ export function EmailVerificationForm() {
 
 			<Button
 				type="submit"
-				className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg cursor-pointer"
+				className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-full cursor-pointer"
 				disabled={verifyEmailMutation.isPending}
 			>
 				{verifyEmailMutation.isPending ? (

@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Header } from "@/components/header";
@@ -47,7 +46,7 @@ export function Feed({
 					<Header title={title}>
 						<div className="w-full">
 							<SearchBar
-								className="lg:hidden"
+								className="hidden"
 								onSearch={setDebouncedSearch}
 								placeholder={`Search ${title.toLowerCase()}...`}
 							/>

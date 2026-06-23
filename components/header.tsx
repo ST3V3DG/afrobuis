@@ -26,7 +26,7 @@ export function Header({
         <h1 className="text-xl font-bold text-foreground hidden lg:block">
           {title}
         </h1>
-        <div className="lg:hidden w-36">
+        <Link href="/" className="lg:hidden w-44">
           <Image
             src={"/images/full-logo.png"}
             priority={true}
@@ -34,7 +34,7 @@ export function Header({
             width={500}
             height={100}
           />
-        </div>
+        </Link>
         {children}
         <div className="flex gap-2">
           <Link href="/notifications">

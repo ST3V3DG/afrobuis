@@ -1,27 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { type MouseEventHandler, useState } from "react";
+import { CopyButton } from "@/components/copy-button";
 import { DrawerDialog } from "@/components/drawer-dialog";
 import { cn } from "@/lib/utils";
-import { CopyButton } from "./copy-button";
 
 export function ContactButton({
 	phone,
 	email,
 	address,
-	className,
+  className,
+	onClick,
 }: {
 	phone: string;
 	email?: string;
 	address?: string;
-	className?: string;
+  className?: string;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
 }) {
-	const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
 	return (
 		<DrawerDialog
 			isOpen={isOpen}
-			onOpenChange={() => setIsOpen(!isOpen)}
+      onOpenChange={() => setIsOpen(!isOpen)}
+			onClick={onClick ? onClick : undefined}
 			buttonText="Contact"
 			buttonClasses={cn(
 				"bg-primary hover:bg-primary/90 text-primary-foreground rounded-full cursor-pointer",

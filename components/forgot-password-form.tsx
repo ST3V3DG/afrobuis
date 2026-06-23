@@ -180,7 +180,7 @@ export function ForgotPasswordForm() {
 
 					<Button
 						type="submit"
-						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg cursor-pointer"
+						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-full cursor-pointer"
 						disabled={forgotPasswordMutation.isPending}
 					>
 						{forgotPasswordMutation.isPending ? (
@@ -190,14 +190,14 @@ export function ForgotPasswordForm() {
 						)}
 					</Button>
 
-					<div className="text-center">
+					<div className="text-end">
 						<Button
 							asChild
 							variant="link"
 							className="text-sm text-muted-foreground hover:text-foreground"
 						>
 							<Link href="/login">
-								<ArrowLeft className="size-4 mr-1" />
+								<ArrowLeft className="size-4 mr-px" />
 								Back to login
 							</Link>
 						</Button>

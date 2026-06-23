@@ -3,9 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle } from "lucide-react";
 import { CommentItem } from "@/components/comment-item";
+import { Loader } from "@/components/loader";
 import type { Comment } from "@/lib/types";
 import { getPostComments } from "@/server/comment";
-import { Loader } from "./loader";
 
 export function CommentsList({ post_id }: { post_id: number }) {
 	const commentsQuery = useQuery({

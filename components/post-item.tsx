@@ -5,6 +5,9 @@ import { Bookmark, CircleSlashed, MoreHorizontal } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, useState } from "react";
+import { CommentButton } from "@/components/comment-button";
+import { CommentDialog } from "@/components/comment-dialog";
+import { ContactButton } from "@/components/contact-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +17,6 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { Post } from "@/lib/types";
-import { CommentDialog } from "./comment-dialog";
 
 export function PostItem({
 	post,
@@ -86,7 +88,7 @@ export function PostItem({
 				</Button>
 			</div>
 		);
-	};
+  };
 
 	return (
 		<>
@@ -94,8 +96,8 @@ export function PostItem({
 				className={`p-4  ${shouldHandlePostClick && "cursor-pointer hover:bg-muted/50"}`}
 				onClick={handlePostClick}
 			>
-				<div className="flex-1 min-w-0 gap-6 flex flex-col">
-					<div className="flex items-center gap-1">
+				<div className="flex-1 min-w-0 gap-4 flex flex-col">
+					<div className="flex items-center gap-1 mb-2">
 						<Avatar
 							className="mr-1"
 							onClick={(event) => event.stopPropagation()}
@@ -163,15 +165,19 @@ export function PostItem({
 
 					<div>{renderContent()}</div>
 
-					{/*<div className="flex items-center justify-start gap-2 mt-4 max-w-md">
-							<CommentButton post={post} count={post.comments?.length} />
-							 <RepostButton post={post} count={post.numberReposts} />
-              <LikeButton post={post} />
-							<ShareButton />
-						</div>*/}
+          <div className="flex justify-between">
+            <div className="flex items-center justify-start gap-2">
+							<CommentButton post={post} count={post.comments?.length ?? 0} />
+							 {/*<RepostButton post={post} count={post.numberReposts} />
+                     <LikeButton post={post} />
+							<ShareButton />*/}
+            </div>
+						<ContactButton onClick={(event) => event.stopPropagation()} address={post.user.adresse} className="bg-primary/20 text-primary dark:text-white outline" email={post.user.email} phone={post.user.phone} />
+					</div>
 				</div>
 			</div>
-			<CommentDialog
+      <CommentDialog
+        user={post.user}
 				post={post}
 				open={showDialog}
 				onOpenChange={() => setShowDialog(!showDialog)}

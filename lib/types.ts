@@ -77,7 +77,7 @@ export type Category = {
 
 export type CommentButtonProps = {
 	post?: Post;
-	count?: number;
+	count: number;
 	className?: string;
 	onClick?: () => void;
 };

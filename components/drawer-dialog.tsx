@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -32,6 +32,7 @@ export function DrawerDialog({
   description,
   isOpen,
   onOpenChange,
+  onClick,
   title,
   buttonTrigger,
 }: {
@@ -43,6 +44,7 @@ export function DrawerDialog({
   description?: string;
   isOpen: boolean;
   onOpenChange?: () => void;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
   title?: string;
   buttonTrigger?: ReactNode;
   }) {
@@ -50,6 +52,7 @@ export function DrawerDialog({
     <Button className={cn("rounded-full", buttonClasses)}
       variant={buttonVariant}
       size={buttonSize}
+      onClick={onClick ? onClick : undefined}
       suppressHydrationWarning
     >
       {buttonText}
@@ -62,7 +65,7 @@ export function DrawerDialog({
         <DialogTrigger asChild>
           {trigger}
         </DialogTrigger>
-        <DialogContent className="sm:max-w-3/4 bg-background rounded-lg">
+        <DialogContent className="sm:max-w-1/2 bg-background rounded-lg">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
             {description && (
