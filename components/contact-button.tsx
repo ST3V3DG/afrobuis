@@ -27,7 +27,7 @@ export function ContactButton({
 			onClick={onClick}
 			buttonText="Contact"
 			buttonClasses={cn(
-				"bg-primary hover:bg-primary/90 text-primary-foreground rounded-full cursor-pointer",
+				"bg-primary hover:bg-primary/90 text-primary-foreground rounded-full cursor-pointer h-10",
 				className,
 			)}
 			title="Contact"

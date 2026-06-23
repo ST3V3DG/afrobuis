@@ -22,7 +22,7 @@ export function NewPostBar({ user }: { user: User }) {
 						What's up ?
 					</div>
 					<div className="size-10 rounded-full bg-primary flex justify-center items-center">
-						<Plus className="size-4 stroke-white" />
+						<Plus className="size-5 stroke-white" />
 					</div>
 				</Button>
 			}

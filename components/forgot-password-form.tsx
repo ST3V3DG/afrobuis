@@ -95,7 +95,7 @@ export function ForgotPasswordForm() {
 						className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
 					>
 						<Link href="/login">
-							<ArrowLeft className="size-4 mr-2" />
+							<ArrowLeft className="size-5 mr-2" />
 							Back to login
 						</Link>
 					</Button>
@@ -197,7 +197,7 @@ export function ForgotPasswordForm() {
 							className="text-sm text-muted-foreground hover:text-foreground"
 						>
 							<Link href="/login">
-								<ArrowLeft className="size-4 mr-px" />
+								<ArrowLeft className="size-5 mr-px" />
 								Back to login
 							</Link>
 						</Button>

@@ -222,9 +222,9 @@ export function ResetPasswordForm() {
 										}
 									>
 										{showPassword ? (
-											<EyeOff className="size-4" />
+											<EyeOff className="size-5" />
 										) : (
-											<Eye className="size-4" />
+											<Eye className="size-5" />
 										)}
 									</Button>
 								</div>
@@ -294,9 +294,9 @@ export function ResetPasswordForm() {
 										}
 									>
 										{showConfirmPassword ? (
-											<EyeOff className="size-4" />
+											<EyeOff className="size-5" />
 										) : (
-											<Eye className="size-4" />
+											<Eye className="size-5" />
 										)}
 									</Button>
 								</div>

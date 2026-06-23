@@ -7,7 +7,7 @@ type LoaderProps = {
 };
 
 const sizeMap = {
-	sm: "size-4",
+	sm: "size-5",
 	md: "size-8",
 	lg: "size-16",
 	xl: "size-24",

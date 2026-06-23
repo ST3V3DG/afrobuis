@@ -64,12 +64,12 @@ export function Sidebar({ user }: { user: UserType }) {
 						<Link key={item.label} href={item.href}>
 							<Button
 								variant="ghost"
-								className={`w-full text-base justify-start font-bold cursor-pointer hover:bg-primary hover:text-primary-foreground rounded-full text-foreground ${
+								className={`w-full text-base justify-start font-bold cursor-pointer hover:bg-primary hover:text-primary-foreground rounded-full text-foreground h-10 ${
 									pathname === item.href &&
 									"bg-primary text-primary-foreground hover:bg-primary/80 dark:hover:bg-primary/80"
 								}`}
 							>
-								<item.icon className="size-4 mr-2" />
+								<item.icon className="size-5 mr-2" />
 								<span>{item.label}</span>
 							</Button>
 						</Link>
@@ -77,9 +77,9 @@ export function Sidebar({ user }: { user: UserType }) {
 				</nav>
 
 				{/* Post Button */}
-				<Button className="bg-primary text-base hover:bg-primary/90 rounded-full py-3 font-bold mb-4 cursor-pointer text-primary-foreground flex items-center justify-center gap-2">
+				<Button className="bg-primary text-base hover:bg-primary/90 rounded-full py-3 font-bold mb-4 cursor-pointer text-primary-foreground flex items-center justify-center gap-2 h-10">
 					<span>Post</span>
-					<Send className="size-4" />
+					<Send className="size-5" />
 				</Button>
 
 				{/* User Profile */}

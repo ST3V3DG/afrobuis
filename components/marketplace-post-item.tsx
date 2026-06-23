@@ -79,7 +79,7 @@ export function MarketplacePostItem({
 					>
 						<DropdownMenu>
 							<DropdownMenuTrigger>
-								<MoreHorizontal className="size-4 cursor-pointer" />
+								<MoreHorizontal className="size-5 cursor-pointer" />
 							</DropdownMenuTrigger>
 							<DropdownMenuContent className="rounded-lg">
 								<DropdownMenuItem className="p-0 rounded-lg">

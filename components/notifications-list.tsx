@@ -56,13 +56,13 @@ const notifications = [
 const getNotificationIcon = (type: string) => {
 	switch (type) {
 		case "like":
-			return <Heart className="size-4 text-red-500" />;
+			return <Heart className="size-5 text-red-500" />;
 		case "comment":
-			return <MessageCircle className="size-4 text-primary" />;
+			return <MessageCircle className="size-5 text-primary" />;
 		case "repost":
-			return <Repeat2 className="size-4 text-green-500" />;
+			return <Repeat2 className="size-5 text-green-500" />;
 		case "follow":
-			return <UserPlus className="size-4 text-primary" />;
+			return <UserPlus className="size-5 text-primary" />;
 		default:
 			return null;
 	}

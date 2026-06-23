@@ -114,7 +114,7 @@ export function CommentItem({
 									aria-haspopup="true"
 								>
 									<MoreHorizontal
-										className="size-4 text-muted-foreground"
+										className="size-5 text-muted-foreground"
 										aria-hidden="true"
 									/>
 								</Button>
@@ -177,7 +177,7 @@ export function CommentItem({
 							size="sm"
 						>
 							<MessageCircle
-								className="size-4"
+								className="size-5"
 								aria-hidden="true"
 							/>
 							Reply

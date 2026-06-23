@@ -80,19 +80,19 @@ export default function RegisterPage() {
 					<div className="flex flex-col gap-4 justify-end">
 						<div className="flex items-center gap-2">
 							<div className="rounded-lg bg-white/20 p-3 backdrop-blur-2xl border border-white/50">
-								<Shield className="size-4" />
+								<Shield className="size-5" />
 							</div>
 							<span>Secured connexion</span>
 						</div>
 						<div className="flex items-center gap-2">
 							<div className="rounded-lg bg-white/20 p-3 backdrop-blur-2xl border border-white/50">
-								<Users className="size-4" />
+								<Users className="size-5" />
 							</div>
 							<span>Large community</span>
 						</div>
 						<div className="flex items-center gap-2">
 							<div className="rounded-lg bg-white/20 p-3 backdrop-blur-2xl border border-white/50">
-								<Globe className="size-4" />
+								<Globe className="size-5" />
 							</div>
 							<span>Internationalization</span>
 						</div>

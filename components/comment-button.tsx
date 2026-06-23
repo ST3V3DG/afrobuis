@@ -11,7 +11,7 @@ export function CommentButton({ count, className }: CommentButtonProps) {
 			variant="ghost"
 			size="sm"
 			className={cn(
-				"text-muted-foreground hover:text-primary hover:bg-primary/10 cursor-pointer p-4 rounded-full",
+				"text-muted-foreground hover:text-primary hover:bg-primary/10 cursor-pointer p-4 rounded-full h-10",
 				className,
 			)}
 		>

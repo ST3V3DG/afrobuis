@@ -156,9 +156,9 @@ export function UsersForm({ data, operation }: UserFormProps) {
 							onClick={() => setShowPassword(!showPassword)}
 						>
 							{showPassword ? (
-								<EyeOff className="size-4" />
+								<EyeOff className="size-5" />
 							) : (
-								<Eye className="size-4" />
+								<Eye className="size-5" />
 							)}
 						</Button>
 					</div>
@@ -191,9 +191,9 @@ export function UsersForm({ data, operation }: UserFormProps) {
 							}
 						>
 							{showConfirmPassword ? (
-								<EyeOff className="size-4" />
+								<EyeOff className="size-5" />
 							) : (
-								<Eye className="size-4" />
+								<Eye className="size-5" />
 							)}
 						</Button>
 					</div>

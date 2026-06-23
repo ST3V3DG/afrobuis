@@ -104,15 +104,21 @@ export function PostItem({
 							onClick={(event) => event.stopPropagation()}
 						/>
 						<div className="flex flex-col gap-px">
+  						<h3
+  							className="font-semibold text-foreground text-nowrap"
+  							onClick={(event) =>
+  								handleUserNameClick(event)
+  							}
+  						>
+  							{post.user.name}
+  						</h3>
 							<div className="flex items-center gap-1">
-								<h3
-									className="font-semibold text-foreground text-nowrap"
-									onClick={(event) =>
-										handleUserNameClick(event)
-									}
-								>
-									{post.user.name}
-								</h3>
+  							<span
+  								className="text-muted-foreground text-sm capitalize"
+  								onClick={(event) => event.stopPropagation()}
+  							>
+  								{post.location ?? post.user.adresse}
+  							</span>
 								<span className="text-muted-foreground">·</span>
 								<span className="text-muted-foreground text-nowrap line-clamp-1 overflow-hidden text-ellipsis">
 									{formatDistanceToNow(post.created_at, {
@@ -120,25 +126,19 @@ export function PostItem({
 									})}
 								</span>
 							</div>
-							<span
-								className="text-muted-foreground text-sm capitalize"
-								onClick={(event) => event.stopPropagation()}
-							>
-								{post.location ?? post.user.adresse}
-							</span>
 						</div>
 						<div
 							className="ml-auto"
 							onClick={(event) => event.stopPropagation()}
 						>
 							<DropdownMenu>
-								<DropdownMenuTrigger>
-									<MoreHorizontal className="size-4 cursor-pointer" />
+								<DropdownMenuTrigger className="size-10 flex items-center justify-center">
+									<MoreHorizontal className="size-5 cursor-pointer" />
 								</DropdownMenuTrigger>
 								<DropdownMenuContent className="rounded-lg">
 									<DropdownMenuItem className="p-0 rounded-lg">
 										<Button
-											variant="link"
+											variant="ghost"
 											className="w-full p-0 cursor-pointer justify-start"
 										>
 											<Bookmark className="mr-1" />
@@ -147,7 +147,7 @@ export function PostItem({
 									</DropdownMenuItem>
 									<DropdownMenuItem className="p-0 rounded-lg">
 										<Button
-											variant="link"
+											variant="ghost"
 											className="w-full p-0 cursor-pointer justify-start"
 										>
 											<CircleSlashed className="mr-1" />

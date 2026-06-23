@@ -39,17 +39,17 @@ export async function UserProfile({ user }: { user: User }) {
 
 							<div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
 								<div className="flex items-center space-x-1">
-									<MapPin className="size-4" />
+									<MapPin className="size-5" />
 									<span>{user.adresse}</span>
 								</div>
 								{/*<div className="flex items-center space-x-1">
-								<LinkIcon className="size-4" />
+								<LinkIcon className="size-5" />
 								<span className="text-primary hover:underline cursor-pointer">
 									{user.website}
 								</span>
 							</div>*/}
 								<div className="flex items-center space-x-1">
-									<Calendar className="size-4" />
+									<Calendar className="size-5" />
 									<span>
 										Joined {user.created_at.slice(0, 10)}
 									</span>
@@ -115,11 +115,11 @@ export function UserProfileSkeleton() {
 
 						<div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
 							<div className="flex items-center space-x-1">
-								<MapPin className="size-4" />
+								<MapPin className="size-5" />
 								<Skeleton className="h-4 w-24 mt-2 rounded-lg" />
 							</div>
 							<div className="flex items-center space-x-1">
-								<Calendar className="size-4" />
+								<Calendar className="size-5" />
 								<Skeleton className="h-4 w-24 mt-2 rounded-lg" />
 							</div>
 						</div>

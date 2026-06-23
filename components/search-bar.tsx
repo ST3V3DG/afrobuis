@@ -29,7 +29,7 @@ export function SearchBar({
 
 	return (
 		<div className={`relative ml-auto max-w-96 ${className ?? ""}`}>
-			<Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+			<Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground size-5" />
 			<Input
 				placeholder={placeholder}
 				value={value}
@@ -44,7 +44,7 @@ export function SearchBar({
 				size="sm"
 				className="absolute right-0 top-1/2 -translate-y-1/2 p-1 rounded-full text-muted-foreground hover:text-foreground opacity-0 pointer-events-none peer-focus:opacity-100 peer-focus:pointer-events-auto peer-not-placeholder-shown:opacity-100 peer-not-placeholder-shown:pointer-events-auto transition-opacity"
 			>
-				<X className="size-4" />
+				<X className="size-5" />
 			</Button>
 		</div>
 	);

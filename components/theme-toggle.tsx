@@ -41,11 +41,11 @@ export function ThemeToggle({ className }: { className?: string }) {
 					className="flex items-center justify-between cursor-pointer rounded-lg"
 				>
 					<div className="flex items-center">
-						<Sun className="mr-2 size-4" />
+						<Sun className="mr-2 size-5" />
 						<span>Light</span>
 					</div>
 					{theme === "light" && (
-						<Check className="size-4 text-primary" />
+						<Check className="size-5 text-primary" />
 					)}
 				</DropdownMenuItem>
 				<DropdownMenuItem
@@ -53,11 +53,11 @@ export function ThemeToggle({ className }: { className?: string }) {
 					className="flex items-center justify-between cursor-pointer rounded-lg"
 				>
 					<div className="flex items-center">
-						<Moon className="mr-2 size-4" />
+						<Moon className="mr-2 size-5" />
 						<span>Dark</span>
 					</div>
 					{theme === "dark" && (
-						<Check className="size-4 text-primary" />
+						<Check className="size-5 text-primary" />
 					)}
 				</DropdownMenuItem>
 				<DropdownMenuItem
@@ -65,11 +65,11 @@ export function ThemeToggle({ className }: { className?: string }) {
 					className="flex items-center justify-between cursor-pointer rounded-lg"
 				>
 					<div className="flex items-center">
-						<Monitor className="mr-2 size-4" />
+						<Monitor className="mr-2 size-5" />
 						<span>System</span>
 					</div>
 					{theme === "system" && (
-						<Check className="size-4 text-primary" />
+						<Check className="size-5 text-primary" />
 					)}
 				</DropdownMenuItem>
 			</DropdownMenuContent>
