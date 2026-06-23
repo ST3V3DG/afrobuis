@@ -105,7 +105,7 @@ export function UsersForm({ data, operation }: UserFormProps) {
 					<Input
 						id="adresse"
 						name="adresse"
-						placeholder="Enter your address"
+						placeholder="Ex: Russia, Moscow-Arbat"
 						defaultValue={data?.adresse}
 					/>
 					{state.errors?.adresse && (

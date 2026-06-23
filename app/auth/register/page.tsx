@@ -72,7 +72,7 @@ export default function RegisterPage() {
 						<h1 className="text-6xl max-w-lg tracking-tighter leading-14 font-bold">
 							Join AfroBuss community for free
 						</h1>
-						<p className="text-gray-300 max-w-lg text-pretty">
+						<p className="text-gray-300 max-w-lg text-pretty mb-4">
 							Do not miss any opportunity around you, feel in
 							Russia as you are in your home.
 						</p>

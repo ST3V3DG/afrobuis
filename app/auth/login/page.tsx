@@ -70,7 +70,7 @@ export default function LoginPage() {
 							<span className="size-2 animate-pulse rounded-full bg-green-400 shadow"></span>
 							Nice to see you again
 						</div>
-						<h1 className="text-6xl max-w-lg tracking-tighter leading-14 font-bold">
+						<h1 className="text-6xl max-w-lg tracking-tighter leading-14 font-bold mb-4">
 							Log into your AfroBuss account
 						</h1>
 						<p className="text-gray-300 max-w-lg text-pretty">

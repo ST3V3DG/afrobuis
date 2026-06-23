@@ -24,7 +24,7 @@ export function ContactButton({
 		<DrawerDialog
 			isOpen={isOpen}
 			onOpenChange={() => setIsOpen(!isOpen)}
-			onClick={onClick ? onClick : undefined}
+			onClick={onClick}
 			buttonText="Contact"
 			buttonClasses={cn(
 				"bg-primary hover:bg-primary/90 text-primary-foreground rounded-full cursor-pointer",

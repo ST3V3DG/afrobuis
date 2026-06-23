@@ -53,7 +53,7 @@ export function DrawerDialog({
 			className={cn("rounded-full", buttonClasses)}
 			variant={buttonVariant}
 			size={buttonSize}
-			onClick={onClick ? onClick : undefined}
+			onClick={onClick}
 			suppressHydrationWarning
 		>
 			{buttonText}

@@ -24,6 +24,7 @@ export type Post = {
 	content: string;
 	unit_price?: number;
 	currency?: string;
+	location?: string;
 	post_type: PostType;
 	user: User;
 	images?: Image[];
