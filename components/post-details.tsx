@@ -72,8 +72,8 @@ export function PostDetails({
 				</div>
 
 				<ContactButton
-          address={post.user.adresse}
-          className="mb-4"
+					address={post.user.adresse}
+					className="mb-4"
 					email={post.user.email}
 					phone={post.user.phone ?? ""}
 				/>

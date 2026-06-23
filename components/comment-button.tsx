@@ -5,11 +5,7 @@ import { Button } from "@/components/ui/button";
 import type { CommentButtonProps } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export function CommentButton({
-	count,
-	className,
-}: CommentButtonProps) {
-
+export function CommentButton({ count, className }: CommentButtonProps) {
 	return (
 		<Button
 			variant="ghost"

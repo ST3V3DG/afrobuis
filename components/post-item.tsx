@@ -88,7 +88,7 @@ export function PostItem({
 				</Button>
 			</div>
 		);
-  };
+	};
 
 	return (
 		<>
@@ -165,19 +165,28 @@ export function PostItem({
 
 					<div>{renderContent()}</div>
 
-          <div className="flex justify-between">
-            <div className="flex items-center justify-start gap-2">
-							<CommentButton post={post} count={post.comments?.length ?? 0} />
-							 {/*<RepostButton post={post} count={post.numberReposts} />
+					<div className="flex justify-between">
+						<div className="flex items-center justify-start gap-2">
+							<CommentButton
+								post={post}
+								count={post.comments?.length ?? 0}
+							/>
+							{/*<RepostButton post={post} count={post.numberReposts} />
                      <LikeButton post={post} />
 							<ShareButton />*/}
-            </div>
-						<ContactButton onClick={(event) => event.stopPropagation()} address={post.user.adresse} className="bg-primary/20 text-primary dark:text-white outline" email={post.user.email} phone={post.user.phone} />
+						</div>
+						<ContactButton
+							onClick={(event) => event.stopPropagation()}
+							address={post.user.adresse}
+							className="bg-primary/20 text-primary dark:text-white outline"
+							email={post.user.email}
+							phone={post.user.phone}
+						/>
 					</div>
 				</div>
 			</div>
-      <CommentDialog
-        user={post.user}
+			<CommentDialog
+				user={post.user}
 				post={post}
 				open={showDialog}
 				onOpenChange={() => setShowDialog(!showDialog)}

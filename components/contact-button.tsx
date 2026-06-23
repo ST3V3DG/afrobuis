@@ -9,21 +9,21 @@ export function ContactButton({
 	phone,
 	email,
 	address,
-  className,
+	className,
 	onClick,
 }: {
 	phone: string;
 	email?: string;
 	address?: string;
-  className?: string;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
+	className?: string;
+	onClick?: MouseEventHandler<HTMLButtonElement>;
 }) {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+	const [isOpen, setIsOpen] = useState<boolean>(false);
 
 	return (
 		<DrawerDialog
 			isOpen={isOpen}
-      onOpenChange={() => setIsOpen(!isOpen)}
+			onOpenChange={() => setIsOpen(!isOpen)}
 			onClick={onClick ? onClick : undefined}
 			buttonText="Contact"
 			buttonClasses={cn(
